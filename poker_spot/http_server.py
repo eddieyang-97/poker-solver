@@ -46,21 +46,12 @@ def create_app(settings: Settings | None = None, runner: Runner | None = None, *
 
 def create_hosted_turn_pilot_app():
     """Owner-approved #26 Stage B entry point; never selected by the default app."""
-    return _create_app(_hosted_settings('turn pilot'), pilot_mode='hosted')
-
-
-def create_hosted_liars_dice_app():
-    """Add Dice analysis alongside the currently installed river and turn tools."""
-    return _create_app(_hosted_settings('Dice analysis'), pilot_mode='hosted', liars_dice=True)
-
-
-def _hosted_settings(label):
     settings = Settings.from_env()
     if (os.getenv('RENDER') != 'true' or sys.platform != 'linux'
             or os.getenv('POKER_MODE') != 'hosted' or not settings.configured
             or settings.local_token):
-        raise ValueError(f'Hosted {label} requires Render Linux and configured owner OAuth in hosted mode')
-    return settings
+        raise ValueError('Hosted turn pilot requires Render Linux and configured owner OAuth in hosted mode')
+    return _create_app(settings, pilot_mode='hosted', liars_dice=os.getenv('POKER_LIARS_DICE_V1') == '1')
 
 
 def _create_app(settings=None, runner=None, *, pilot_mode=None, liars_dice=False):

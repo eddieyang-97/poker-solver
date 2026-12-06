@@ -19,7 +19,7 @@ import uvicorn
 
 from poker_spot.auth import Settings
 from poker_spot.execution import CalculationError, Runner
-from poker_spot.http_server import create_app, create_hosted_liars_dice_app
+from poker_spot.http_server import create_app, create_hosted_turn_pilot_app
 from poker_spot.liars_dice import ARTIFACT, FrozenModel, ModelUnavailable, describe_bid, load_model
 from poker_spot.liars_dice_execution import DiceRunner
 from poker_spot.liars_dice_tool import MAX_OUTPUT_BYTES, MODEL_ID, NAME
@@ -220,22 +220,24 @@ class DiceTransportTests(unittest.IsolatedAsyncioTestCase):
             self.assertLess(sample['worker_cpu_seconds'], 20)
         print('DICE_MAX_HISTORY_WORKER '+json.dumps(sample, sort_keys=True), flush=True)
 
-    def test_hosted_factory_requires_render_oauth(self):
-        with patch.dict('os.environ', {'POKER_MODE': 'local'}, clear=True):
+    def test_hosted_opt_in_requires_render_oauth(self):
+        with patch.dict('os.environ', {'POKER_MODE': 'local', 'POKER_LIARS_DICE_V1': '1'}, clear=True):
             with self.assertRaisesRegex(ValueError, 'requires Render Linux'):
-                create_hosted_liars_dice_app()
+                create_hosted_turn_pilot_app()
 
     def test_existing_hosted_factory_remains_unchanged_and_dice_requires_auth(self):
         from starlette.testclient import TestClient
 
-        from poker_spot.http_server import create_hosted_turn_pilot_app
         settings = Settings(resource='https://poker.example/mcp', issuer='https://issuer.example/',
                             jwks_url='https://issuer.example/keys', subjects=frozenset({'owner'}))
         with patch.dict('os.environ', {'POKER_MODE': 'hosted', 'RENDER': 'true'}, clear=True), \
                 patch('poker_spot.http_server.sys.platform', 'linux'), \
                 patch.object(Settings, 'from_env', return_value=settings):
             original = create_hosted_turn_pilot_app()
-            with TestClient(create_hosted_liars_dice_app(), base_url='https://poker.example') as client:
+            with patch.dict('os.environ', {'POKER_LIARS_DICE_V1': '1'}):
+                opted_in = create_hosted_turn_pilot_app()
+                self.assertFalse(getattr(create_app(settings).state.runner, 'liars_dice', False))
+            with TestClient(opted_in, base_url='https://poker.example') as client:
                 self.assertFalse(getattr(original.state.runner, 'liars_dice', False))
                 self.assertTrue(client.app.state.runner.turn_pilot)
                 self.assertEqual(client.get('/health').json()['additional_tools'], [NAME])

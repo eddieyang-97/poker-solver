@@ -48,22 +48,18 @@ and CPU limits.
 
 ## Release configuration and rollback
 
-The default entry point and the installed turn factory retain their
-existing tool sets. The Dice candidate adds a single tool to the same
-private OAuth route on the existing one-worker Render service. The
-startup configuration for this candidate is:
+The default entry point retains its existing tool set. The installed
+`create_hosted_turn_pilot_app` factory adds Dice only when
+`POKER_LIARS_DICE_V1=1` and its existing Render, Linux and owner OAuth
+requirements pass. Preserve the start command, provider plan, branch,
+one-worker setting, credentials and resource limits.
 
-```sh
-uvicorn poker_spot.http_server:create_hosted_liars_dice_app --factory --host 0.0.0.0 --port $PORT --workers 1
-```
-
-Keep the existing provider plan, branch, settings, authentication and
-rate and resource budgets. Before enabling, verify the exact merge SHA,
-required CI, live baseline engine and prior start command. After enabling,
-check the exact live commit, `/health` (engine `turn-pilot-v1` plus the
-Dice tool), `/ready`, unauthenticated denial, and actual authenticated
-discovery and calls. The existing river tools need baseline smoke checks.
-If the new tool fails acceptance, restore the previous start command
-using `create_hosted_turn_pilot_app`, verify the live release and replay
+Before enabling, verify the exact merge SHA, required CI and the
+live baseline engine. Merge only `POKER_LIARS_DICE_V1=1` into the
+configuration and verify the resulting deployment. Check `/health`
+for the exact live SHA, engine `turn-pilot-v1` and the additional tool.
+Also check `/ready`, unauthenticated denial, authenticated discovery,
+actual calls and both existing river tools. Roll back by merging
+`POKER_LIARS_DICE_V1=0`, then verify the resulting release and replay
 the river smoke. Provider and ChatGPT acceptance are recorded separately
 from local SDK results in [Issue #50](https://github.com/eddieyang-97/poker-solver/issues/50).
