@@ -34,10 +34,14 @@ def deployment_commit():
     return value if re.fullmatch(r'[0-9a-f]{40}', value) else None
 
 
-def create_app(settings: Settings | None = None, runner: Runner | None = None, *, turn_pilot: bool = False):
-    if turn_pilot and 'RENDER' in os.environ:
-        raise ValueError('Local turn opt-in is local only; use the separately approved hosted factory')
-    return _create_app(settings, runner, pilot_mode='local' if turn_pilot else None)
+def create_app(settings: Settings | None = None, runner: Runner | None = None, *,
+               turn_pilot: bool = False, liars_dice: bool = False):
+    if 'RENDER' in os.environ:
+        if turn_pilot:
+            raise ValueError('Local turn opt-in is local only; use the separately approved hosted factory')
+        if liars_dice:
+            raise ValueError('Local Dice opt-in is local only; use the explicit hosted factory')
+    return _create_app(settings, runner, pilot_mode='local' if turn_pilot else None, liars_dice=liars_dice)
 
 
 def create_hosted_turn_pilot_app():
@@ -47,16 +51,23 @@ def create_hosted_turn_pilot_app():
             or os.getenv('POKER_MODE') != 'hosted' or not settings.configured
             or settings.local_token):
         raise ValueError('Hosted turn pilot requires Render Linux and configured owner OAuth in hosted mode')
-    return _create_app(settings, pilot_mode='hosted')
+    return _create_app(settings, pilot_mode='hosted', liars_dice=os.getenv('POKER_LIARS_DICE_V1') == '1')
 
 
-def _create_app(settings=None, runner=None, *, pilot_mode=None):
+def _create_app(settings=None, runner=None, *, pilot_mode=None, liars_dice=False):
     turn_pilot = pilot_mode is not None
     settings = settings or Settings.from_env()
     verifier = Verifier(settings)
-    runner = runner or Runner(turn_pilot=turn_pilot)
+    if runner is None:
+        if liars_dice:
+            from .liars_dice_execution import DiceRunner
+            runner = DiceRunner(turn_pilot=turn_pilot)
+        else:
+            runner = Runner(turn_pilot=turn_pilot)
     if bool(getattr(runner, 'turn_pilot', False)) != turn_pilot:
         raise ValueError('Runner and MCP turn opt-in must agree')
+    if bool(getattr(runner, 'liars_dice', False)) != liars_dice:
+        raise ValueError('Runner and MCP Dice opt-in must agree')
     server = Server('poker-spot-study', version='0.2.0', instructions=(
         ('Post-session heads-up turn/river experimental study. ' if turn_pilot else
          'Post-session heads-up river study only. ') + 'Supply both complete weighted arrival ranges. '
@@ -64,7 +75,10 @@ def _create_app(settings=None, runner=None, *, pilot_mode=None):
         'assumptions; never claim full GTO. For a checked river, inspect ip_after_oop_check.'
         + (' solve_turn_v1 is a separate tiny-range two-street experiment; '
            'a future river filter is output-only, and root convergence does not certify low-reach EVs.'
-           if turn_pilot else '')))
+           if turn_pilot else '')
+        + (' analyze_liars_dice_v1 is a separate post-session frozen-model analysis. '
+           'Keep fair-dice priors separate from model-conditioned probabilities. '
+           'Immediate challenge EV gives no continuation recommendation.' if liars_dice else '')))
 
     @server.list_tools()
     async def list_tools():
@@ -73,6 +87,9 @@ def _create_app(settings=None, runner=None, *, pilot_mode=None):
         if turn_pilot:
             from .turn_pilot import TOOL as TURN_TOOL
             definitions.append(copy.deepcopy(TURN_TOOL))
+        if liars_dice:
+            from .liars_dice_tool import TOOL as DICE_TOOL
+            definitions.append(copy.deepcopy(DICE_TOOL))
         for definition in definitions:
             definition['securitySchemes'] = [{'type': 'oauth2', 'scopes': [SCOPE]}]
             definition['_meta'] = {'securitySchemes': definition['securitySchemes']}
@@ -139,10 +156,13 @@ def _create_app(settings=None, runner=None, *, pilot_mode=None):
             await response(scope, receive, send)
 
     async def health(request):
-        return JSONResponse({'status': 'ok', 'auth_configured': settings.configured,
+        info = {'status': 'ok', 'auth_configured': settings.configured,
                              'engine': ('turn-pilot-v1' if pilot_mode == 'hosted' else
                                         'local-turn-pilot' if turn_pilot else 'river-only'), 'version': '0.2.0',
-                             'deployment': {'commit': deployment_commit()}})
+                             'deployment': {'commit': deployment_commit()}}
+        if liars_dice:
+            info['additional_tools'] = ['analyze_liars_dice_v1']
+        return JSONResponse(info)
 
     async def ready(request):
         return JSONResponse({'status': 'ready' if settings.configured else 'unconfigured'},

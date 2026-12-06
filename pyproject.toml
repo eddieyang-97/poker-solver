@@ -16,3 +16,6 @@ select = ["E9", "F"]
 
 [tool.setuptools.packages.find]
 include = ["poker_spot*"]
+
+[tool.setuptools.package-data]
+poker_spot = ["data/liars_dice_v1.npz"]
