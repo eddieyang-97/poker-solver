@@ -1,0 +1,752 @@
+{
+  "seeds": [
+    490191,
+    490192
+  ],
+  "targets_cpu": [
+    3,
+    6,
+    10
+  ],
+  "block_size": 8,
+  "pairs": [
+    {
+      "quantity": 2,
+      "seed": 490191,
+      "methods": {
+        "one": [
+          {
+            "target_cpu": 3,
+            "cpu_s": 3.0,
+            "wall_s": 3.0373553999816068,
+            "blocks": 2045,
+            "coarse_prefix_blocks": 0,
+            "score": {
+              "ev_p0": 0.15041974346005516,
+              "br0": 0.17567128712719232,
+              "br1": -0.12898522506430174,
+              "gain0": 0.025251543667137166,
+              "gain1": 0.021434518395753416,
+              "nashconv": 0.04668606206289058,
+              "exploitability": 0.02334303103144529
+            },
+            "sha256": "9dfcc7234bb407ea72e026a385c9263e4d77afb5b47f0e2098c01c12048c45a3"
+          },
+          {
+            "target_cpu": 6,
+            "cpu_s": 6.0,
+            "wall_s": 6.073672999977134,
+            "blocks": 4405,
+            "coarse_prefix_blocks": 0,
+            "score": {
+              "ev_p0": 0.15112665610794354,
+              "br0": 0.17176071419077113,
+              "br1": -0.13734190588885878,
+              "gain0": 0.02063405808282759,
+              "gain1": 0.013784750219084763,
+              "nashconv": 0.03441880830191235,
+              "exploitability": 0.017209404150956176
+            },
+            "sha256": "c5aeac12ac873d6a8655c26951ddded94af5f71cedd8026fdd10645c5c3fea03"
+          },
+          {
+            "target_cpu": 10,
+            "cpu_s": 10.0,
+            "wall_s": 10.124386499868706,
+            "blocks": 7165,
+            "coarse_prefix_blocks": 0,
+            "score": {
+              "ev_p0": 0.1518800022366303,
+              "br0": 0.17118901527985625,
+              "br1": -0.1409644329367628,
+              "gain0": 0.019309013043225937,
+              "gain1": 0.010915569299867506,
+              "nashconv": 0.030224582343093442,
+              "exploitability": 0.015112291171546721
+            },
+            "sha256": "1ed60afed6785944a7d4910ff0f1f8ade01bc3d9a5ed333ac834c9feb47f0dd0"
+          }
+        ],
+        "cold-switch": [
+          {
+            "target_cpu": 3,
+            "cpu_s": 3.0,
+            "wall_s": 3.0278921000426635,
+            "blocks": 1451,
+            "coarse_prefix_blocks": 0,
+            "score": {
+              "ev_p0": 0.14814242475354877,
+              "br0": 0.17390714702828122,
+              "br1": -0.12675194774657353,
+              "gain0": 0.02576472227473245,
+              "gain1": 0.021390477006975245,
+              "nashconv": 0.047155199281707694,
+              "exploitability": 0.023577599640853847
+            },
+            "sha256": "8fbaf58947165bbdb431c2480f9150f8966cda2fe12c978a6ffa3f1a6a6e5fb0"
+          },
+          {
+            "target_cpu": 6,
+            "cpu_s": 6.0,
+            "wall_s": 6.063916800019797,
+            "blocks": 3170,
+            "coarse_prefix_blocks": 0,
+            "score": {
+              "ev_p0": 0.15115409827275617,
+              "br0": 0.16980108855277234,
+              "br1": -0.13009224312889717,
+              "gain0": 0.01864699028001618,
+              "gain1": 0.021061855143859,
+              "nashconv": 0.03970884542387518,
+              "exploitability": 0.01985442271193759
+            },
+            "sha256": "00710fa7ce05a81dfa8abb50a84f9bb0108a359b79c555ef5bee4ff3bfbc4f31"
+          },
+          {
+            "target_cpu": 10,
+            "cpu_s": 10.0,
+            "wall_s": 10.176747700024862,
+            "blocks": 5409,
+            "coarse_prefix_blocks": 0,
+            "score": {
+              "ev_p0": 0.15116190537116697,
+              "br0": 0.17178120697860114,
+              "br1": -0.13577321203959622,
+              "gain0": 0.020619301607434165,
+              "gain1": 0.015388693331570752,
+              "nashconv": 0.03600799493900492,
+              "exploitability": 0.01800399746950246
+            },
+            "sha256": "8280fed9cfd053c3ae72b1a88e43949deed27254e9f714d446847ff8898856b6"
+          }
+        ],
+        "warm-switch": [
+          {
+            "target_cpu": 3,
+            "cpu_s": 3.0,
+            "wall_s": 3.044039900007192,
+            "blocks": 0,
+            "coarse_prefix_blocks": 2045,
+            "score": {
+              "ev_p0": 0.15041974346005516,
+              "br0": 0.17567128712719232,
+              "br1": -0.12898522506430174,
+              "gain0": 0.025251543667137166,
+              "gain1": 0.021434518395753416,
+              "nashconv": 0.04668606206289058,
+              "exploitability": 0.02334303103144529
+            },
+            "sha256": "5f4320d4b36a6a364c56accdfd4eb92c1aea8289bfd15fecd62ec6f279b175da"
+          },
+          {
+            "target_cpu": 6,
+            "cpu_s": 6.0,
+            "wall_s": 6.104740899987519,
+            "blocks": 1675,
+            "coarse_prefix_blocks": 2045,
+            "score": {
+              "ev_p0": 0.15079990824364684,
+              "br0": 0.16944976528939773,
+              "br1": -0.13420581036444276,
+              "gain0": 0.018649857045750895,
+              "gain1": 0.016594097879204073,
+              "nashconv": 0.03524395492495497,
+              "exploitability": 0.017621977462477484
+            },
+            "sha256": "654695015333bcc7c7eb5a572a457b12901e2f0a76f02e6c96850b35f1912346"
+          },
+          {
+            "target_cpu": 10,
+            "cpu_s": 10.0,
+            "wall_s": 10.183542799961288,
+            "blocks": 3887,
+            "coarse_prefix_blocks": 2045,
+            "score": {
+              "ev_p0": 0.15144963189135324,
+              "br0": 0.1652827591109907,
+              "br1": -0.13678333895001685,
+              "gain0": 0.013833127219637448,
+              "gain1": 0.014666292941336395,
+              "nashconv": 0.028499420160973843,
+              "exploitability": 0.014249710080486921
+            },
+            "sha256": "229344530f7d1d5085bbd35fcd2817e23e100837f6756a2083315ac0e88b921e"
+          }
+        ]
+      }
+    },
+    {
+      "quantity": 2,
+      "seed": 490192,
+      "methods": {
+        "one": [
+          {
+            "target_cpu": 3,
+            "cpu_s": 3.0,
+            "wall_s": 3.0633323999936692,
+            "blocks": 2056,
+            "coarse_prefix_blocks": 0,
+            "score": {
+              "ev_p0": 0.15104999756503118,
+              "br0": 0.16813577650699757,
+              "br1": -0.13335022153327397,
+              "gain0": 0.01708577894196639,
+              "gain1": 0.01769977603175721,
+              "nashconv": 0.0347855549737236,
+              "exploitability": 0.0173927774868618
+            },
+            "sha256": "4619dd5193da05dfaba1e726d54e662aa106f774ea05918dc461e44dcdd10a88"
+          },
+          {
+            "target_cpu": 6,
+            "cpu_s": 6.0,
+            "wall_s": 6.107766199915204,
+            "blocks": 3986,
+            "coarse_prefix_blocks": 0,
+            "score": {
+              "ev_p0": 0.15116334303440138,
+              "br0": 0.16862627132715274,
+              "br1": -0.13657538182038406,
+              "gain0": 0.017462928292751367,
+              "gain1": 0.014587961214017314,
+              "nashconv": 0.03205088950676868,
+              "exploitability": 0.01602544475338434
+            },
+            "sha256": "fba313d07bae942c6c992d4ec821204dd8baa52362e034ca4acb4ad9c2bfcf06"
+          },
+          {
+            "target_cpu": 10,
+            "cpu_s": 10.0,
+            "wall_s": 10.156317799875978,
+            "blocks": 7001,
+            "coarse_prefix_blocks": 0,
+            "score": {
+              "ev_p0": 0.15138357105584593,
+              "br0": 0.16643557950836751,
+              "br1": -0.14165742803434545,
+              "gain0": 0.015052008452521581,
+              "gain1": 0.009726143021500488,
+              "nashconv": 0.02477815147402207,
+              "exploitability": 0.012389075737011035
+            },
+            "sha256": "916119ec2541dbf1668a452fb7e0d34bb643b61ad149adc0b2f22196f8ce96cd"
+          }
+        ],
+        "cold-switch": [
+          {
+            "target_cpu": 3,
+            "cpu_s": 3.0,
+            "wall_s": 3.073858099989593,
+            "blocks": 1448,
+            "coarse_prefix_blocks": 0,
+            "score": {
+              "ev_p0": 0.15052669268436278,
+              "br0": 0.17184483236882528,
+              "br1": -0.1323077286193891,
+              "gain0": 0.0213181396844625,
+              "gain1": 0.01821896406497367,
+              "nashconv": 0.03953710374943617,
+              "exploitability": 0.019768551874718085
+            },
+            "sha256": "c22368d45c9107710a3e21949c05faa9d57e0f5001c2a77fd1f058013854ee0a"
+          },
+          {
+            "target_cpu": 6,
+            "cpu_s": 6.0,
+            "wall_s": 6.109345300064888,
+            "blocks": 2988,
+            "coarse_prefix_blocks": 0,
+            "score": {
+              "ev_p0": 0.15118781249024416,
+              "br0": 0.1662170301410194,
+              "br1": -0.13548033865969056,
+              "gain0": 0.01502921765077525,
+              "gain1": 0.015707473830553598,
+              "nashconv": 0.03073669148132885,
+              "exploitability": 0.015368345740664424
+            },
+            "sha256": "534cb1733e43b22c0406ad39e1c5aa44e42d256c74a4f5f262ad43cd6efe96c1"
+          },
+          {
+            "target_cpu": 10,
+            "cpu_s": 10.0,
+            "wall_s": 10.122037500143051,
+            "blocks": 5147,
+            "coarse_prefix_blocks": 0,
+            "score": {
+              "ev_p0": 0.15185608474473666,
+              "br0": 0.16231506107036636,
+              "br1": -0.1411287843740027,
+              "gain0": 0.010458976325629699,
+              "gain1": 0.010727300370733966,
+              "nashconv": 0.021186276696363665,
+              "exploitability": 0.010593138348181833
+            },
+            "sha256": "d40eaed6138cf01413ebed657f4fe17cfac0206c9ceb08478fcbd468576d8175"
+          }
+        ],
+        "warm-switch": [
+          {
+            "target_cpu": 3,
+            "cpu_s": 3.0,
+            "wall_s": 3.068692100001499,
+            "blocks": 0,
+            "coarse_prefix_blocks": 2056,
+            "score": {
+              "ev_p0": 0.15104999756503118,
+              "br0": 0.16813577650699757,
+              "br1": -0.13335022153327397,
+              "gain0": 0.01708577894196639,
+              "gain1": 0.01769977603175721,
+              "nashconv": 0.0347855549737236,
+              "exploitability": 0.0173927774868618
+            },
+            "sha256": "fea47496f2ffb6c22d1df537ee393008f10d031c8b247bc99fdadbb9056e5da8"
+          },
+          {
+            "target_cpu": 6,
+            "cpu_s": 6.0,
+            "wall_s": 6.148622600012459,
+            "blocks": 1653,
+            "coarse_prefix_blocks": 2056,
+            "score": {
+              "ev_p0": 0.1511633041334562,
+              "br0": 0.16608651019635498,
+              "br1": -0.13325482922690535,
+              "gain0": 0.014923206062898792,
+              "gain1": 0.017908474906550842,
+              "nashconv": 0.032831680969449634,
+              "exploitability": 0.016415840484724817
+            },
+            "sha256": "69940934969dceb5f00a81e4d3c3f4077ffbf4c84e015383032068dca58fb222"
+          },
+          {
+            "target_cpu": 10,
+            "cpu_s": 10.0,
+            "wall_s": 10.210222599911503,
+            "blocks": 3561,
+            "coarse_prefix_blocks": 2056,
+            "score": {
+              "ev_p0": 0.1521435332697251,
+              "br0": 0.16194313730131005,
+              "br1": -0.14072922018767145,
+              "gain0": 0.009799604031584946,
+              "gain1": 0.011414313082053651,
+              "nashconv": 0.021213917113638597,
+              "exploitability": 0.010606958556819299
+            },
+            "sha256": "3eb7739ad89e0fcda4e0ae39654dfa4410ba6874fedf1a072794f88d2ee9447a"
+          }
+        ]
+      }
+    },
+    {
+      "quantity": 3,
+      "seed": 490191,
+      "methods": {
+        "one": [
+          {
+            "target_cpu": 3,
+            "cpu_s": 3.0,
+            "wall_s": 3.0641909000114538,
+            "blocks": 2021,
+            "coarse_prefix_blocks": 0,
+            "score": {
+              "ev_p0": 0.16177597709292552,
+              "br0": 0.1791542239151162,
+              "br1": -0.1369742620527114,
+              "gain0": 0.01737824682219069,
+              "gain1": 0.024801715040214112,
+              "nashconv": 0.0421799618624048,
+              "exploitability": 0.0210899809312024
+            },
+            "sha256": "d7e261d3513a14b3c01db67a30377b6f5e2b4a346482643bf3e99123dcc256f1"
+          },
+          {
+            "target_cpu": 6,
+            "cpu_s": 6.0,
+            "wall_s": 6.1243121000006795,
+            "blocks": 4297,
+            "coarse_prefix_blocks": 0,
+            "score": {
+              "ev_p0": 0.16100612462468725,
+              "br0": 0.18108389690086416,
+              "br1": -0.13801971115696532,
+              "gain0": 0.02007777227617691,
+              "gain1": 0.022986413467721928,
+              "nashconv": 0.043064185743898836,
+              "exploitability": 0.021532092871949418
+            },
+            "sha256": "d302010004287a83d2427be0a52b6e4cbe2effa2d741450a498bba8ba250b203"
+          },
+          {
+            "target_cpu": 10,
+            "cpu_s": 10.0,
+            "wall_s": 10.218790299957618,
+            "blocks": 7114,
+            "coarse_prefix_blocks": 0,
+            "score": {
+              "ev_p0": 0.16170622348247848,
+              "br0": 0.1769255706550115,
+              "br1": -0.13954003951918162,
+              "gain0": 0.01521934717253301,
+              "gain1": 0.022166183963296865,
+              "nashconv": 0.037385531135829875,
+              "exploitability": 0.018692765567914937
+            },
+            "sha256": "e517a6b553ef4d8c5754cb422c2f104965c3b963542c8e67983f1dd079e0a458"
+          }
+        ],
+        "cold-switch": [
+          {
+            "target_cpu": 3,
+            "cpu_s": 3.0,
+            "wall_s": 3.088703599933069,
+            "blocks": 1669,
+            "coarse_prefix_blocks": 0,
+            "score": {
+              "ev_p0": 0.1624444690228416,
+              "br0": 0.18273764953125887,
+              "br1": -0.13334041734348873,
+              "gain0": 0.020293180508417274,
+              "gain1": 0.02910405167935287,
+              "nashconv": 0.049397232187770146,
+              "exploitability": 0.024698616093885073
+            },
+            "sha256": "ca11df4eba98d666a9e643af02a51df49fc74574ff54a9de18706825f0f6f9f9"
+          },
+          {
+            "target_cpu": 6,
+            "cpu_s": 6.0,
+            "wall_s": 6.140183599956799,
+            "blocks": 3434,
+            "coarse_prefix_blocks": 0,
+            "score": {
+              "ev_p0": 0.15992527513582816,
+              "br0": 0.17858010485457357,
+              "br1": -0.13510706079774942,
+              "gain0": 0.018654829718745408,
+              "gain1": 0.024818214338078737,
+              "nashconv": 0.043473044056824145,
+              "exploitability": 0.021736522028412072
+            },
+            "sha256": "789b5a5531096d569debc715f204c85269d061419a47209cdec9d468d879f6e1"
+          },
+          {
+            "target_cpu": 10,
+            "cpu_s": 10.0,
+            "wall_s": 10.227435599896125,
+            "blocks": 5887,
+            "coarse_prefix_blocks": 0,
+            "score": {
+              "ev_p0": 0.16147734627666616,
+              "br0": 0.18166261665280892,
+              "br1": -0.13689722836784948,
+              "gain0": 0.02018527037614276,
+              "gain1": 0.024580117908816673,
+              "nashconv": 0.044765388284959434,
+              "exploitability": 0.022382694142479717
+            },
+            "sha256": "c596828287706030c5a165de8248747b6838fad22b30f5cd3db3be37984ad104"
+          }
+        ],
+        "warm-switch": [
+          {
+            "target_cpu": 3,
+            "cpu_s": 3.0,
+            "wall_s": 3.0655971000087447,
+            "blocks": 0,
+            "coarse_prefix_blocks": 2021,
+            "score": {
+              "ev_p0": 0.16177597709292552,
+              "br0": 0.1791542239151162,
+              "br1": -0.13697426205271135,
+              "gain0": 0.01737824682219069,
+              "gain1": 0.024801715040214167,
+              "nashconv": 0.04217996186240486,
+              "exploitability": 0.02108998093120243
+            },
+            "sha256": "fa3e5346d00e598fbf6c9a1effb86eba409a3854fd71dafe1fa511620cb0dcb3"
+          },
+          {
+            "target_cpu": 6,
+            "cpu_s": 6.0,
+            "wall_s": 6.128187700000126,
+            "blocks": 1857,
+            "coarse_prefix_blocks": 2021,
+            "score": {
+              "ev_p0": 0.16279390796527426,
+              "br0": 0.1755477716350874,
+              "br1": -0.142497152405212,
+              "gain0": 0.012753863669813126,
+              "gain1": 0.020296755560062274,
+              "nashconv": 0.0330506192298754,
+              "exploitability": 0.0165253096149377
+            },
+            "sha256": "8553900a9c3c48350ac23d772af53d64738f1701b73c8b613b26c505026a8ae6"
+          },
+          {
+            "target_cpu": 10,
+            "cpu_s": 10.0,
+            "wall_s": 10.222875899984501,
+            "blocks": 4425,
+            "coarse_prefix_blocks": 2021,
+            "score": {
+              "ev_p0": 0.16196115971282368,
+              "br0": 0.17255141152006484,
+              "br1": -0.1447419988899497,
+              "gain0": 0.010590251807241158,
+              "gain1": 0.017219160822873975,
+              "nashconv": 0.027809412630115132,
+              "exploitability": 0.013904706315057566
+            },
+            "sha256": "f627ce130a04e054721b78dc80fb6f65e58380f9224f36f2142dc4d5300541c5"
+          }
+        ]
+      }
+    },
+    {
+      "quantity": 3,
+      "seed": 490192,
+      "methods": {
+        "one": [
+          {
+            "target_cpu": 3,
+            "cpu_s": 3.0,
+            "wall_s": 3.070113800058607,
+            "blocks": 2117,
+            "coarse_prefix_blocks": 0,
+            "score": {
+              "ev_p0": 0.16265585824457995,
+              "br0": 0.18515294351319553,
+              "br1": -0.1385232504761047,
+              "gain0": 0.022497085268615574,
+              "gain1": 0.024132607768475256,
+              "nashconv": 0.04662969303709083,
+              "exploitability": 0.023314846518545415
+            },
+            "sha256": "4637b6dfe20164e4f5b39009ceb7849287371842305a1a06d80c4da7b5589dc6"
+          },
+          {
+            "target_cpu": 6,
+            "cpu_s": 6.0,
+            "wall_s": 6.148800300026778,
+            "blocks": 4294,
+            "coarse_prefix_blocks": 0,
+            "score": {
+              "ev_p0": 0.16254171491567668,
+              "br0": 0.1828398693347406,
+              "br1": -0.14472556960068872,
+              "gain0": 0.020298154419063935,
+              "gain1": 0.017816145314987958,
+              "nashconv": 0.03811429973405189,
+              "exploitability": 0.019057149867025946
+            },
+            "sha256": "abd79245ec4b361b2c9ae8156cf8fe1fcfd24ad3e2e7562b20c7779e3916540f"
+          },
+          {
+            "target_cpu": 10,
+            "cpu_s": 10.0,
+            "wall_s": 10.224783900019247,
+            "blocks": 7179,
+            "coarse_prefix_blocks": 0,
+            "score": {
+              "ev_p0": 0.16275848115106628,
+              "br0": 0.18206288151827846,
+              "br1": -0.13968524207827096,
+              "gain0": 0.019304400367212177,
+              "gain1": 0.02307323907279532,
+              "nashconv": 0.0423776394400075,
+              "exploitability": 0.02118881972000375
+            },
+            "sha256": "a066b3ca44244cb59a87d17d0f3fa2348bad4fa90f6f9238a75e3b0fa4c0e147"
+          }
+        ],
+        "cold-switch": [
+          {
+            "target_cpu": 3,
+            "cpu_s": 3.0,
+            "wall_s": 3.061947600042913,
+            "blocks": 1707,
+            "coarse_prefix_blocks": 0,
+            "score": {
+              "ev_p0": 0.16241319087793676,
+              "br0": 0.18792697016598325,
+              "br1": -0.13488619939783789,
+              "gain0": 0.02551377928804649,
+              "gain1": 0.027526991480098878,
+              "nashconv": 0.05304077076814537,
+              "exploitability": 0.026520385384072684
+            },
+            "sha256": "377df33849a4f5c95cf666b22933e3d2e2bfc7cad544a15d329d156fd7de1732"
+          },
+          {
+            "target_cpu": 6,
+            "cpu_s": 6.0,
+            "wall_s": 6.124169700022321,
+            "blocks": 3527,
+            "coarse_prefix_blocks": 0,
+            "score": {
+              "ev_p0": 0.16200672238468694,
+              "br0": 0.18277318763769365,
+              "br1": -0.14377486567454778,
+              "gain0": 0.02076646525300671,
+              "gain1": 0.01823185671013916,
+              "nashconv": 0.03899832196314587,
+              "exploitability": 0.019499160981572936
+            },
+            "sha256": "09137494a5b3f2adfa58a088cf789ff31ff1d0a60e01b36cd040d26fc6ef7c73"
+          },
+          {
+            "target_cpu": 10,
+            "cpu_s": 10.0,
+            "wall_s": 10.2225137000205,
+            "blocks": 5930,
+            "coarse_prefix_blocks": 0,
+            "score": {
+              "ev_p0": 0.16055316590835925,
+              "br0": 0.18152283790335522,
+              "br1": -0.14365606084853302,
+              "gain0": 0.02096967199499597,
+              "gain1": 0.016897105059826223,
+              "nashconv": 0.03786677705482219,
+              "exploitability": 0.018933388527411096
+            },
+            "sha256": "83281687f505ce0122daa92b272027b313e92678550369133e2f632334518ce9"
+          }
+        ],
+        "warm-switch": [
+          {
+            "target_cpu": 3,
+            "cpu_s": 3.0,
+            "wall_s": 3.0713019000249915,
+            "blocks": 0,
+            "coarse_prefix_blocks": 2117,
+            "score": {
+              "ev_p0": 0.16265585824457995,
+              "br0": 0.18515294351319556,
+              "br1": -0.13852325047610475,
+              "gain0": 0.022497085268615602,
+              "gain1": 0.0241326077684752,
+              "nashconv": 0.0466296930370908,
+              "exploitability": 0.0233148465185454
+            },
+            "sha256": "d07373241378a9d9cf818f93ddd45f54aff6d1a45d7abe7e49f0e52424e567e2"
+          },
+          {
+            "target_cpu": 6,
+            "cpu_s": 6.0,
+            "wall_s": 6.0893623000592925,
+            "blocks": 1745,
+            "coarse_prefix_blocks": 2117,
+            "score": {
+              "ev_p0": 0.16234828965137693,
+              "br0": 0.17644908647239985,
+              "br1": -0.14258617498011408,
+              "gain0": 0.014100796821022915,
+              "gain1": 0.019762114671262848,
+              "nashconv": 0.03386291149228576,
+              "exploitability": 0.01693145574614288
+            },
+            "sha256": "da6ee5754d18883c6e38dd01b0185d51085ab1f72555205dc01d71b9029f0a1f"
+          },
+          {
+            "target_cpu": 10,
+            "cpu_s": 10.0,
+            "wall_s": 10.169536200119182,
+            "blocks": 4139,
+            "coarse_prefix_blocks": 2117,
+            "score": {
+              "ev_p0": 0.1634778164533029,
+              "br0": 0.18011649941506455,
+              "br1": -0.1370072476034645,
+              "gain0": 0.01663868296176166,
+              "gain1": 0.026470568849838394,
+              "nashconv": 0.04310925181160005,
+              "exploitability": 0.021554625905800026
+            },
+            "sha256": "4816bf81001059416af7aa830b418fcccce8c37b358f76a34fac1987d3c8536a"
+          }
+        ]
+      }
+    }
+  ],
+  "python": "3.14.8",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "numpy": "2.5.4",
+  "openblas_threads": "1",
+  "sources": {
+    "run_stratified_chance.py": "f880da9cd4208cf8f0b369afb2b8df7c35ccd4e14b9585e5bd08a5a598c6fe69",
+    "stratified_chance.py": "44481ee1b7748144f89199f0cc2cd06a06a8dcd3e9a1cd312d86f27b938af014",
+    "axis_batches.py": "2348e1a74ab4167fb10b60fd2a1593f9fcec242265c9c1b05f5cdecd604bc6a2",
+    "crossed_batches.py": "5e57992184e37edbc30445310f017c6ac10c4b54751c19b815832a4ed4ee4901",
+    "recall_ablation.py": "fe7d58662f6172389aaabd989fe371d20850cf532b7ab6e85693d272f488676b",
+    "recall_training.py": "a1c924ba831d43223f83015b09a3c92ca06377fc3b207dde8cae6deae5113d9a",
+    "fixed_strategy.py": "9bc2b509ad8e463aecbfa2c55664cef9e1041a799f9c5a87c5fdadcdaa6717f4",
+    "game.py": "08e6a2c71656695bf0eebb2b0d2e481a47c1c6077860529e8066cec0ba9b79c4",
+    "one_face.py": "30cc6d519f4f6a07cdb0908673719cfa811762da566f06fafc5cf77054c3a9fc",
+    "run_fixed_strategy.py": "02844fc09209a3d2a4d694b8c2b85207a71321b77acbcde2785802f27769b800",
+    "run_stratified_holdout.py": "0d89e4e10322c7d5d05813866ab52c2f85fd218ba7e604c1a075d6a142a3b2d8",
+    "recall_bridge.py": "2f937e7459a6194ede846db0ea36e544f35dbc62f76a73becac6b6cb05dcd244",
+    "regret_updates.py": "ef8808d4a49a568c915603d060805b69757045da7e2fdac2f26e911c40db91ce",
+    "run_recall_bridge.py": "5cc90190405dad43b5bb62d897c77a083a23e542e2052de2f68197e86b5929b4",
+    "switch_recall.py": "a16acb10fa0bd71b036549670d3d55ce3e78bb7214cbf4e6acda536d335aadc9",
+    "run_recall_warm_start.py": "a4d795a8efdc348e09d81cca604ad548e75c68c8f32d2b20db33508689795721"
+  },
+  "summary": {
+    "comparisons": [
+      {
+        "target_cpu": 3,
+        "control": "one",
+        "median_ratio": 1.0,
+        "max_ratio": 1.0000000000000013,
+        "wins": 1
+      },
+      {
+        "target_cpu": 3,
+        "control": "cold-switch",
+        "median_ratio": 0.8794748825054612,
+        "max_ratio": 0.9900512090721012,
+        "wins": 4
+      },
+      {
+        "target_cpu": 6,
+        "control": "one",
+        "median_ratio": 0.956215292003401,
+        "max_ratio": 1.0243609919941867,
+        "wins": 2
+      },
+      {
+        "target_cpu": 6,
+        "control": "cold-switch",
+        "median_ratio": 0.8779382197357006,
+        "max_ratio": 1.0681592385892735,
+        "wins": 3
+      },
+      {
+        "target_cpu": 10,
+        "control": "one",
+        "median_ratio": 0.899538015556109,
+        "max_ratio": 1.017264113368756,
+        "wins": 3
+      },
+      {
+        "target_cpu": 10,
+        "control": "cold-switch",
+        "median_ratio": 0.8963897129010335,
+        "max_ratio": 1.138445232589718,
+        "wins": 2
+      }
+    ],
+    "max_cpu_error": 0.0,
+    "fixture_gate": true
+  },
+  "archive": "recall-warm-start-policies.npz",
+  "archive_sha256": "4ffe233b05482e716030f112b5fe8b7070a4c640847f331a6765c133df9512d6",
+  "wall_seconds": 111.99471350002568,
+  "cpu_seconds": 109.609375,
+  "peak_memory": {
+    "bytes": 50225152,
+    "kind": "Windows process peak working set"
+  }
+}

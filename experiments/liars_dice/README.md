@@ -170,6 +170,9 @@ the ten-bid games.
 [Selective switch recall](switch-recall-research.md) measures early
 same-face mode-change recall against one- and two-bid controls.
 
+[Warm-start study](recall-warm-start-research.md) charges coarse-policy
+initialization and fine training to a shared CPU budget.
+
 [Selective frontier study](selective-frontier-research.md) combines query
 budgets, feasible-response checks and cold-cost comparisons on exact fixtures.
 
