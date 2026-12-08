@@ -167,6 +167,9 @@ full-history best responses within the two retained bid menus.
 regret, linear averaging and sampled regret clipping at matched CPU in
 the ten-bid games.
 
+[Selective switch recall](switch-recall-research.md) measures early
+same-face mode-change recall against one- and two-bid controls.
+
 [Selective frontier study](selective-frontier-research.md) combines query
 budgets, feasible-response checks and cold-cost comparisons on exact fixtures.
 

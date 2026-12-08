@@ -333,6 +333,15 @@ recall and 0.971 at one-bid recall, so it misses the combined criterion.
 The clipped variant loses all eight final comparisons. The full-rule
 response-search gate remains closed.
 
+## Early same-face switch recall (#49)
+
+[Study and reproduction](switch-recall-research.md) retain 24 scores
+and 12 final policies. Exhaustive fixture-history projection and dense
+best-response replay check the abstraction. The full-rule table inventory
+is 126.5 MiB. At the final CPU budget the median NashConv ratio is 0.595
+against two-bid recall and 1.008 against one-bid recall. The declared
+quality criterion fails.
+
 ## Selective frontier queries (#49)
 
 [Combined study](selective-frontier-research.md) retains six methods,

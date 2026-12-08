@@ -1,0 +1,569 @@
+{
+  "seeds": [
+    490181,
+    490182
+  ],
+  "targets_cpu": [
+    3,
+    10
+  ],
+  "block_size": 8,
+  "max_blocks": 32768,
+  "max_training_wall": 45.0,
+  "full_table_inventory": {
+    "switch": {
+      "states": 381,
+      "action_edges": 32910,
+      "two_float64_tables_bytes": 132693120
+    },
+    "one": {
+      "states": 300,
+      "action_edges": 22644,
+      "two_float64_tables_bytes": 91300608
+    },
+    "two": {
+      "states": 22346,
+      "action_edges": 1124395,
+      "two_float64_tables_bytes": 4533560640
+    }
+  },
+  "pairs": [
+    {
+      "quantity": 2,
+      "seed": 490181,
+      "methods": {
+        "one": [
+          {
+            "blocks": 1123,
+            "cpu_s": 3.0,
+            "wall_s": 3.0263561999599915,
+            "target": 3,
+            "score": {
+              "ev_p0": 0.14882505293061973,
+              "br0": 0.17351210634748224,
+              "br1": -0.12220676360149285,
+              "gain0": 0.024687053416862503,
+              "gain1": 0.026618289329126882,
+              "nashconv": 0.051305342745989385,
+              "exploitability": 0.025652671372994693
+            },
+            "policy_sha256": "b885d69b8d9999144f706d91f464a71bd447348cc776a3aebd74d87f46a73721"
+          },
+          {
+            "blocks": 3864,
+            "cpu_s": 10.0,
+            "wall_s": 10.097061799984658,
+            "target": 10,
+            "score": {
+              "ev_p0": 0.15141216377264968,
+              "br0": 0.16703119976127234,
+              "br1": -0.13619419882167944,
+              "gain0": 0.01561903598862266,
+              "gain1": 0.015217964950970247,
+              "nashconv": 0.030837000939592907,
+              "exploitability": 0.015418500469796453
+            },
+            "policy_sha256": "9fe27d30547ffb85c2cc449bdd24ac66d72970dbafb47eb38a6281771605c626"
+          }
+        ],
+        "two": [
+          {
+            "blocks": 266,
+            "cpu_s": 3.0,
+            "wall_s": 3.0765387999999803,
+            "target": 3,
+            "score": {
+              "ev_p0": 0.13091616284540034,
+              "br0": 0.21087078675541598,
+              "br1": -0.059127915059274276,
+              "gain0": 0.07995462391001565,
+              "gain1": 0.07178824778612605,
+              "nashconv": 0.1517428716961417,
+              "exploitability": 0.07587143584807085
+            },
+            "policy_sha256": "18f6aea9074535c1289fbf71b280c367f06eadbd1e1f42f76606e759274a4b12"
+          },
+          {
+            "blocks": 893,
+            "cpu_s": 10.015625,
+            "wall_s": 10.15237669995986,
+            "target": 10,
+            "score": {
+              "ev_p0": 0.14432668487856667,
+              "br0": 0.177011323437911,
+              "br1": -0.11689556477368725,
+              "gain0": 0.03268463855934434,
+              "gain1": 0.027431120104879428,
+              "nashconv": 0.060115758664223765,
+              "exploitability": 0.030057879332111882
+            },
+            "policy_sha256": "7d6feea4368ca29c7e8779e080d45cfac0056ffd3f7a14e6f4907b49364a2fde"
+          }
+        ],
+        "switch": [
+          {
+            "blocks": 917,
+            "cpu_s": 3.0,
+            "wall_s": 3.027048100018874,
+            "target": 3,
+            "score": {
+              "ev_p0": 0.1470028168829583,
+              "br0": 0.17584581000367908,
+              "br1": -0.11783017411414809,
+              "gain0": 0.028842993120720778,
+              "gain1": 0.02917264276881021,
+              "nashconv": 0.058015635889530986,
+              "exploitability": 0.029007817944765493
+            },
+            "policy_sha256": "8e12fcb54e0847a6762eb9f82e28b241cccce1095d7b86da2ddd52e0fa5b7828"
+          },
+          {
+            "blocks": 3086,
+            "cpu_s": 10.0,
+            "wall_s": 10.052638599998318,
+            "target": 10,
+            "score": {
+              "ev_p0": 0.15130633853630662,
+              "br0": 0.16828195445143745,
+              "br1": -0.13454604318268854,
+              "gain0": 0.01697561591513083,
+              "gain1": 0.016760295353618088,
+              "nashconv": 0.03373591126874892,
+              "exploitability": 0.01686795563437446
+            },
+            "policy_sha256": "9dacca793013425bfa6daf4b9f216353ed44f6d74fbd13f4e462a1ca0184d5a2"
+          }
+        ]
+      }
+    },
+    {
+      "quantity": 2,
+      "seed": 490182,
+      "methods": {
+        "one": [
+          {
+            "blocks": 1122,
+            "cpu_s": 3.0,
+            "wall_s": 3.0395762999833096,
+            "target": 3,
+            "score": {
+              "ev_p0": 0.1466035855125837,
+              "br0": 0.17526674896965297,
+              "br1": -0.1182652737429328,
+              "gain0": 0.028663163457069263,
+              "gain1": 0.028338311769650903,
+              "nashconv": 0.057001475226720166,
+              "exploitability": 0.028500737613360083
+            },
+            "policy_sha256": "7a63c2b0907621e4c3b130eeed2cc702dff11b09a2ca66d955117ccfacfd5f61"
+          },
+          {
+            "blocks": 4029,
+            "cpu_s": 10.0,
+            "wall_s": 10.08088489997317,
+            "target": 10,
+            "score": {
+              "ev_p0": 0.15102804502910272,
+              "br0": 0.17193285484525778,
+              "br1": -0.13453673623472787,
+              "gain0": 0.020904809816155057,
+              "gain1": 0.016491308794374854,
+              "nashconv": 0.03739611861052991,
+              "exploitability": 0.018698059305264955
+            },
+            "policy_sha256": "4b97a3758ce4493ab673d45b8aaec9248e09527b020338a62f1425dce11a803d"
+          }
+        ],
+        "two": [
+          {
+            "blocks": 245,
+            "cpu_s": 3.0,
+            "wall_s": 3.1109080000023823,
+            "target": 3,
+            "score": {
+              "ev_p0": 0.12919323871581428,
+              "br0": 0.2133534113450522,
+              "br1": -0.048404629580532106,
+              "gain0": 0.08416017262923792,
+              "gain1": 0.08078860913528219,
+              "nashconv": 0.1649487817645201,
+              "exploitability": 0.08247439088226005
+            },
+            "policy_sha256": "b7e44fbc9ae5c6a02ee901eda9ebd75c1d1dd8a76f24f846b6f0b70e6d8bd006"
+          },
+          {
+            "blocks": 956,
+            "cpu_s": 10.0,
+            "wall_s": 10.201003099937225,
+            "target": 10,
+            "score": {
+              "ev_p0": 0.14562205921091678,
+              "br0": 0.17098358093650795,
+              "br1": -0.11980749000134307,
+              "gain0": 0.02536152172559117,
+              "gain1": 0.025814569209573715,
+              "nashconv": 0.051176090935164883,
+              "exploitability": 0.025588045467582442
+            },
+            "policy_sha256": "76738c47f472643a9b49341ef0a0d929a02d5670ed3e0170cda3c6ecc129ca3d"
+          }
+        ],
+        "switch": [
+          {
+            "blocks": 768,
+            "cpu_s": 3.0,
+            "wall_s": 2.9958518999628723,
+            "target": 3,
+            "score": {
+              "ev_p0": 0.14435956703939237,
+              "br0": 0.17862888243580466,
+              "br1": -0.10557920699595152,
+              "gain0": 0.034269315396412287,
+              "gain1": 0.03878036004344085,
+              "nashconv": 0.07304967543985313,
+              "exploitability": 0.03652483771992657
+            },
+            "policy_sha256": "677e11377a7392ee8bf111bdf65eb5823964653660009af63f584fad350c091b"
+          },
+          {
+            "blocks": 2950,
+            "cpu_s": 10.0,
+            "wall_s": 10.113172799989115,
+            "target": 10,
+            "score": {
+              "ev_p0": 0.1506301610979452,
+              "br0": 0.1678016969743148,
+              "br1": -0.13565473221345983,
+              "gain0": 0.017171535876369604,
+              "gain1": 0.014975428884485359,
+              "nashconv": 0.03214696476085496,
+              "exploitability": 0.01607348238042748
+            },
+            "policy_sha256": "323fa7c736ea7d70c7803ef34cd372d5477523295f5ccbcf2b690a8d7bacd6c4"
+          }
+        ]
+      }
+    },
+    {
+      "quantity": 3,
+      "seed": 490181,
+      "methods": {
+        "one": [
+          {
+            "blocks": 1436,
+            "cpu_s": 3.0,
+            "wall_s": 3.02650109998649,
+            "target": 3,
+            "score": {
+              "ev_p0": 0.15965329497381633,
+              "br0": 0.18428124180074199,
+              "br1": -0.12732951240781526,
+              "gain0": 0.02462794682692565,
+              "gain1": 0.032323782566001075,
+              "nashconv": 0.056951729392926725,
+              "exploitability": 0.028475864696463363
+            },
+            "policy_sha256": "b03d9cd981038bd1659e910e27f2c08845125612abff44b01b7289fb37ea6ad9"
+          },
+          {
+            "blocks": 3993,
+            "cpu_s": 10.0,
+            "wall_s": 10.132268499961356,
+            "target": 10,
+            "score": {
+              "ev_p0": 0.1604644032622333,
+              "br0": 0.177331794319821,
+              "br1": -0.13770678941940115,
+              "gain0": 0.016867391057587694,
+              "gain1": 0.022757613842832147,
+              "nashconv": 0.03962500490041984,
+              "exploitability": 0.01981250245020992
+            },
+            "policy_sha256": "945d7949322177d7d7321c4acb3136f5d2945d64568a8f3ed31655682d689777"
+          }
+        ],
+        "two": [
+          {
+            "blocks": 332,
+            "cpu_s": 3.0,
+            "wall_s": 3.078874899976654,
+            "target": 3,
+            "score": {
+              "ev_p0": 0.15429959404081844,
+              "br0": 0.23613085890224098,
+              "br1": -0.0738531179490444,
+              "gain0": 0.08183126486142253,
+              "gain1": 0.08044647609177405,
+              "nashconv": 0.16227774095319658,
+              "exploitability": 0.08113887047659829
+            },
+            "policy_sha256": "6ede4376a1a14469e27c26a034e23c89cafde4e5f936be849a4ef058c4973484"
+          },
+          {
+            "blocks": 1000,
+            "cpu_s": 10.0,
+            "wall_s": 10.158401400025468,
+            "target": 10,
+            "score": {
+              "ev_p0": 0.1581867811156554,
+              "br0": 0.19114798791258122,
+              "br1": -0.12371135419101,
+              "gain0": 0.032961206796925824,
+              "gain1": 0.034475426924645405,
+              "nashconv": 0.06743663372157123,
+              "exploitability": 0.033718316860785615
+            },
+            "policy_sha256": "16471be93298c1b2b4a3925c4f753f9bb1463963f24a6caf9d172b35a42f5137"
+          }
+        ],
+        "switch": [
+          {
+            "blocks": 1154,
+            "cpu_s": 3.0,
+            "wall_s": 3.039483500033384,
+            "target": 3,
+            "score": {
+              "ev_p0": 0.16042995271501537,
+              "br0": 0.18755158168455852,
+              "br1": -0.12298551981858016,
+              "gain0": 0.02712162896954315,
+              "gain1": 0.037444432896435204,
+              "nashconv": 0.06456606186597835,
+              "exploitability": 0.032283030932989176
+            },
+            "policy_sha256": "210180415f69176d7be5625128bd8ea884f66a7afb1958ff38414c4598fc7c00"
+          },
+          {
+            "blocks": 3598,
+            "cpu_s": 10.0,
+            "wall_s": 10.118349000025773,
+            "target": 10,
+            "score": {
+              "ev_p0": 0.15980033402859622,
+              "br0": 0.17744329769619116,
+              "br1": -0.14089481573142193,
+              "gain0": 0.017642963667594935,
+              "gain1": 0.018905518297174295,
+              "nashconv": 0.03654848196476923,
+              "exploitability": 0.018274240982384615
+            },
+            "policy_sha256": "97818359afac78c83635164a1c88202b04ed999c6361510f919e631c9a314a82"
+          }
+        ]
+      }
+    },
+    {
+      "quantity": 3,
+      "seed": 490182,
+      "methods": {
+        "one": [
+          {
+            "blocks": 1270,
+            "cpu_s": 3.0,
+            "wall_s": 3.022421800007578,
+            "target": 3,
+            "score": {
+              "ev_p0": 0.16090042602101334,
+              "br0": 0.1888026478847469,
+              "br1": -0.12532883024423003,
+              "gain0": 0.02790222186373356,
+              "gain1": 0.035571595776783316,
+              "nashconv": 0.06347381764051688,
+              "exploitability": 0.03173690882025844
+            },
+            "policy_sha256": "eb66e0af7d52c745ed6d917973bb48a1966f399847b1d795a98925141621a8a1"
+          },
+          {
+            "blocks": 4120,
+            "cpu_s": 10.0,
+            "wall_s": 10.09308749999036,
+            "target": 10,
+            "score": {
+              "ev_p0": 0.16321035006227838,
+              "br0": 0.18056291662059812,
+              "br1": -0.14560228004363415,
+              "gain0": 0.017352566558319737,
+              "gain1": 0.01760807001864423,
+              "nashconv": 0.034960636576963966,
+              "exploitability": 0.017480318288481983
+            },
+            "policy_sha256": "6314288a73524f5370408e6b937e4d06c83fbabc73559845507bb8148d4e11a9"
+          }
+        ],
+        "two": [
+          {
+            "blocks": 311,
+            "cpu_s": 3.0,
+            "wall_s": 3.1254804999916814,
+            "target": 3,
+            "score": {
+              "ev_p0": 0.15057674506579602,
+              "br0": 0.242893036891468,
+              "br1": -0.0641339358675909,
+              "gain0": 0.09231629182567197,
+              "gain1": 0.08644280919820511,
+              "nashconv": 0.1787591010238771,
+              "exploitability": 0.08937955051193855
+            },
+            "policy_sha256": "0e0518c6c4562ec0b1aafd0019b652badc4bc3612552900ef00ed0d0e60fc9fd"
+          },
+          {
+            "blocks": 988,
+            "cpu_s": 10.0,
+            "wall_s": 10.3006215999485,
+            "target": 10,
+            "score": {
+              "ev_p0": 0.15607753280074188,
+              "br0": 0.1889754122058657,
+              "br1": -0.12305185825100752,
+              "gain0": 0.032897879405123814,
+              "gain1": 0.03302567454973436,
+              "nashconv": 0.06592355395485817,
+              "exploitability": 0.03296177697742909
+            },
+            "policy_sha256": "80b326b4abd6de646a6c0c2250608bdfddabdb2a1e0ed61d22b4738b4022f728"
+          }
+        ],
+        "switch": [
+          {
+            "blocks": 979,
+            "cpu_s": 3.0,
+            "wall_s": 3.0871012000134215,
+            "target": 3,
+            "score": {
+              "ev_p0": 0.1602463980839811,
+              "br0": 0.19193930782459423,
+              "br1": -0.11912908726914728,
+              "gain0": 0.03169290974061312,
+              "gain1": 0.04111731081483383,
+              "nashconv": 0.07281022055544695,
+              "exploitability": 0.036405110277723474
+            },
+            "policy_sha256": "1ef5ab705913aed9b413ec83592fc503d5a50635d88bd32ecaa7de06d9739c22"
+          },
+          {
+            "blocks": 3445,
+            "cpu_s": 10.0,
+            "wall_s": 10.111943900032202,
+            "target": 10,
+            "score": {
+              "ev_p0": 0.1618825036507478,
+              "br0": 0.18248597210968426,
+              "br1": -0.1394600495895238,
+              "gain0": 0.020603468458936458,
+              "gain1": 0.022422454061224006,
+              "nashconv": 0.043025922520160464,
+              "exploitability": 0.021512961260080232
+            },
+            "policy_sha256": "31732b8bb0f9b8756382d596eae8b4d4e1434392d9f331538ba51050f4e0b63c"
+          }
+        ]
+      }
+    }
+  ],
+  "fixtures": {
+    "2": {
+      "one": {
+        "states": 20,
+        "action_edges": 108,
+        "two_float64_tables_bytes": 435456
+      },
+      "two": {
+        "states": 90,
+        "action_edges": 341,
+        "two_float64_tables_bytes": 1374912
+      },
+      "switch": {
+        "states": 28,
+        "action_edges": 128,
+        "two_float64_tables_bytes": 516096
+      }
+    },
+    "3": {
+      "one": {
+        "states": 20,
+        "action_edges": 110,
+        "two_float64_tables_bytes": 443520
+      },
+      "two": {
+        "states": 92,
+        "action_edges": 350,
+        "two_float64_tables_bytes": 1411200
+      },
+      "switch": {
+        "states": 24,
+        "action_edges": 124,
+        "two_float64_tables_bytes": 499968
+      }
+    }
+  },
+  "python": "3.14.8",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "numpy": "2.5.4",
+  "openblas_threads": "1",
+  "sources": {
+    "run_stratified_chance.py": "f880da9cd4208cf8f0b369afb2b8df7c35ccd4e14b9585e5bd08a5a598c6fe69",
+    "stratified_chance.py": "44481ee1b7748144f89199f0cc2cd06a06a8dcd3e9a1cd312d86f27b938af014",
+    "axis_batches.py": "2348e1a74ab4167fb10b60fd2a1593f9fcec242265c9c1b05f5cdecd604bc6a2",
+    "crossed_batches.py": "5e57992184e37edbc30445310f017c6ac10c4b54751c19b815832a4ed4ee4901",
+    "recall_ablation.py": "fe7d58662f6172389aaabd989fe371d20850cf532b7ab6e85693d272f488676b",
+    "recall_training.py": "a1c924ba831d43223f83015b09a3c92ca06377fc3b207dde8cae6deae5113d9a",
+    "fixed_strategy.py": "9bc2b509ad8e463aecbfa2c55664cef9e1041a799f9c5a87c5fdadcdaa6717f4",
+    "game.py": "08e6a2c71656695bf0eebb2b0d2e481a47c1c6077860529e8066cec0ba9b79c4",
+    "one_face.py": "30cc6d519f4f6a07cdb0908673719cfa811762da566f06fafc5cf77054c3a9fc",
+    "run_fixed_strategy.py": "02844fc09209a3d2a4d694b8c2b85207a71321b77acbcde2785802f27769b800",
+    "run_stratified_holdout.py": "0d89e4e10322c7d5d05813866ab52c2f85fd218ba7e604c1a075d6a142a3b2d8",
+    "recall_bridge.py": "2f937e7459a6194ede846db0ea36e544f35dbc62f76a73becac6b6cb05dcd244",
+    "run_recall_bridge.py": "5cc90190405dad43b5bb62d897c77a083a23e542e2052de2f68197e86b5929b4",
+    "regret_updates.py": "ef8808d4a49a568c915603d060805b69757045da7e2fdac2f26e911c40db91ce",
+    "recall_inventory.py": "93c6af94b192961274d4df22504aa316a904f1e78cfac5b33a15363d692f0b40",
+    "switch_recall.py": "a16acb10fa0bd71b036549670d3d55ce3e78bb7214cbf4e6acda536d335aadc9",
+    "run_switch_recall.py": "91db59fd833af01d9df394ebc316beb9c4d80e3cc6655ef372282a5843d7a677"
+  },
+  "summary": {
+    "comparisons": [
+      {
+        "target": 3,
+        "control": "one",
+        "median_ratio": 1.1403943092046966,
+        "max_ratio": 1.281540085573262,
+        "wins": 0,
+        "cases": 4
+      },
+      {
+        "target": 3,
+        "control": "two",
+        "median_ratio": 0.40259148485282903,
+        "max_ratio": 0.4428627763019094,
+        "wins": 4,
+        "cases": 4
+      },
+      {
+        "target": 10,
+        "control": "one",
+        "median_ratio": 1.0081832917373004,
+        "max_ratio": 1.2306961981496305,
+        "wins": 2,
+        "cases": 4
+      },
+      {
+        "target": 10,
+        "control": "two",
+        "median_ratio": 0.5946731168947974,
+        "max_ratio": 0.65266388019103,
+        "wins": 4,
+        "cases": 4
+      }
+    ],
+    "max_cpu_error": 0.0015624999999999112,
+    "fixture_gate": false
+  },
+  "archive": "switch-recall-policies.npz",
+  "archive_sha256": "d62d299185b0c75484ba4b50594ffa9d14f34b822c40c18a160cb29f671d4ebc",
+  "wall_seconds": 124.0542548999947,
+  "cpu_seconds": 122.234375,
+  "peak_memory": {
+    "bytes": 55238656,
+    "kind": "Windows process peak working set"
+  }
+}
