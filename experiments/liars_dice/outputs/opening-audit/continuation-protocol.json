@@ -1,0 +1,29 @@
+{
+  "hero_hand": [
+    1,
+    1,
+    2,
+    3,
+    5
+  ],
+  "seed": 490241,
+  "tolerance": 0.02,
+  "policy_sha256": "67d99c962a679dfb7036b775a23cf3e34ecc5e190fe9ef283a37a7b1195f87df",
+  "library_sha256": "d328507115fe27d66139c4ffd76fb3b9bf44d2ddb37595015a6c85b98fd87630",
+  "sources_lf": {
+    "game.py": "08e6a2c71656695bf0eebb2b0d2e481a47c1c6077860529e8066cec0ba9b79c4",
+    "fixed_strategy.py": "9bc2b509ad8e463aecbfa2c55664cef9e1041a799f9c5a87c5fdadcdaa6717f4",
+    "recall_training.py": "a1c924ba831d43223f83015b09a3c92ca06377fc3b207dde8cae6deae5113d9a",
+    "profile_values.py": "1735c283ab03a617542d5857a90d09bb74ab51e725446f9159a0fd5c464cbbeb",
+    "strategic_reply.py": "0bb672d9e577094c2f9474cf86ca180e06eace9b517cb690d48435972122b6e7",
+    "native_reply.cpp": "a2b4fdc6161272ea20c27fb18372ca7b87599573e4e2d6f0343adaf60e57ad92",
+    "native_reply.py": "3fce337eaa51f0548aabf6ff95a42d64e2cade054a792c47553c221280e42c54",
+    "run_fixed_strategy.py": "02844fc09209a3d2a4d694b8c2b85207a71321b77acbcde2785802f27769b800",
+    "run_continuation.py": "1268bde6c3e300803f121e24c72ff037c1472dd7f2693b1ed1bed05f4fd2bf84"
+  },
+  "platform": "Windows-11-10.0.26300-SP0",
+  "openblas_threads": "1",
+  "sampling_mix": 0.0,
+  "focus_hand": false,
+  "audit_rows": true
+}

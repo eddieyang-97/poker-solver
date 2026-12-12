@@ -173,6 +173,9 @@ same-face mode-change recall against one- and two-bid controls.
 [Warm-start study](recall-warm-start-research.md) charges coarse-policy
 initialization and fine training to a shared CPU budget.
 
+[Native solver and local MCP](native-solver-research.md) adds compiled full-rule training,
+conditional endgames and audited strategic replies.
+
 [Selective frontier study](selective-frontier-research.md) combines query
 budgets, feasible-response checks and cold-cost comparisons on exact fixtures.
 

@@ -1,0 +1,821 @@
+{
+  "status": "completed",
+  "runs": [
+    {
+      "seed": 490221,
+      "array_bytes": 91300608,
+      "checkpoints": [
+        {
+          "blocks": 4096,
+          "training_cpu_seconds": 10.5625,
+          "quality": {
+            "seats": [
+              {
+                "seat": 0,
+                "depth": 1,
+                "max_nodes": 32,
+                "lower": 0.1094433717443301,
+                "upper": 0.9642533033585298,
+                "width": 0.8548099316141997,
+                "stats": {
+                  "expanded_own_nodes": 1,
+                  "depth_frontiers": 10189,
+                  "budget_frontiers": 0,
+                  "forced_challenges": 143,
+                  "opponent_nodes": 144,
+                  "maximum_history": 2,
+                  "incumbent_nodes": 0,
+                  "incumbent_frontiers": 0
+                },
+                "formally_interval_certified": false,
+                "independent_scalar_replay": {
+                  "seed": 494317,
+                  "games": 2000,
+                  "ev_p0": 0.072,
+                  "hoeffding95_individual": [
+                    0.011263853809169479,
+                    0.13273614619083052
+                  ],
+                  "mean_bids": 1.4635,
+                  "not_simultaneous_intervals": true
+                },
+                "replay_matches_lower_within_individual95": true
+              },
+              {
+                "seat": 1,
+                "depth": 1,
+                "max_nodes": 32,
+                "lower": 0.3590915627774234,
+                "upper": 0.953976604822149,
+                "width": 0.5948850420447256,
+                "stats": {
+                  "expanded_own_nodes": 32,
+                  "depth_frontiers": 253893,
+                  "budget_frontiers": 111,
+                  "forced_challenges": 4029,
+                  "opponent_nodes": 4061,
+                  "maximum_history": 3,
+                  "incumbent_nodes": 0,
+                  "incumbent_frontiers": 0
+                },
+                "formally_interval_certified": false,
+                "independent_scalar_replay": {
+                  "seed": 494318,
+                  "games": 2000,
+                  "ev_p0": -0.388,
+                  "hoeffding95_individual": [
+                    -0.4487361461908305,
+                    -0.3272638538091695
+                  ],
+                  "mean_bids": 2.66,
+                  "not_simultaneous_intervals": true
+                },
+                "replay_matches_lower_within_individual95": true
+              }
+            ],
+            "nashconv_lower": 0.4685349345217535,
+            "nashconv_upper": 1.9182299081806788,
+            "wall_seconds": 6.48117339995224,
+            "cpu_seconds": 6.25,
+            "arithmetic": "float64 structural bounds, not formal interval certificates",
+            "responder": "full-history depth-one continuation search; every legal action, bounded own nodes"
+          },
+          "sampled_hands": [
+            252,
+            252
+          ]
+        },
+        {
+          "blocks": 16384,
+          "training_cpu_seconds": 43.625,
+          "quality": {
+            "seats": [
+              {
+                "seat": 0,
+                "depth": 1,
+                "max_nodes": 32,
+                "lower": 0.0024070929010990287,
+                "upper": 0.9577187233511343,
+                "width": 0.9553116304500352,
+                "stats": {
+                  "expanded_own_nodes": 1,
+                  "depth_frontiers": 10189,
+                  "budget_frontiers": 0,
+                  "forced_challenges": 143,
+                  "opponent_nodes": 144,
+                  "maximum_history": 2,
+                  "incumbent_nodes": 0,
+                  "incumbent_frontiers": 0
+                },
+                "formally_interval_certified": false,
+                "independent_scalar_replay": {
+                  "seed": 506605,
+                  "games": 2000,
+                  "ev_p0": 0.021,
+                  "hoeffding95_individual": [
+                    -0.03973614619083052,
+                    0.08173614619083051
+                  ],
+                  "mean_bids": 1.546,
+                  "not_simultaneous_intervals": true
+                },
+                "replay_matches_lower_within_individual95": true
+              },
+              {
+                "seat": 1,
+                "depth": 1,
+                "max_nodes": 32,
+                "lower": 0.4684429065553066,
+                "upper": 0.9302342611385886,
+                "width": 0.461791354583282,
+                "stats": {
+                  "expanded_own_nodes": 32,
+                  "depth_frontiers": 249918,
+                  "budget_frontiers": 111,
+                  "forced_challenges": 3999,
+                  "opponent_nodes": 4031,
+                  "maximum_history": 3,
+                  "incumbent_nodes": 0,
+                  "incumbent_frontiers": 0
+                },
+                "formally_interval_certified": false,
+                "independent_scalar_replay": {
+                  "seed": 506606,
+                  "games": 2000,
+                  "ev_p0": -0.466,
+                  "hoeffding95_individual": [
+                    -0.5267361461908305,
+                    -0.4052638538091695
+                  ],
+                  "mean_bids": 2.6545,
+                  "not_simultaneous_intervals": true
+                },
+                "replay_matches_lower_within_individual95": true
+              }
+            ],
+            "nashconv_lower": 0.47084999945640565,
+            "nashconv_upper": 1.887952984489723,
+            "wall_seconds": 5.9357660000096075,
+            "cpu_seconds": 5.71875,
+            "arithmetic": "float64 structural bounds, not formal interval certificates",
+            "responder": "full-history depth-one continuation search; every legal action, bounded own nodes"
+          },
+          "sampled_hands": [
+            252,
+            252
+          ]
+        },
+        {
+          "blocks": 32768,
+          "training_cpu_seconds": 84.125,
+          "quality": {
+            "seats": [
+              {
+                "seat": 0,
+                "depth": 1,
+                "max_nodes": 32,
+                "lower": -0.007462513426762693,
+                "upper": 0.9572565373492409,
+                "width": 0.9647190507760036,
+                "stats": {
+                  "expanded_own_nodes": 1,
+                  "depth_frontiers": 10189,
+                  "budget_frontiers": 0,
+                  "forced_challenges": 143,
+                  "opponent_nodes": 144,
+                  "maximum_history": 2,
+                  "incumbent_nodes": 0,
+                  "incumbent_frontiers": 0
+                },
+                "formally_interval_certified": false,
+                "independent_scalar_replay": {
+                  "seed": 522989,
+                  "games": 2000,
+                  "ev_p0": -0.015,
+                  "hoeffding95_individual": [
+                    -0.07573614619083052,
+                    0.045736146190830516
+                  ],
+                  "mean_bids": 1.596,
+                  "not_simultaneous_intervals": true
+                },
+                "replay_matches_lower_within_individual95": true
+              },
+              {
+                "seat": 1,
+                "depth": 1,
+                "max_nodes": 32,
+                "lower": 0.44651421839161964,
+                "upper": 0.9419415263847855,
+                "width": 0.4954273079931658,
+                "stats": {
+                  "expanded_own_nodes": 32,
+                  "depth_frontiers": 249918,
+                  "budget_frontiers": 111,
+                  "forced_challenges": 3999,
+                  "opponent_nodes": 4031,
+                  "maximum_history": 3,
+                  "incumbent_nodes": 0,
+                  "incumbent_frontiers": 0
+                },
+                "formally_interval_certified": false,
+                "independent_scalar_replay": {
+                  "seed": 522990,
+                  "games": 2000,
+                  "ev_p0": -0.439,
+                  "hoeffding95_individual": [
+                    -0.4997361461908305,
+                    -0.3782638538091695
+                  ],
+                  "mean_bids": 2.6495,
+                  "not_simultaneous_intervals": true
+                },
+                "replay_matches_lower_within_individual95": true
+              }
+            ],
+            "nashconv_lower": 0.43905170496485696,
+            "nashconv_upper": 1.8991980637340262,
+            "wall_seconds": 6.438055300037377,
+            "cpu_seconds": 6.3125,
+            "arithmetic": "float64 structural bounds, not formal interval certificates",
+            "responder": "full-history depth-one continuation search; every legal action, bounded own nodes"
+          },
+          "sampled_hands": [
+            252,
+            252
+          ],
+          "policy": {
+            "file": "native-linear-490221.npz",
+            "bytes": 4567937,
+            "sha256": "67d99c962a679dfb7036b775a23cf3e34ecc5e190fe9ef283a37a7b1195f87df",
+            "probabilities_sha256": "6d27a930435e359fb2ee1ef699764b5b59a8ed47b18358fab151ec7fde2d81fc"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 490222,
+      "array_bytes": 91300608,
+      "checkpoints": [
+        {
+          "blocks": 4096,
+          "training_cpu_seconds": 11.09375,
+          "quality": {
+            "seats": [
+              {
+                "seat": 0,
+                "depth": 1,
+                "max_nodes": 32,
+                "lower": 0.06883659875228454,
+                "upper": 0.9695864071723522,
+                "width": 0.9007498084200677,
+                "stats": {
+                  "expanded_own_nodes": 1,
+                  "depth_frontiers": 10189,
+                  "budget_frontiers": 0,
+                  "forced_challenges": 143,
+                  "opponent_nodes": 144,
+                  "maximum_history": 2,
+                  "incumbent_nodes": 0,
+                  "incumbent_frontiers": 0
+                },
+                "formally_interval_certified": false,
+                "independent_scalar_replay": {
+                  "seed": 494318,
+                  "games": 2000,
+                  "ev_p0": 0.096,
+                  "hoeffding95_individual": [
+                    0.035263853809169486,
+                    0.1567361461908305
+                  ],
+                  "mean_bids": 1.466,
+                  "not_simultaneous_intervals": true
+                },
+                "replay_matches_lower_within_individual95": true
+              },
+              {
+                "seat": 1,
+                "depth": 1,
+                "max_nodes": 32,
+                "lower": 0.451514683975928,
+                "upper": 0.9287953699679997,
+                "width": 0.47728068599207174,
+                "stats": {
+                  "expanded_own_nodes": 32,
+                  "depth_frontiers": 253893,
+                  "budget_frontiers": 111,
+                  "forced_challenges": 4029,
+                  "opponent_nodes": 4061,
+                  "maximum_history": 3,
+                  "incumbent_nodes": 0,
+                  "incumbent_frontiers": 0
+                },
+                "formally_interval_certified": false,
+                "independent_scalar_replay": {
+                  "seed": 494319,
+                  "games": 2000,
+                  "ev_p0": -0.453,
+                  "hoeffding95_individual": [
+                    -0.5137361461908305,
+                    -0.3922638538091695
+                  ],
+                  "mean_bids": 2.6005,
+                  "not_simultaneous_intervals": true
+                },
+                "replay_matches_lower_within_individual95": true
+              }
+            ],
+            "nashconv_lower": 0.5203512827282125,
+            "nashconv_upper": 1.898381777140352,
+            "wall_seconds": 8.17542050004704,
+            "cpu_seconds": 7.953125,
+            "arithmetic": "float64 structural bounds, not formal interval certificates",
+            "responder": "full-history depth-one continuation search; every legal action, bounded own nodes"
+          },
+          "sampled_hands": [
+            252,
+            252
+          ]
+        },
+        {
+          "blocks": 16384,
+          "training_cpu_seconds": 40.8125,
+          "quality": {
+            "seats": [
+              {
+                "seat": 0,
+                "depth": 1,
+                "max_nodes": 32,
+                "lower": 0.010996485478943212,
+                "upper": 0.9742349566852259,
+                "width": 0.9632384712062827,
+                "stats": {
+                  "expanded_own_nodes": 1,
+                  "depth_frontiers": 10189,
+                  "budget_frontiers": 0,
+                  "forced_challenges": 143,
+                  "opponent_nodes": 144,
+                  "maximum_history": 2,
+                  "incumbent_nodes": 0,
+                  "incumbent_frontiers": 0
+                },
+                "formally_interval_certified": false,
+                "independent_scalar_replay": {
+                  "seed": 506606,
+                  "games": 2000,
+                  "ev_p0": -0.018,
+                  "hoeffding95_individual": [
+                    -0.07873614619083051,
+                    0.04273614619083052
+                  ],
+                  "mean_bids": 1.6215,
+                  "not_simultaneous_intervals": true
+                },
+                "replay_matches_lower_within_individual95": true
+              },
+              {
+                "seat": 1,
+                "depth": 1,
+                "max_nodes": 32,
+                "lower": 0.4366261609715909,
+                "upper": 0.8990898448704581,
+                "width": 0.46246368389886716,
+                "stats": {
+                  "expanded_own_nodes": 32,
+                  "depth_frontiers": 249918,
+                  "budget_frontiers": 111,
+                  "forced_challenges": 3999,
+                  "opponent_nodes": 4031,
+                  "maximum_history": 3,
+                  "incumbent_nodes": 0,
+                  "incumbent_frontiers": 0
+                },
+                "formally_interval_certified": false,
+                "independent_scalar_replay": {
+                  "seed": 506607,
+                  "games": 2000,
+                  "ev_p0": -0.424,
+                  "hoeffding95_individual": [
+                    -0.4847361461908305,
+                    -0.3632638538091695
+                  ],
+                  "mean_bids": 2.56,
+                  "not_simultaneous_intervals": true
+                },
+                "replay_matches_lower_within_individual95": true
+              }
+            ],
+            "nashconv_lower": 0.4476226464505341,
+            "nashconv_upper": 1.8733248015556838,
+            "wall_seconds": 6.069477099983487,
+            "cpu_seconds": 5.96875,
+            "arithmetic": "float64 structural bounds, not formal interval certificates",
+            "responder": "full-history depth-one continuation search; every legal action, bounded own nodes"
+          },
+          "sampled_hands": [
+            252,
+            252
+          ]
+        },
+        {
+          "blocks": 32768,
+          "training_cpu_seconds": 82.1875,
+          "quality": {
+            "seats": [
+              {
+                "seat": 0,
+                "depth": 1,
+                "max_nodes": 32,
+                "lower": 0.003459021743059596,
+                "upper": 0.9874885582066675,
+                "width": 0.9840295364636079,
+                "stats": {
+                  "expanded_own_nodes": 1,
+                  "depth_frontiers": 10189,
+                  "budget_frontiers": 0,
+                  "forced_challenges": 143,
+                  "opponent_nodes": 144,
+                  "maximum_history": 2,
+                  "incumbent_nodes": 0,
+                  "incumbent_frontiers": 0
+                },
+                "formally_interval_certified": false,
+                "independent_scalar_replay": {
+                  "seed": 522990,
+                  "games": 2000,
+                  "ev_p0": 0.001,
+                  "hoeffding95_individual": [
+                    -0.059736146190830515,
+                    0.06173614619083052
+                  ],
+                  "mean_bids": 1.6105,
+                  "not_simultaneous_intervals": true
+                },
+                "replay_matches_lower_within_individual95": true
+              },
+              {
+                "seat": 1,
+                "depth": 1,
+                "max_nodes": 32,
+                "lower": 0.4553458357395124,
+                "upper": 0.9127833788415852,
+                "width": 0.45743754310207285,
+                "stats": {
+                  "expanded_own_nodes": 32,
+                  "depth_frontiers": 249918,
+                  "budget_frontiers": 111,
+                  "forced_challenges": 3999,
+                  "opponent_nodes": 4031,
+                  "maximum_history": 3,
+                  "incumbent_nodes": 0,
+                  "incumbent_frontiers": 0
+                },
+                "formally_interval_certified": false,
+                "independent_scalar_replay": {
+                  "seed": 522991,
+                  "games": 2000,
+                  "ev_p0": -0.456,
+                  "hoeffding95_individual": [
+                    -0.5167361461908305,
+                    -0.3952638538091695
+                  ],
+                  "mean_bids": 2.4715,
+                  "not_simultaneous_intervals": true
+                },
+                "replay_matches_lower_within_individual95": true
+              }
+            ],
+            "nashconv_lower": 0.458804857482572,
+            "nashconv_upper": 1.9002719370482528,
+            "wall_seconds": 6.409430100000463,
+            "cpu_seconds": 6.296875,
+            "arithmetic": "float64 structural bounds, not formal interval certificates",
+            "responder": "full-history depth-one continuation search; every legal action, bounded own nodes"
+          },
+          "sampled_hands": [
+            252,
+            252
+          ],
+          "policy": {
+            "file": "native-linear-490222.npz",
+            "bytes": 4755160,
+            "sha256": "47b8eb8b697959b2fe89629b886e65dc0302e76ca7643702baef67c44c88f544",
+            "probabilities_sha256": "c9419e5cd15060572e4694c59fdde60b3617dbfcc9a5f0ae9f7024d9a5761ca1"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 490223,
+      "array_bytes": 91300608,
+      "checkpoints": [
+        {
+          "blocks": 4096,
+          "training_cpu_seconds": 10.6875,
+          "quality": {
+            "seats": [
+              {
+                "seat": 0,
+                "depth": 1,
+                "max_nodes": 32,
+                "lower": 0.12189065296929348,
+                "upper": 0.9632056017610511,
+                "width": 0.8413149487917576,
+                "stats": {
+                  "expanded_own_nodes": 1,
+                  "depth_frontiers": 10189,
+                  "budget_frontiers": 0,
+                  "forced_challenges": 143,
+                  "opponent_nodes": 144,
+                  "maximum_history": 2,
+                  "incumbent_nodes": 0,
+                  "incumbent_frontiers": 0
+                },
+                "formally_interval_certified": false,
+                "independent_scalar_replay": {
+                  "seed": 494319,
+                  "games": 2000,
+                  "ev_p0": 0.12,
+                  "hoeffding95_individual": [
+                    0.05926385380916948,
+                    0.1807361461908305
+                  ],
+                  "mean_bids": 1.4945,
+                  "not_simultaneous_intervals": true
+                },
+                "replay_matches_lower_within_individual95": true
+              },
+              {
+                "seat": 1,
+                "depth": 1,
+                "max_nodes": 32,
+                "lower": 0.4227327144950108,
+                "upper": 0.9384137500460061,
+                "width": 0.5156810355509953,
+                "stats": {
+                  "expanded_own_nodes": 32,
+                  "depth_frontiers": 253893,
+                  "budget_frontiers": 111,
+                  "forced_challenges": 4029,
+                  "opponent_nodes": 4061,
+                  "maximum_history": 3,
+                  "incumbent_nodes": 0,
+                  "incumbent_frontiers": 0
+                },
+                "formally_interval_certified": false,
+                "independent_scalar_replay": {
+                  "seed": 494320,
+                  "games": 2000,
+                  "ev_p0": -0.392,
+                  "hoeffding95_individual": [
+                    -0.4527361461908305,
+                    -0.3312638538091695
+                  ],
+                  "mean_bids": 2.671,
+                  "not_simultaneous_intervals": true
+                },
+                "replay_matches_lower_within_individual95": true
+              }
+            ],
+            "nashconv_lower": 0.5446233674643043,
+            "nashconv_upper": 1.9016193518070572,
+            "wall_seconds": 6.843117900018115,
+            "cpu_seconds": 6.671875,
+            "arithmetic": "float64 structural bounds, not formal interval certificates",
+            "responder": "full-history depth-one continuation search; every legal action, bounded own nodes"
+          },
+          "sampled_hands": [
+            252,
+            252
+          ]
+        },
+        {
+          "blocks": 16384,
+          "training_cpu_seconds": 41.515625,
+          "quality": {
+            "seats": [
+              {
+                "seat": 0,
+                "depth": 1,
+                "max_nodes": 32,
+                "lower": -0.005153408984511456,
+                "upper": 0.9745065500975508,
+                "width": 0.9796599590820623,
+                "stats": {
+                  "expanded_own_nodes": 1,
+                  "depth_frontiers": 10189,
+                  "budget_frontiers": 0,
+                  "forced_challenges": 143,
+                  "opponent_nodes": 144,
+                  "maximum_history": 2,
+                  "incumbent_nodes": 0,
+                  "incumbent_frontiers": 0
+                },
+                "formally_interval_certified": false,
+                "independent_scalar_replay": {
+                  "seed": 506607,
+                  "games": 2000,
+                  "ev_p0": -0.004,
+                  "hoeffding95_individual": [
+                    -0.06473614619083051,
+                    0.05673614619083052
+                  ],
+                  "mean_bids": 1.6175,
+                  "not_simultaneous_intervals": true
+                },
+                "replay_matches_lower_within_individual95": true
+              },
+              {
+                "seat": 1,
+                "depth": 1,
+                "max_nodes": 32,
+                "lower": 0.4237014839161804,
+                "upper": 0.9218869066764683,
+                "width": 0.49818542276028793,
+                "stats": {
+                  "expanded_own_nodes": 32,
+                  "depth_frontiers": 249918,
+                  "budget_frontiers": 111,
+                  "forced_challenges": 3999,
+                  "opponent_nodes": 4031,
+                  "maximum_history": 3,
+                  "incumbent_nodes": 0,
+                  "incumbent_frontiers": 0
+                },
+                "formally_interval_certified": false,
+                "independent_scalar_replay": {
+                  "seed": 506608,
+                  "games": 2000,
+                  "ev_p0": -0.417,
+                  "hoeffding95_individual": [
+                    -0.4777361461908305,
+                    -0.3562638538091695
+                  ],
+                  "mean_bids": 2.6185,
+                  "not_simultaneous_intervals": true
+                },
+                "replay_matches_lower_within_individual95": true
+              }
+            ],
+            "nashconv_lower": 0.41854807493166896,
+            "nashconv_upper": 1.8963934567740193,
+            "wall_seconds": 6.188304600014817,
+            "cpu_seconds": 6.0625,
+            "arithmetic": "float64 structural bounds, not formal interval certificates",
+            "responder": "full-history depth-one continuation search; every legal action, bounded own nodes"
+          },
+          "sampled_hands": [
+            252,
+            252
+          ]
+        },
+        {
+          "blocks": 32768,
+          "training_cpu_seconds": 82.84375,
+          "quality": {
+            "seats": [
+              {
+                "seat": 0,
+                "depth": 1,
+                "max_nodes": 32,
+                "lower": 0.009402246811827388,
+                "upper": 0.9777691837142637,
+                "width": 0.9683669369024362,
+                "stats": {
+                  "expanded_own_nodes": 1,
+                  "depth_frontiers": 10189,
+                  "budget_frontiers": 0,
+                  "forced_challenges": 143,
+                  "opponent_nodes": 144,
+                  "maximum_history": 2,
+                  "incumbent_nodes": 0,
+                  "incumbent_frontiers": 0
+                },
+                "formally_interval_certified": false,
+                "independent_scalar_replay": {
+                  "seed": 522991,
+                  "games": 2000,
+                  "ev_p0": 0.022,
+                  "hoeffding95_individual": [
+                    -0.03873614619083052,
+                    0.08273614619083051
+                  ],
+                  "mean_bids": 1.6255,
+                  "not_simultaneous_intervals": true
+                },
+                "replay_matches_lower_within_individual95": true
+              },
+              {
+                "seat": 1,
+                "depth": 1,
+                "max_nodes": 32,
+                "lower": 0.4387171693184605,
+                "upper": 0.9109830633670165,
+                "width": 0.472265894048556,
+                "stats": {
+                  "expanded_own_nodes": 32,
+                  "depth_frontiers": 249918,
+                  "budget_frontiers": 111,
+                  "forced_challenges": 3999,
+                  "opponent_nodes": 4031,
+                  "maximum_history": 3,
+                  "incumbent_nodes": 0,
+                  "incumbent_frontiers": 0
+                },
+                "formally_interval_certified": false,
+                "independent_scalar_replay": {
+                  "seed": 522992,
+                  "games": 2000,
+                  "ev_p0": -0.435,
+                  "hoeffding95_individual": [
+                    -0.4957361461908305,
+                    -0.3742638538091695
+                  ],
+                  "mean_bids": 2.5375,
+                  "not_simultaneous_intervals": true
+                },
+                "replay_matches_lower_within_individual95": true
+              }
+            ],
+            "nashconv_lower": 0.4481194161302879,
+            "nashconv_upper": 1.88875224708128,
+            "wall_seconds": 6.44186969997827,
+            "cpu_seconds": 6.390625,
+            "arithmetic": "float64 structural bounds, not formal interval certificates",
+            "responder": "full-history depth-one continuation search; every legal action, bounded own nodes"
+          },
+          "sampled_hands": [
+            252,
+            252
+          ],
+          "policy": {
+            "file": "native-linear-490223.npz",
+            "bytes": 4466418,
+            "sha256": "a81a841e04e549b58a55c2ff89e4cb6ff17727a6edd0be88a256d73c4990e2e8",
+            "probabilities_sha256": "798e3d5e7a39ec8fe70d074a0725dd849dd2e08e362a3441766b0b7a1ec3798a"
+          }
+        }
+      ]
+    }
+  ],
+  "seeds": [
+    490221,
+    490222,
+    490223
+  ],
+  "blocks": [
+    4096,
+    16384,
+    32768
+  ],
+  "averaging": "linear",
+  "nodes_per_seat": 32,
+  "replays_per_seat": 2000,
+  "guard_seconds": 900,
+  "python": "3.14.8",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "numpy": "2.5.4",
+  "openblas_threads": "1",
+  "library_sha256": "756640f1bff071129a14434d436ffd363d6c75295e1bd2d32b9ee7454a2c2c28",
+  "sources_lf": {
+    "game.py": "08e6a2c71656695bf0eebb2b0d2e481a47c1c6077860529e8066cec0ba9b79c4",
+    "fixed_strategy.py": "9bc2b509ad8e463aecbfa2c55664cef9e1041a799f9c5a87c5fdadcdaa6717f4",
+    "recall_training.py": "a1c924ba831d43223f83015b09a3c92ca06377fc3b207dde8cae6deae5113d9a",
+    "crossed_batches.py": "5e57992184e37edbc30445310f017c6ac10c4b54751c19b815832a4ed4ee4901",
+    "axis_batches.py": "2348e1a74ab4167fb10b60fd2a1593f9fcec242265c9c1b05f5cdecd604bc6a2",
+    "native_training.cpp": "d7a486c5d973f16ac7375b80bf5f64754c5a3c51aaef7a34fde500e74a974dc0",
+    "native_training.py": "3024ade5a4781f2cd77ab083d3d67b49f0110ee1c90eecd5ce08f1786141f839",
+    "run_native_training.py": "6be64b91292d4b647e8cf610acca49d17c85b62fa811ff7c1ed05b2ccfac2b45",
+    "run_recall_training.py": "5e9abecd619a95918504ece69290d826edbab30b1b3e1f1153482f7763be4328",
+    "bounded_response.py": "036d53de36e6ad0b6d0834b868f22e9196192a5081d3fc73c4e5e6d76753d373",
+    "guidance.py": "404d9b6bf24023f7b3856f17a9baf6c8b5f83704145924d54272033abc42f443",
+    "run_fixed_strategy.py": "02844fc09209a3d2a4d694b8c2b85207a71321b77acbcde2785802f27769b800"
+  },
+  "parity_probe": {
+    "blocks_per_timed_pass": 16,
+    "order": [
+      "axis",
+      "native",
+      "native",
+      "axis"
+    ],
+    "cpu_seconds": [
+      0.53125,
+      0.046875,
+      0.03125,
+      0.46875
+    ],
+    "errors": {
+      "root_ev": 1.6653345369377348e-16,
+      "regret": 1.2553638034260892e-16,
+      "average": 5.340769097258682e-16
+    },
+    "native_to_axis_cpu_ratio": 0.078125
+  },
+  "wall_seconds": 316.63974860002054,
+  "cpu_seconds": 309.359375,
+  "peak_memory": {
+    "bytes": 319979520,
+    "kind": "Windows process peak working set"
+  }
+}
