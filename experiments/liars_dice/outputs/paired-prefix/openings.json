@@ -1,0 +1,146 @@
+{
+  "policy_sha256": "67d99c962a679dfb7036b775a23cf3e34ecc5e190fe9ef283a37a7b1195f87df",
+  "sources_lf": {
+    "train_opening.py": "38e1a2836b032b5c402a54f4c9b51a282d8c0efa69abde22dcfc96471699a426",
+    "prefix_bounds.py": "570519649f0424ba3b19a5ce5896169030c993cfc1333cd082731b98c56b0d28",
+    "train_defense.py": "7403cfb03aac9e62e170a7317aa6c02f240db84b172dbb56044a0f1400e933dd",
+    "opening_audit.py": "b01fb578c73e681c4467483d5fce50275eb1b2478c471eda2ad9adb1d9121add",
+    "strategic_reply.py": "7106fcaaaa4713dca1eafcf4acc85c97cf51303a25cd65443bd7755578cefcc1",
+    "game.py": "08e6a2c71656695bf0eebb2b0d2e481a47c1c6077860529e8066cec0ba9b79c4",
+    "fixed_strategy.py": "9bc2b509ad8e463aecbfa2c55664cef9e1041a799f9c5a87c5fdadcdaa6717f4",
+    "profile_values.py": "1735c283ab03a617542d5857a90d09bb74ab51e725446f9159a0fd5c464cbbeb",
+    "recall_training.py": "a1c924ba831d43223f83015b09a3c92ca06377fc3b207dde8cae6deae5113d9a"
+  },
+  "runs": {
+    "16": {
+      "trace": [
+        {
+          "step": 1,
+          "lower": 0.06932861791781757,
+          "upper": 0.7836369051026504,
+          "selected": 1
+        },
+        {
+          "step": 2,
+          "lower": -0.3127633948306684,
+          "upper": 0.7353378978917655,
+          "selected": 2
+        },
+        {
+          "step": 4,
+          "lower": 0.22251615908077477,
+          "upper": 0.7343828186667393,
+          "selected": 4
+        },
+        {
+          "step": 8,
+          "lower": 0.3145205689389983,
+          "upper": 0.5089566543822809,
+          "selected": 8
+        },
+        {
+          "step": 16,
+          "lower": 0.35093119506772785,
+          "upper": 0.444895194878716,
+          "selected": 16
+        },
+        {
+          "step": 32,
+          "lower": 0.37114243267119396,
+          "upper": 0.4167857015396893,
+          "selected": 30
+        },
+        {
+          "step": 64,
+          "lower": 0.3795725139958974,
+          "upper": 0.4128813492362842,
+          "selected": 64
+        },
+        {
+          "step": 128,
+          "lower": 0.3822292868510182,
+          "upper": 0.40634661291224494,
+          "selected": 106
+        },
+        {
+          "step": 256,
+          "lower": 0.3845173866121056,
+          "upper": 0.4005243637037117,
+          "selected": 217
+        }
+      ],
+      "replay": 0.4005243637037117,
+      "sha256": "940e9e3b95a6ac8c5822459eb599c746c42d62d47cb7afea2f780717a9d1bccf",
+      "cpu_seconds": 8.828125,
+      "wall_seconds": 8.94108750000305
+    },
+    "144": {
+      "trace": [
+        {
+          "step": 1,
+          "lower": -0.01821405242715206,
+          "upper": 0.9506455610997915,
+          "selected": 1
+        },
+        {
+          "step": 2,
+          "lower": -0.34165943821193595,
+          "upper": 0.5942143559593767,
+          "selected": 2
+        },
+        {
+          "step": 4,
+          "lower": 0.10644207486709592,
+          "upper": 0.5942143559593767,
+          "selected": 2
+        },
+        {
+          "step": 8,
+          "lower": 0.24248088046395708,
+          "upper": 0.5942143559593767,
+          "selected": 2
+        },
+        {
+          "step": 16,
+          "lower": 0.2674538203575948,
+          "upper": 0.4631008960023281,
+          "selected": 16
+        },
+        {
+          "step": 32,
+          "lower": 0.27573617851598825,
+          "upper": 0.43321566596281397,
+          "selected": 25
+        },
+        {
+          "step": 64,
+          "lower": 0.28274990019183827,
+          "upper": 0.41884365998042383,
+          "selected": 57
+        },
+        {
+          "step": 128,
+          "lower": 0.28791020382269805,
+          "upper": 0.3837725980295053,
+          "selected": 124
+        },
+        {
+          "step": 256,
+          "lower": 0.29159088254927173,
+          "upper": 0.35731000931530604,
+          "selected": 234
+        }
+      ],
+      "replay": 0.35731000931530604,
+      "sha256": "1a5eb192f7e303221352ca52bff863188de0553f62990bd71504fff5bcc0b8df",
+      "cpu_seconds": 29.46875,
+      "wall_seconds": 29.776220699997793
+    }
+  },
+  "wall_seconds": 40.84821609999926,
+  "cpu_seconds": 40.40625,
+  "peak": {
+    "bytes": 384282624,
+    "kind": "Windows process peak working set"
+  }
+}
