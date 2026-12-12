@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 from time import monotonic
 
+from .dice_strategy_tool import NAME as STRATEGY, StrategyInput, StrategyOutput
 from .execution import CalculationError, Runner
 from .liars_dice_tool import AnalysisOutput, MAX_OUTPUT_BYTES, NAME, prepare
 
@@ -13,14 +14,16 @@ from .liars_dice_tool import AnalysisOutput, MAX_OUTPUT_BYTES, NAME, prepare
 class DiceRunner(Runner):
     liars_dice = True
 
-    def __init__(self, timeout=20, rate=30, *, turn_pilot=False):
+    def __init__(self, timeout=20, rate=30, *, turn_pilot=False, dice_strategy=False):
+        self.dice_strategy = dice_strategy
         super().__init__(min(timeout, 20), min(rate, 30), turn_pilot=turn_pilot)
 
     async def run(self, name, arguments):
-        if name != NAME:
+        strategy = self.dice_strategy and name == STRATEGY
+        if name != NAME and not strategy:
             return await super().run(name, arguments)
         try:
-            args = prepare(arguments)
+            args = StrategyInput.model_validate(arguments).model_dump() if strategy else prepare(arguments)
         except (ValueError, TypeError):
             raise CalculationError('invalid_input', 'Invalid Dice analysis arguments; check the tool schema') from None
         now = monotonic()
@@ -33,11 +36,11 @@ class DiceRunner(Runner):
         self.busy = True
         self.starts.append(now)
         try:
-            return await self._run_dice(args)
+            return await self._run_dice(args, strategy)
         finally:
             self.busy = False
 
-    async def _run_dice(self, args):
+    async def _run_dice(self, args, strategy=False):
         process = None
         started = monotonic()
         try:
@@ -47,6 +50,7 @@ class DiceRunner(Runner):
                 env.update(OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='1', MKL_NUM_THREADS='1')
                 spawn = asyncio.create_task(asyncio.create_subprocess_exec(
                     sys.executable, '-I', str(Path(__file__).with_name('liars_dice_worker.py')),
+                    STRATEGY if strategy else NAME,
                     stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE,
                     stderr=asyncio.subprocess.DEVNULL, env=env))
                 try:
@@ -82,7 +86,7 @@ class DiceRunner(Runner):
                         <= 384*1024**2):
                     raise CalculationError('resource_limit', 'Dice worker budget receipt failed')
                 result = {**data['result'], 'execution': dict(measurement, parent_wall_seconds=monotonic()-started)}
-                AnalysisOutput.model_validate(result)
+                (StrategyOutput if strategy else AnalysisOutput).model_validate(result)
                 return result
         except TimeoutError:
             raise CalculationError('timeout', 'Dice calculation exceeded its wall-clock limit') from None

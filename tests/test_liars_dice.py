@@ -18,6 +18,8 @@ import numpy as np
 import uvicorn
 
 from poker_spot.auth import Settings
+from poker_spot.dice_strategy import study
+from poker_spot.dice_strategy_tool import NAME as STRATEGY, StrategyOutput
 from poker_spot.execution import CalculationError, Runner
 from poker_spot.http_server import create_app, create_hosted_turn_pilot_app
 from poker_spot.liars_dice import ARTIFACT, FrozenModel, ModelUnavailable, describe_bid, load_model
@@ -139,13 +141,52 @@ class FrozenDiceTests(unittest.TestCase):
         self.assertEqual(two['posterior'], compiled.analyze(request(second, (2, 3, 4, 5, 6), True))['posterior'])
 
 
+class StrategyTests(unittest.TestCase):
+    def test_every_saved_frequency_and_gate(self):
+        model = load_model()
+        measured = 0
+        for name in ('open-120000', 'ordinary-120000', 'switch-65536'):
+            report = json.loads((RESEARCH/'outputs'/'refined-decisions'/f'{name}.json').read_bytes())
+            history = [describe_bid(model.bids[a]) for a in report['history']]
+            rows = report['private_rows']
+            for index, hand in enumerate(model.hands):
+                output = study(dict(hero_hand=list(reversed(hand)), history=history, hero_seat=len(history)%2))
+                self.assertEqual(output['scope'], 'single_reply')
+                self.assertEqual(output['reply_nashconv'], report['continuation_nashconv'])
+                self.assertEqual(output['hand_regret'], rows['regrets'][index])
+                expected = [dict(move=({'action': 'challenge'} if a == -1 else describe_bid(model.bids[a])),
+                                 probability=prob)
+                            for a, prob in zip(report['root_actions'], rows['probabilities'][index], strict=True) if prob]
+                expected.sort(key=lambda x: -x['probability'])
+                self.assertEqual(output['frequencies'], expected)
+                StrategyOutput.model_validate(dict(output, execution=dict(
+                    platform='win32', limits=None, budget_enforced=False, worker_wall_seconds=0., parent_wall_seconds=0.)))
+                measured = max(measured, len(json.dumps(output).encode()))
+        self.assertLess(measured, MAX_OUTPUT_BYTES-1024)
+
+    def test_exact_history_and_challenge_boundary(self):
+        args = dict(hero_hand=[2]*5, hero_seat=1, history=[bid(3), bid(2, 4, 'zhai'), bid(4)])
+        self.assertIsNone(study(args)['frequencies'])
+        self.assertEqual(study(dict(args, history=[bid(7)]))['status'], 'abstain')
+        self.assertEqual(study(dict(args, history=[bid(8)]))['scope'], 'certain_challenge')
+        with patch('poker_spot.dice_strategy.ARTIFACT', ARTIFACT):
+            with self.assertRaises(ModelUnavailable):
+                study(args)
+
+
 class DiceTransportTests(unittest.IsolatedAsyncioTestCase):
     async def test_official_sdk_discovery_worker_and_error(self):
+        await self.check_transport(False)
+
+    async def test_strategy_sdk(self):
+        await self.check_transport(True)
+
+    async def check_transport(self, strategy):
         sock = socket.socket()
         self.addCleanup(sock.close)
         sock.bind(('127.0.0.1', 0))
         url = f'http://127.0.0.1:{sock.getsockname()[1]}/mcp'
-        server = uvicorn.Server(uvicorn.Config(create_app(Settings(local_token=TOKEN), liars_dice=True),
+        server = uvicorn.Server(uvicorn.Config(create_app(Settings(local_token=TOKEN), liars_dice=True, dice_strategy=strategy),
                                               log_level='warning', ws='none'))
         thread = Thread(target=server.run, kwargs={'sockets': [sock]}, daemon=True)
         thread.start()
@@ -167,7 +208,26 @@ class DiceTransportTests(unittest.IsolatedAsyncioTestCase):
                 async with ClientSession(read, write) as session:
                     await session.initialize()
                     names = {tool.name for tool in (await session.list_tools()).tools}
-                    self.assertEqual(names, {'solve_river', 'evaluate_river_call', NAME})
+                    expected = {'solve_river', 'evaluate_river_call', NAME}
+                    if strategy:
+                        self.assertEqual(names, expected | {STRATEGY})
+                        for history, scope in (([], 'single_reply'), ([bid(4)], 'single_reply'),
+                                               ([bid(3), bid(2, 4, 'zhai')], 'single_reply'),
+                                               ([bid(3)], 'unsupported_history'), (longest_history(), 'certain_challenge')):
+                            args = dict(hero_hand=[1, 1, 2, 3, 5], history=history, hero_seat=len(history)%2)
+                            call = await session.call_tool(STRATEGY, args)
+                            self.assertFalse(call.isError, call.content)
+                            data = call.structuredContent
+                            self.assertEqual(data['scope'], scope)
+                            self.assertEqual(data, json.loads(call.content[0].text))
+                            if sys.platform == 'linux':
+                                self.assertTrue(data['execution']['budget_enforced'])
+                            print('STRATEGY_SDK', len(history), data['execution'], flush=True)
+                        for invalid in (dict(args, hero_seat=1), dict(args, opponent_hand=[1]*5),
+                                        dict(args, history=[bid(2)], hero_seat=1)):
+                            self.assertTrue((await session.call_tool(STRATEGY, invalid)).isError)
+                        return
+                    self.assertEqual(names, expected)
                     timings = []
                     for args, status in ((request(), 'ok'), (request([bid(5)]), 'ok'),
                                          (request([bid(3), bid(2, 4, 'zhai')]), 'ok'),
@@ -237,6 +297,11 @@ class DiceTransportTests(unittest.IsolatedAsyncioTestCase):
             with patch.dict('os.environ', {'POKER_LIARS_DICE_V1': '1'}):
                 opted_in = create_hosted_turn_pilot_app()
                 self.assertFalse(getattr(create_app(settings).state.runner, 'liars_dice', False))
+            with patch.dict('os.environ', {'POKER_LIARS_DICE_V1': '1', 'POKER_DICE_STRATEGY_V1': '1'}):
+                strategy_app = create_hosted_turn_pilot_app()
+            with TestClient(strategy_app, base_url='https://poker.example') as client:
+                self.assertEqual(client.get('/health').json()['additional_tools'], [NAME, STRATEGY])
+                self.assertEqual(client.post('/mcp', json={}).status_code, 401)
             with TestClient(opted_in, base_url='https://poker.example') as client:
                 self.assertFalse(getattr(original.state.runner, 'liars_dice', False))
                 self.assertTrue(client.app.state.runner.turn_pilot)

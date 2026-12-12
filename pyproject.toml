@@ -18,4 +18,4 @@ select = ["E9", "F"]
 include = ["poker_spot*"]
 
 [tool.setuptools.package-data]
-poker_spot = ["data/liars_dice_v1.npz"]
+poker_spot = ["data/liars_dice_v1.npz", "data/dice_strategy_v1.npz"]
