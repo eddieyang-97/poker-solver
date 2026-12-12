@@ -201,3 +201,47 @@ The ordinary and opening solve times above exceed the hosted 20-second
 worker budget, and Windows RSS does not measure Linux address space.
 Hosted strategies still require an independently measured release
 candidate and the applicable strategy-quality evidence.
+
+## Shared strategies for three exact histories
+
+The optional offline refinement shifts probability from each failing row
+toward its best move against the trained replies until its regret is 0.019.
+All passing rows stay fixed. The opponent can respond to the new bid
+distribution, so we recompute the minimum over every legal reply for
+each opponent type after integrating the hidden Hero hand. Both 0.02
+checks apply to the new pair. Each history has one shared strategy
+for all hands. These three local solves use model-conditioned ranges
+and frozen play after the reply. Combining their decisions across a
+round has no equilibrium guarantee.
+
+| History | Blocks | Rows changed | Public gap | Max hand regret | Admitted | Offline CPU s |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Opening | 120000 | 4 | 0.014595 | 0.019000 | 252/252 | 178.28 |
+| 4 fours 飞 | 65536 | 14 | 0.020151 | 0.019000 | 0/252 | 73.17 |
+| 4 fours 飞 | 120000 | 5 | 0.008123 | 0.019970 | 252/252 | 141.11 |
+| 3 fours 飞, 2 fours 斋 | 65536 | 159 | 0.008450 | 0.019638 | 252/252 | 91.94 |
+
+These desktop timings include concurrent research workloads. The earlier
+worked examples refer to the original runs. To regenerate, use the
+run_continuation.py command above with --refine --audit-rows and the
+corresponding --case open, ordinary or switch and --blocks from the table.
+Use a separate output directory from the originals. Run the following
+from the repository root with one OpenBLAS thread to replay the saved
+first strategies with the full-profile evaluator and serve the accepted
+rows locally. The replay checks the worst reply using a separate traversal
+of the same policy graph. Reproducing the upper endpoint requires retraining.
+
+```sh
+D=experiments/liars_dice
+R=$D/outputs/refined-decisions
+python "$D/replay_decisions.py"
+python "$D/mcp_round.py" --policy "$D/outputs/native-training/native-linear-490221.npz" \
+  --opening-audit "$R/open-120000.json" \
+  --decision-audit "$R/ordinary-120000.json" \
+  --decision-audit "$R/switch-65536.json"
+```
+
+Use the same flags for solve_round.py. Up to eight non-opening audits
+can be configured by the local operator. Tractable full suffixes take
+precedence. Other histories use the original online computation and
+can abstain. The local results cover three public histories only.

@@ -37,6 +37,7 @@ def main():
     parser.add_argument('--focus-hand', action='store_true')
     parser.add_argument('--guaranteed-checks', action='store_true')
     parser.add_argument('--audit-rows', action='store_true')
+    parser.add_argument('--refine', action='store_true', help='Refine high-regret rows and repeat the best-reply audit')
     args = parser.parse_args()
     if args.blocks is not None and (args.case is None or not 1 <= args.blocks <= 120000):
         parser.error('An override needs a case and a block count between 1 and 120000')
@@ -53,7 +54,7 @@ def main():
                                for name in SOURCES},
                 'platform': platform.platform(), 'openblas_threads': os.getenv('OPENBLAS_NUM_THREADS'),
                 'sampling_mix': args.sampling_mix, 'focus_hand': args.focus_hand, 'audit_rows': args.audit_rows,
-                'guaranteed_checks': args.guaranteed_checks}
+                'guaranteed_checks': args.guaranteed_checks, 'refine': args.refine}
     (args.out_dir/'continuation-protocol.json').write_text(json.dumps(protocol, indent=2)+'\n', encoding='utf-8')
     hand = game.hands.index(HAND)
     for name, bids, checkpoints in CASES:
@@ -66,7 +67,7 @@ def main():
             start, cpu = perf_counter(), process_time()
             row = solver.analyze(hand, history, library=args.library, blocks=blocks, seed=SEED,
                                  sampling_mix=args.sampling_mix, focus_hand=args.focus_hand,
-                                 audit_rows=args.audit_rows, guaranteed_checks=args.guaranteed_checks)
+                                 audit_rows=args.audit_rows, guaranteed_checks=args.guaranteed_checks, refine=args.refine)
             row.update(wall=perf_counter()-start, cpu=process_time()-cpu, peak=peak_memory(), history=history)
             path = args.out_dir/f'{name}-{blocks}.json'
             entries = (f'  {json.dumps(key)}: {json.dumps(value, allow_nan=False, separators=(",", ":"))}'

@@ -9,7 +9,8 @@ import numpy as np
 
 from endgame_solver import conditional_endgame
 from game import Bid, Game
-from opening_audit import OpeningAudit
+from opening_audit import DecisionAudit, OpeningAudit
+from profile_values import ProfileValues
 from recall_training import RecallPolicy
 from strategic_reply import StrategicReply
 
@@ -17,6 +18,19 @@ from strategic_reply import StrategicReply
 def load_policy(game, path):
     data = path.read_bytes()
     return RecallPolicy.load(game, BytesIO(data)), sha256(data).hexdigest()
+
+
+def load_decisions(game, policy, fingerprint, paths):
+    if len(paths) > 8:
+        raise ValueError('At most eight decision audits are supported')
+    profile = ProfileValues(game, (policy, policy))
+    decisions = {}
+    for path in paths:
+        audit = DecisionAudit.load(game, path, fingerprint, profile)
+        if not audit.history or audit.history in decisions:
+            raise ValueError('Expected unique non-opening histories')
+        decisions[audit.history] = audit
+    return decisions
 
 
 def describe(game, action):
@@ -27,7 +41,7 @@ def describe(game, action):
 
 
 def analyze(game, policy, dice, history, *, library=None, blocks=8192, endgame_iterations=256, opening_audit=None,
-            sampling_mix=0., focus_hand=False):
+            sampling_mix=0., focus_hand=False, decisions=None):
     if len(dice) != 5 or any(type(die) is not int or not 1 <= die <= 6 for die in dice):
         raise ValueError('Hero must supply five integer dice between one and six')
     dice = tuple(sorted(dice))
@@ -41,8 +55,11 @@ def analyze(game, policy, dice, history, *, library=None, blocks=8192, endgame_i
         strategic = conditional_endgame(solver.profile, hand, history, iterations=endgame_iterations)
         method = 'full_history_suffix'
         if strategic['status'] == 'budget_exceeded':
-            strategic = solver.analyze(hand, history, library=library, blocks=blocks,
-                                       sampling_mix=sampling_mix, focus_hand=focus_hand)
+            if decisions and history in decisions:
+                strategic = decisions[history].choose(hand)
+            else:
+                strategic = solver.analyze(hand, history, library=library, blocks=blocks,
+                                           sampling_mix=sampling_mix, focus_hand=focus_hand)
             method = 'single_strategic_reply'
     actions = fixed['actions']
     strategy_fields = ('status', 'scope', 'hero_best_response_value', 'opponent_best_response_value',
@@ -88,6 +105,7 @@ def main():
     parser.add_argument('--hand', type=int, nargs=5, required=True)
     parser.add_argument('--bid', action='append', nargs=3, metavar=('QUANTITY', 'FACE', 'MODE'), default=[])
     parser.add_argument('--opening-audit', type=Path)
+    parser.add_argument('--decision-audit', type=Path, action='append', default=[])
     parser.add_argument('--reply-library', type=Path)
     parser.add_argument('--reply-blocks', type=int, default=8192)
     parser.add_argument('--sampling-mix', type=float, default=0.)
@@ -101,7 +119,8 @@ def main():
         history = tuple(game.bids.index(Bid(int(quantity), int(face), mode)) for quantity, face, mode in args.bid)
         policy, fingerprint = load_policy(game, args.policy)
         opening = OpeningAudit.load(game, args.opening_audit, fingerprint) if args.opening_audit else None
-        result = analyze(game, policy, args.hand, history, library=args.reply_library,
+        decisions = load_decisions(game, policy, fingerprint, args.decision_audit)
+        result = analyze(game, policy, args.hand, history, library=args.reply_library, decisions=decisions,
                          blocks=args.reply_blocks, endgame_iterations=args.endgame_iterations, opening_audit=opening,
                          sampling_mix=args.sampling_mix, focus_hand=args.focus_hand)
         result['policy_sha256'] = fingerprint

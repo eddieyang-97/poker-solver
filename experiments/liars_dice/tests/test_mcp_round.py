@@ -12,6 +12,9 @@ from mcp.client.stdio import stdio_client
 BASE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BASE))
 from game import Game
+from solve_round import load_policy, load_decisions
+from strategic_reply import refine_rows
+import numpy as np
 from opening_audit import OpeningAudit
 
 OUT = BASE/'outputs'
@@ -19,15 +22,52 @@ POLICY = OUT/'native-training'/'native-linear-490221.npz'
 AUDIT = OUT/'opening-audit'/'open-120000.json'
 
 
+REFINED = OUT/'refined-decisions'
+
+
 class StdioDiceTests(unittest.TestCase):
+    def test_refine_rows_preserves_passing_hands(self):
+        first = np.array([[.1, .9], [.99, .01]])
+        values = np.array([[1., -1.], [.2, -.1]])
+        refined, changed = refine_rows(first, values, .02)
+        self.assertEqual(changed.tolist(), [0])
+        np.testing.assert_array_equal(refined[1], first[1])
+        self.assertAlmostEqual(float(refined[0].sum()), 1.)
+        self.assertAlmostEqual(1. - float(refined[0] @ values[0]), .019)
+
+    def test_shared_opening_and_public_reach(self):
+        game = Game()
+        policy, fingerprint = load_policy(game, POLICY)
+        opening = OpeningAudit.load(game, REFINED/'open-120000.json', fingerprint)
+        original = OpeningAudit.load(game, AUDIT, fingerprint)
+        for i in range(len(game.hands)):
+            self.assertEqual(opening.choose(i)['status'], 'computed')
+            if original.choose(i)['status'] == 'computed':
+                np.testing.assert_allclose(opening.probabilities[i], original.probabilities[i], atol=1e-12, rtol=0)
+        switch = REFINED/'switch-65536.json'
+        decisions = load_decisions(game, policy, fingerprint, [switch])
+        ordinary = load_decisions(game, policy, fingerprint, [REFINED/'ordinary-120000.json'])
+        for audit in (*ordinary.values(), *decisions.values()):
+            self.assertEqual(len(audit.index), 252)
+            self.assertTrue(all(audit.choose(i)['status'] == 'computed' for i in range(252)))
+        history, = decisions
+        self.assertNotIn(history[1:], decisions)
+        with self.assertRaisesRegex(ValueError, 'unique'):
+            load_decisions(game, policy, fingerprint, [switch, switch])
+        with self.assertRaisesRegex(ValueError, 'opening'):
+            OpeningAudit.load(game, switch, fingerprint)
+
     def test_real_sdk_discovery_and_calls(self):
         fingerprint = sha256(POLICY.read_bytes()).hexdigest()
         with self.assertRaisesRegex(ValueError, 'exact loaded model'):
             OpeningAudit.load(Game(), AUDIT, '0'*64)
         asyncio.run(self.call_tool(fingerprint))
+        asyncio.run(self.call_tool(fingerprint, refined=True))
 
-    async def call_tool(self, expected):
-        args = [str(BASE/'mcp_round.py'), '--policy', str(POLICY), '--opening-audit', str(AUDIT)]
+    async def call_tool(self, expected, refined=False):
+        args = [str(BASE/'mcp_round.py'), '--policy', str(POLICY), '--opening-audit', str(REFINED/'open-120000.json' if refined else AUDIT),
+                '--decision-audit', str(REFINED/'switch-65536.json'),
+                '--decision-audit', str(REFINED/('ordinary-120000.json' if refined else 'ordinary-65536.json'))]
         if sys.platform == 'linux':
             limits = ('import resource, runpy, sys; from pathlib import Path; '
                       'resource.setrlimit(resource.RLIMIT_AS, (384*2**20, 384*2**20)); '
@@ -63,8 +103,20 @@ class StdioDiceTests(unittest.TestCase):
                 opening = await session.call_tool(name, {'request': {**request, 'hero_hand': list(Game().hands[failed])}})
                 self.assertFalse(opening.isError, opening.content)
                 opening_data = opening.structuredContent
-                self.assertEqual(opening_data['strategy']['status'], 'abstain')
-                self.assertTrue(all(row['strategy_probability'] is None for row in opening_data['actions']))
+                self.assertEqual(opening_data['strategy']['status'], 'computed' if refined else 'abstain')
+                self.assertTrue(all((row['strategy_probability'] is None) != refined for row in opening_data['actions']))
+                history = [{'quantity': 3, 'face': 4, 'mode': 'fly'},
+                           {'quantity': 2, 'face': 4, 'mode': 'zhai'}]
+                switch = await session.call_tool(name, {'request': {**request, 'history': history}})
+                self.assertFalse(switch.isError, switch.content)
+                self.assertTrue(switch.structuredContent['strategy']['precomputed'])
+                self.assertEqual(switch.structuredContent['strategy']['status'], 'computed')
+                self.assertEqual(len(switch.structuredContent['actions']), 141)
+                ordinary = {**request, 'hero_seat': 1, 'history': [{'quantity': 4, 'face': 4, 'mode': 'fly'}]}
+                ordinary_result = await session.call_tool(name, {'request': ordinary})
+                self.assertFalse(ordinary_result.isError, ordinary_result.content)
+                self.assertEqual(ordinary_result.structuredContent['strategy']['status'], 'computed' if refined else 'abstain')
+                self.assertTrue(all((a['strategy_probability'] is None) != refined for a in ordinary_result.structuredContent['actions']))
                 forced = {'hero_hand': [6]*5, 'hero_seat': 1,
                           'history': [{'quantity': 14, 'face': 6, 'mode': 'zhai'}]}
                 call = await session.call_tool(name, {'request': forced})

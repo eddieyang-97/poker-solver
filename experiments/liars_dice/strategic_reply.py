@@ -53,13 +53,25 @@ def solve_menu(root_payoffs, p, q, iterations):
     return accumulated/scale, [None if r is None else r/scale for r in accumulated_replies]
 
 
+def refine_rows(first, values, tolerance):
+    """Move just enough mass to a best action to reach 95% of the hand limit."""
+    best = values.argmax(axis=1)
+    regret = values.max(axis=1) - (first*values).sum(axis=1)
+    changed = np.flatnonzero(regret > tolerance)
+    fraction = 1 - .95*tolerance/regret[changed]
+    refined = first.copy()
+    refined[changed] *= 1 - fraction[:, None]
+    refined[changed, best[changed]] += fraction
+    return refined, changed
+
+
 class StrategicReply:
     def __init__(self, game, policies):
         self.profile = ProfileValues(game, policies)
         self.game = game
 
     def analyze(self, hand, history, *, menu=12, replies=12, iterations=192, rounds=4, tolerance=.02,
-                library=None, blocks=8192, seed=490241, clip=False, audit_rows=False, sampling_mix=0., focus_hand=False, guaranteed_checks=False):
+                library=None, blocks=8192, seed=490241, clip=False, audit_rows=False, sampling_mix=0., focus_hand=False, guaranteed_checks=False, refine=False):
         if (type(hand) is not int or not 0 <= hand < self.profile.n
                 or any(type(x) is not int for x in (menu, replies, iterations, rounds))
                 or not 1 <= menu <= 12 or not 1 <= replies <= 12 or not 1 <= iterations <= 2048
@@ -157,6 +169,20 @@ class StrategicReply:
                     values[:, i] += payoff @ (q*response[:, j])
                     np.minimum(best_reply, weights @ payoff, out=best_reply)
                 lower += float(best_reply @ q)
+            original_lower = lower
+            changed = []
+            if refine:
+                first, changed = refine_rows(first, values, tolerance)
+                # The reply policy is held fixed for Hero EVs. Its best deviation
+                # depends on every modified bid reach and must be recomputed.
+                lower = 0.
+                for i, action in enumerate(root_choices):
+                    weights = p*first[:, i]
+                    if action == -1:
+                        lower += float(weights @ base[action])
+                    elif weights.any():
+                        worst = np.minimum.reduce([weights @ reply_value(action, b) for b in legal[action]])
+                        lower += float(worst @ q)
             realized = (values*first).sum(axis=1)
             best = values.max(axis=1)
             value = float(p @ realized)
@@ -180,6 +206,9 @@ class StrategicReply:
                     'guaranteed_checks': guaranteed_checks,
                     'scope': 'Full legal single-reply game with fixed continuation'}
 
+            if refine:
+                output['refined_hands'] = hero_hands[changed].tolist()
+                output['original_worst_opponent_reply_value'] = original_lower
             if audit_rows:
                 output['private_rows'] = {'hand_indices': hero_hands.tolist(), 'probabilities': first.tolist(),
                                           'regrets': np.maximum(0., best-realized).tolist()}
