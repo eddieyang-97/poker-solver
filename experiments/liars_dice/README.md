@@ -173,6 +173,9 @@ same-face mode-change recall against one- and two-bid controls.
 [Warm-start study](recall-warm-start-research.md) charges coarse-policy
 initialization and fine training to a shared CPU budget.
 
+[Held-out warm-start study](recall-warm-holdout-research.md) repeats the
+matched-CPU comparison on two different twelve-bid menus.
+
 [Native solver and local MCP](native-solver-research.md) adds compiled full-rule training,
 conditional endgames and audited strategic replies.
 
