@@ -1,0 +1,23 @@
+{
+  "control": {
+    "lower": [
+      0.3568667469942711,
+      0.7148686828620203
+    ],
+    "sum": 1.0717354298562913
+  },
+  "opening144_revealed8": {
+    "upper": [
+      0.6236432232286416,
+      0.32477902837167055
+    ],
+    "sum": 0.9484222516003122
+  },
+  "source_sha256_lf": "54865e0f922481d2881ce36c47286cb6daf1a4f8401645202274deec6f6a54b2",
+  "wall_seconds": 136.9444188999987,
+  "cpu_seconds": 134.578125,
+  "peak": {
+    "bytes": 446025728,
+    "kind": "Windows process peak working set"
+  }
+}

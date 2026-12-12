@@ -179,6 +179,9 @@ matched-CPU comparison on two different twelve-bid menus.
 [Native solver and local MCP](native-solver-research.md) adds compiled full-rule training,
 conditional endgames and audited strategic replies.
 
+[Opening and response study](paired-prefix-research.md) compares complete
+policies with independently replayed full-game NashConv bounds.
+
 [Selective frontier study](selective-frontier-research.md) combines query
 budgets, feasible-response checks and cold-cost comparisons on exact fixtures.
 

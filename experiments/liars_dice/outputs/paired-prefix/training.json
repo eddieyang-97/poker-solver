@@ -1,0 +1,26 @@
+{
+  "blocks": 120000,
+  "seed": 490241,
+  "policy_sha256": "67d99c962a679dfb7036b775a23cf3e34ecc5e190fe9ef283a37a7b1195f87df",
+  "library_sha256": "25fa6fc7f3717909712d7555148161f23d9924823b171f02802d1cf2299f7f5a",
+  "sources_lf": {
+    "game.py": "08e6a2c71656695bf0eebb2b0d2e481a47c1c6077860529e8066cec0ba9b79c4",
+    "native_reply.py": "c656999b14b8529033bda636e9eb3c9c1f208949f26db328edc79d0619810792",
+    "native_reply.cpp": "1be3a6686ff913732d663797f20d3a27d2b7905fa573cf837b9cafc1f5b8c2b0",
+    "profile_values.py": "1735c283ab03a617542d5857a90d09bb74ab51e725446f9159a0fd5c464cbbeb",
+    "run_profile_response.py": "c92bed57e6028335a83912bc5d95f5e07d6a6fa4432c96d051086b371913bb25",
+    "strategic_reply.py": "7106fcaaaa4713dca1eafcf4acc85c97cf51303a25cd65443bd7755578cefcc1",
+    "fixed_strategy.py": "9bc2b509ad8e463aecbfa2c55664cef9e1041a799f9c5a87c5fdadcdaa6717f4",
+    "recall_training.py": "a1c924ba831d43223f83015b09a3c92ca06377fc3b207dde8cae6deae5113d9a",
+    "solve_round.py": "7e21174a62a5906808260d99a2362f08830aa3a74ed93b45c523f501711d0d42",
+    "train_prefix.py": "da8dcc1dfc4fc1a98cff929f7340fd0a0f35e3593e6489106911d203dbbb1293"
+  },
+  "opening_error": 7.271960811294775e-15,
+  "replies_sha256": "6498d2c232e7c1b82b5c3dfb2df3621bea015e272bcbf2ddfd6a9b594157abcd",
+  "cpu_seconds": 111.015625,
+  "wall_seconds": 112.96975470000325,
+  "peak": {
+    "bytes": 309018624,
+    "kind": "Windows process peak working set"
+  }
+}
