@@ -26,7 +26,12 @@ def main():
         if len(body) > 16_384:
             raise ValueError('Request exceeds body budget')
         args = json.loads(body)
-        result = load_model().analyze(args)
+        from poker_spot.dice_strategy_tool import NAME as STRATEGY
+        if sys.argv[1:] == [STRATEGY]:
+            from poker_spot.dice_strategy import study
+            result = study(args)
+        else:
+            result = load_model().analyze(args)
         encoded = json.dumps(result, allow_nan=False, separators=(',', ':'))
         measurement = {'platform': sys.platform, 'limits': limits, 'budget_enforced': limits is not None,
                        'worker_wall_seconds': monotonic()-started}

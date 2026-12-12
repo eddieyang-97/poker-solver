@@ -63,3 +63,39 @@ actual calls and both existing river tools. Roll back by merging
 `POKER_LIARS_DICE_V1=0`, then verify the resulting release and replay
 the river smoke. Provider and ChatGPT acceptance are recorded separately
 from local SDK results in [Issue #50](https://github.com/eddieyang-97/poker-solver/issues/50).
+
+## Bounded strategy study
+
+Use `study_liars_dice_strategy_v1` to review a completed decision. Send
+`hero_hand`, `hero_seat` and the entire ordered `history`. Seat 0 opens.
+For example, send the following to study the response to a mode switch.
+
+```json
+{"hero_hand":[1,1,2,3,5],"hero_seat":0,"history":[{"quantity":3,"face":4,"mode":"fly"},{"quantity":2,"face":4,"mode":"zhai"}]}
+```
+
+- The opening, 4 fours 飞, and 3 fours 飞 followed by 2 fours 斋 have
+  [audited rows](../experiments/liars_dice/native-solver-research.md#shared-strategies-for-three-exact-histories)
+  for all 252 private hands. The solver optimizes Hero and one opponent
+  reply. It uses native-linear-490221 for public beliefs and subsequent
+  play. Report that assumption with the frequencies. This model differs
+  from the 23-policy challenge tool. Full-game GTO remains unresolved.
+- Each returned row passes both 0.02 limits for public one-reply NashConv
+  and private deviation gain. Frequencies are sorted by probability.
+  Omitted moves have zero weight in a computed strategy.
+- A bid exceeding Hero's contribution plus seven is certainly false.
+  Challenge then wins against every hand, independently of the model.
+- Other legal histories receive an abstention with null frequencies.
+  Illegal histories and unexpected inputs are errors.
+
+Rebuild with `python scripts/export_dice_strategy.py --output /tmp/dice_strategy_v1.npz`.
+The packaged data uses SHA-256 pinned in `poker_spot/dice_strategy_tool.py`.
+Run the Dice tests above for exact row parity and SDK checks.
+
+Enable only on the existing owner-authenticated pilot with Dice analysis
+enabled. Merge `POKER_DICE_STRATEGY_V1=1` into its environment after
+checking the release SHA. Verify the additional tool in health, discovery,
+an authenticated example and an abstention. Roll back the strategy tool
+alone with `POKER_DICE_STRATEGY_V1=0`. Disable strategy before disabling
+the underlying Dice analysis. Both tools share the calculation slot,
+rate limits and disposable worker limits.

@@ -35,13 +35,14 @@ def deployment_commit():
 
 
 def create_app(settings: Settings | None = None, runner: Runner | None = None, *,
-               turn_pilot: bool = False, liars_dice: bool = False):
+               turn_pilot: bool = False, liars_dice: bool = False, dice_strategy: bool = False):
     if 'RENDER' in os.environ:
         if turn_pilot:
             raise ValueError('Local turn opt-in is local only; use the separately approved hosted factory')
-        if liars_dice:
+        if liars_dice or dice_strategy:
             raise ValueError('Local Dice opt-in is local only; use the explicit hosted factory')
-    return _create_app(settings, runner, pilot_mode='local' if turn_pilot else None, liars_dice=liars_dice)
+    return _create_app(settings, runner, pilot_mode='local' if turn_pilot else None,
+                       liars_dice=liars_dice, dice_strategy=dice_strategy)
 
 
 def create_hosted_turn_pilot_app():
@@ -51,23 +52,28 @@ def create_hosted_turn_pilot_app():
             or os.getenv('POKER_MODE') != 'hosted' or not settings.configured
             or settings.local_token):
         raise ValueError('Hosted turn pilot requires Render Linux and configured owner OAuth in hosted mode')
-    return _create_app(settings, pilot_mode='hosted', liars_dice=os.getenv('POKER_LIARS_DICE_V1') == '1')
+    return _create_app(settings, pilot_mode='hosted', liars_dice=os.getenv('POKER_LIARS_DICE_V1') == '1',
+                       dice_strategy=os.getenv('POKER_DICE_STRATEGY_V1') == '1')
 
 
-def _create_app(settings=None, runner=None, *, pilot_mode=None, liars_dice=False):
+def _create_app(settings=None, runner=None, *, pilot_mode=None, liars_dice=False, dice_strategy=False):
+    if dice_strategy and not liars_dice:
+        raise ValueError('Dice strategy requires Dice analysis')
     turn_pilot = pilot_mode is not None
     settings = settings or Settings.from_env()
     verifier = Verifier(settings)
     if runner is None:
         if liars_dice:
             from .liars_dice_execution import DiceRunner
-            runner = DiceRunner(turn_pilot=turn_pilot)
+            runner = DiceRunner(turn_pilot=turn_pilot, dice_strategy=dice_strategy)
         else:
             runner = Runner(turn_pilot=turn_pilot)
     if bool(getattr(runner, 'turn_pilot', False)) != turn_pilot:
         raise ValueError('Runner and MCP turn opt-in must agree')
     if bool(getattr(runner, 'liars_dice', False)) != liars_dice:
         raise ValueError('Runner and MCP Dice opt-in must agree')
+    if bool(getattr(runner, 'dice_strategy', False)) != dice_strategy:
+        raise ValueError('Runner and MCP strategy opt-in must agree')
     server = Server('poker-spot-study', version='0.2.0', instructions=(
         ('Post-session heads-up turn/river experimental study. ' if turn_pilot else
          'Post-session heads-up river study only. ') + 'Supply both complete weighted arrival ranges. '
@@ -78,7 +84,9 @@ def _create_app(settings=None, runner=None, *, pilot_mode=None, liars_dice=False
            if turn_pilot else '')
         + (' analyze_liars_dice_v1 is a separate post-session frozen-model analysis. '
            'Keep fair-dice priors separate from model-conditioned probabilities. '
-           'Immediate challenge EV gives no continuation recommendation.' if liars_dice else '')))
+           'Immediate challenge EV gives no continuation recommendation.' if liars_dice else '')
+        + (' study_liars_dice_strategy_v1 uses a different model. Report its assumptions and abstentions. '
+           'Do not combine its frequencies with the analysis model EV.' if dice_strategy else '')))
 
     @server.list_tools()
     async def list_tools():
@@ -90,6 +98,9 @@ def _create_app(settings=None, runner=None, *, pilot_mode=None, liars_dice=False
         if liars_dice:
             from .liars_dice_tool import TOOL as DICE_TOOL
             definitions.append(copy.deepcopy(DICE_TOOL))
+        if dice_strategy:
+            from .dice_strategy_tool import TOOL as STRATEGY_TOOL
+            definitions.append(copy.deepcopy(STRATEGY_TOOL))
         for definition in definitions:
             definition['securitySchemes'] = [{'type': 'oauth2', 'scopes': [SCOPE]}]
             definition['_meta'] = {'securitySchemes': definition['securitySchemes']}
@@ -162,6 +173,8 @@ def _create_app(settings=None, runner=None, *, pilot_mode=None, liars_dice=False
                              'deployment': {'commit': deployment_commit()}}
         if liars_dice:
             info['additional_tools'] = ['analyze_liars_dice_v1']
+        if dice_strategy:
+            info['additional_tools'].append('study_liars_dice_strategy_v1')
         return JSONResponse(info)
 
     async def ready(request):
