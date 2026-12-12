@@ -55,6 +55,29 @@ has higher lower endpoints, and its intervals overlap these. The new
 bounds leave substantial vulnerability and do not establish an
 unrestricted ordering or a near-equilibrium full-game policy.
 
+## Stronger full-game response check
+
+A second evaluator conditions on the entire history and picks each
+deviation using only the responder's hand and the inferred opponent
+range. It computes the expected payoff of its feasible pure choices
+exactly, with frozen continuation where the search stops. It tries
+one or two responder decisions and retains the strongest lower value
+for each seat. The [receipt](outputs/native-training/profile-response.json)
+retains both action orderings, all limits and the weaker results.
+
+| Seed | Stronger full-game NashConv lower | Retained upper |
+| ---: | ---: | ---: |
+| 490221 | 0.807522 | 1.899198 |
+| 490222 | 0.762270 | 1.900272 |
+| 490223 | 0.795651 | 1.888752 |
+
+The higher same-policy lower bounds expose stronger feasible attacks.
+The full-game benchmark cannot use the smaller single-reply gaps in
+place of those bounds. The check cost 35.80 CPU seconds over six seat
+runs, with a 396.80 MiB desktop process peak. To reproduce, pass the
+three saved policy files to
+`experiments/liars_dice/run_profile_response.py --output /tmp/profile-response.json`.
+
 ## Strategic continuation measurements
 
 The [raw continuation reports](outputs/continuation-native) use seed
@@ -98,6 +121,26 @@ process with the saved audit returned the 144 actions in 0.82 seconds
 on the same desktop. Four types retain an explicit abstention.
 The saved result uses the same frozen policy hash and allows no
 cross-history or cross-model substitution.
+
+## Worked decisions
+
+All examples use Hero dice 1,1,2,3,5 and the model included with the
+study. Their frequencies come from the accepted one-reply audit.
+
+- **Opening.** 3 twos 飞 gets 34.7% and 4 threes 飞 gets 14.5%.
+  Hero already has three qualifying twos under 飞. The four-threes
+  bid needs help from the other dice and has different raise incentives.
+- **Facing 4 fours 飞.** The policy raises to 5 fours 飞 80.3%,
+  moves to 5 threes 飞 10.9%, and gives immediate challenge negligible
+  weight. The immediate challenge EV against the profile is −0.937.
+- **After 3 fours 飞, 2 fours 斋.** The policy uses the legal 斋→飞
+  switch to 4 fours 94.1% and challenges 5.9%. The earlier 飞→斋
+  switch reduced quantity by one. The reported challenge EV is −0.032.
+- **Bluffing.** Each proposed bid includes own contribution, fair
+  prior truth probability and history-conditioned truth probability
+  before Hero chooses it. A bid's truth and its EV can diverge when the
+  opponent may raise. Frequencies apply only where the stated model and
+  solver audit pass.
 
 ## Run it locally
 

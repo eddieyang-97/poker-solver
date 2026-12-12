@@ -65,17 +65,19 @@ def analyze(game, policy, dice, history, *, library=None, blocks=8192, endgame_i
     trained = strategic.get('training_actions', strategic.get('root_actions', ()))
     probs = dict(zip(trained, probabilities, strict=True)) if probabilities is not None else None
     options = fixed['values'] if fixed['values'] is not None else [None]*len(actions)
+    prior = np.asarray(game.prior)
+    posterior, _ = solver.profile._posterior(history, result['hero']['seat'])
+    counts = solver.profile.counts
     for action, ev in zip(actions, options, strict=True):
         row = describe(game, action)
         row['fixed_policy_ev'] = ev
         row['strategy_probability'] = probs.get(action, 0.) if probs is not None else None
-        if action == -1:
-            bid = history[-1]
-            own = game.counts[hand][bid]
-            eligible = np.asarray(game.counts)[:, bid]+own >= game.bids[bid].quantity
-            row['own_contribution'] = own
-            row['fair_prior_truth_probability'] = float(np.asarray(game.prior) @ eligible)
-            row['model_truth_probability'] = None if ev is None else min(1., max(0., (1-ev)/2))
+        bid = history[-1] if action == -1 else action
+        own = game.counts[hand][bid]
+        eligible = counts[bid]+own >= game.bids[bid].quantity
+        row['own_contribution'] = own
+        row['fair_prior_truth_probability'] = float(np.clip(prior @ eligible, 0., 1.))
+        row['model_truth_probability'] = None if posterior is None else float(np.clip(posterior @ eligible, 0., 1.))
         result['actions'].append(row)
     return result
 

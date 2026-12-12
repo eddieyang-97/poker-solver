@@ -48,10 +48,17 @@ def conditional_endgame(profile, hand, history, *, iterations=256, tolerance=.02
     seats = [(len(h) % 2) ^ hero for h in paths]
     regrets = [np.zeros((shape[seat], len(row))) for seat, row in zip(seats, edges, strict=True)]
     averages = [np.zeros_like(r) for r in regrets]
-    cards = profile.counts[:, own_ids, None]+profile.counts[:, None, opp_ids]
-    truth = {h[-1]: cards[h[-1]] >= profile.game.bids[h[-1]].quantity for h in paths if h}
-    claims = {i: np.where(truth[h[-1]] == (seat == 1), 1., -1.)
-              for i, (h, seat) in enumerate(zip(paths, seats, strict=True)) if h}
+    showdown = {}
+    claims = {}
+    for i, (public, seat) in enumerate(zip(paths, seats, strict=True)):
+        if not public:
+            continue
+        bid = public[-1]
+        if bid not in showdown:
+            counts = profile.counts[bid]
+            total = counts[own_ids, None]+counts[None, opp_ids]
+            showdown[bid] = total >= profile.game.bids[bid].quantity
+        claims[i] = np.where(showdown[bid] == (seat == 1), 1., -1.)
     values = np.empty((len(paths), *shape))
     scratch = np.empty(shape)
 

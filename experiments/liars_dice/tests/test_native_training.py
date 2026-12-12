@@ -17,6 +17,7 @@ from recall_bridge import BridgeLayout
 from recall_ablation import HouseFixture
 from recall_training import RecallPolicy, RecallTrainer
 from regret_updates import RegretUpdateTrainer
+from run_profile_response import GreedyResponse
 
 
 class NativeTrainingTests(unittest.TestCase):
@@ -127,6 +128,29 @@ class ProfileValueTests(unittest.TestCase):
             self.assertAlmostEqual(actual['opponent_history_mass'], total, places=14)
             self.assertAlmostEqual(actual['profile_value'], policy.policy(hero, hand, history) @ reference,
                                    places=13)
+
+    def test_exact_greedy_response_matches_independent_actions_and_chance(self):
+        game = HouseFixture(2)
+        trainer = RegretUpdateTrainer(game, 1, 490221, 'signed-linear')
+        for _ in range(18):
+            trainer.step()
+        policy = trainer.freeze()
+        profile = ProfileValues(game, (policy, policy))
+        prior = np.asarray(game.prior)
+        seats = []
+        for seat in (0, 1):
+            histories = [()] if seat == 0 else [(bid,) for bid in game.actions(())]
+            expected = 0.
+            for history in histories:
+                for hand, prob in enumerate(prior):
+                    result = profile.analyze(hand, history)
+                    if result['status'] == 'ok':
+                        expected += prob * result['opponent_history_mass'] * max(result['values'])
+            evaluator = GreedyResponse(profile, seat)
+            result = evaluator.evaluate(1, 6000)
+            self.assertAlmostEqual(result['exact_feasible_value'], expected, places=13)
+            seats.append(result['baseline_ev'])
+        self.assertAlmostEqual(sum(seats), 0., places=14)
 
     def test_illegal_bid_and_zero_model_support_are_explicit(self):
         game = HouseFixture(2)
