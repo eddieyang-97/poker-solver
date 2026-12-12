@@ -182,6 +182,9 @@ conditional endgames and audited strategic replies.
 [Opening and response study](paired-prefix-research.md) compares complete
 policies with independently replayed full-game NashConv bounds.
 
+[First-reply menus](reply-menu-research.md) tests wider defenses against
+the same unrestricted opening attacks and later-play assumptions.
+
 [Selective frontier study](selective-frontier-research.md) combines query
 budgets, feasible-response checks and cold-cost comparisons on exact fixtures.
 
