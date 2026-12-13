@@ -1,0 +1,75 @@
+{
+  "sha256": "7bfba48c95d4a53e8aab03933ff68aa135b9243ddc7c6603fad5683505dec58d",
+  "replies": "mixed-512",
+  "replies_sha256": "014bf6362fa544bf2178a49b4fc37b0577071cd14c14bb99efe74b94a0f2c6a0",
+  "sources_lf": {
+    "run_third.py": "875c814a7f27de289cf6a8949c527231911799f5f9d776a7d12e481df443c107",
+    "run_reply_menus.py": "b38b1d3ad203303fa7d89adf36d425c01a202838c55364fc3bf71df16700b903",
+    "run_prefix_bounds.py": "bdb39804959cec2cb0bf2a1e4fe10aad61d9a52161f816f8e13d389b333dd1ae",
+    "prefix_bounds.py": "570519649f0424ba3b19a5ce5896169030c993cfc1333cd082731b98c56b0d28",
+    "verify_prefix.py": "54865e0f922481d2881ce36c47286cb6daf1a4f8401645202274deec6f6a54b2",
+    "run_profile_response.py": "c92bed57e6028335a83912bc5d95f5e07d6a6fa4432c96d051086b371913bb25"
+  },
+  "profile_ev": [
+    -0.06159554018900034,
+    0.06159554018900034
+  ],
+  "lower": [
+    0.2790759704020677,
+    0.31972682648597517
+  ],
+  "lower_openings": {
+    "26": {
+      "mass": 0.13014028749706746,
+      "response": 0.038075931454630514,
+      "challenge": -0.0583758410248052,
+      "replay": 0.038075931454630514
+    },
+    "30": {
+      "mass": 0.19612843484181824,
+      "response": 0.061057116648479674,
+      "challenge": -0.08006254559127057,
+      "replay": 0.061057116648479674
+    },
+    "34": {
+      "mass": 0.6737312776611143,
+      "response": 0.22059377838286495,
+      "challenge": -0.30216238755999686,
+      "replay": 0.22059377838286495
+    }
+  },
+  "nashconv_lower": 0.5988027968880429,
+  "omitted_reply_cost": 0.0,
+  "upper": [
+    0.3079545889357208,
+    0.3993300166708299
+  ],
+  "upper_openings": {
+    "26": {
+      "mass": 0.13014028749706746,
+      "response": 0.05079881881371356,
+      "challenge": -0.0583758410248052,
+      "replay": 0.05079881881371356
+    },
+    "30": {
+      "mass": 0.19612843484181824,
+      "response": 0.07462356015507296,
+      "challenge": -0.08006254559127057,
+      "replay": 0.07462356015507296
+    },
+    "34": {
+      "mass": 0.6737312776611143,
+      "response": 0.27390763770204335,
+      "challenge": -0.30216238755999686,
+      "replay": 0.27390763770204335
+    }
+  },
+  "nashconv_upper": 0.7072846056065507,
+  "width": 0.10848180871850777,
+  "cpu_seconds": 55.421875,
+  "wall_seconds": 55.930269700009376,
+  "peak": {
+    "bytes": 469819392,
+    "kind": "Windows process peak working set"
+  }
+}
