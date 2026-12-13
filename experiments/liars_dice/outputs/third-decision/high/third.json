@@ -1,0 +1,104 @@
+{
+  "policy_sha256": "67d99c962a679dfb7036b775a23cf3e34ecc5e190fe9ef283a37a7b1195f87df",
+  "numpy": "2.5.4",
+  "openings": [
+    50,
+    52,
+    54,
+    56,
+    58,
+    27,
+    29,
+    31,
+    33,
+    35
+  ],
+  "trace": [
+    {
+      "step": 1,
+      "latest": 0.838511314240823,
+      "average": 0.838511314240823,
+      "objective": 0.838511314240823,
+      "selected": 1
+    },
+    {
+      "step": 2,
+      "latest": 0.8840476256613584,
+      "average": 0.8215271679604004,
+      "objective": 0.8215271679604004,
+      "selected": -2
+    },
+    {
+      "step": 4,
+      "latest": 0.82375687079139,
+      "average": 0.7572712796792924,
+      "objective": 0.7572712796792924,
+      "selected": -4
+    },
+    {
+      "step": 8,
+      "latest": 0.47698133358804284,
+      "average": 0.5411856921984969,
+      "objective": 0.47698133358804284,
+      "selected": 8
+    },
+    {
+      "step": 16,
+      "latest": 0.354595136953007,
+      "average": 0.3834357860202543,
+      "objective": 0.354595136953007,
+      "selected": 16
+    },
+    {
+      "step": 32,
+      "latest": 0.24684127110464507,
+      "average": 0.2801312022474241,
+      "objective": 0.24684127110464507,
+      "selected": 32
+    },
+    {
+      "step": 64,
+      "latest": 0.22992740600583547,
+      "average": 0.23109742686504278,
+      "objective": 0.22140959114853692,
+      "selected": 58
+    },
+    {
+      "step": 128,
+      "latest": 0.21002767048201904,
+      "average": 0.20760774709876645,
+      "objective": 0.20315984537206122,
+      "selected": 127
+    },
+    {
+      "step": 256,
+      "latest": 0.19689414019541235,
+      "average": 0.19448323697864567,
+      "objective": 0.19088317224745607,
+      "selected": 255
+    }
+  ],
+  "sha256": "916ac8316e5d69cde39e591ef9ed81e82c0f246ef8a390e122fba9299fe33892",
+  "width": 8,
+  "variant": "high",
+  "limit": 6,
+  "reply_cap": 7,
+  "sources_lf": {
+    "train_third.py": "9310141d79677abea802369502540abaf0d462c8bceb35381f2f75325967e83a",
+    "third_decision.py": "3493d613ba9632af77ac35394aa2ea1b342d30e2961789f6b90ae04060ffbba0",
+    "train_menus.py": "d8c60e7f0472338e725a2137f913d56756a833887495b55ad1468b96f2135d15",
+    "prefix_bounds.py": "570519649f0424ba3b19a5ce5896169030c993cfc1333cd082731b98c56b0d28",
+    "train_defense.py": "7403cfb03aac9e62e170a7317aa6c02f240db84b172dbb56044a0f1400e933dd",
+    "strategic_reply.py": "7106fcaaaa4713dca1eafcf4acc85c97cf51303a25cd65443bd7755578cefcc1",
+    "profile_values.py": "1735c283ab03a617542d5857a90d09bb74ab51e725446f9159a0fd5c464cbbeb",
+    "game.py": "08e6a2c71656695bf0eebb2b0d2e481a47c1c6077860529e8066cec0ba9b79c4",
+    "fixed_strategy.py": "9bc2b509ad8e463aecbfa2c55664cef9e1041a799f9c5a87c5fdadcdaa6717f4",
+    "recall_training.py": "a1c924ba831d43223f83015b09a3c92ca06377fc3b207dde8cae6deae5113d9a"
+  },
+  "cpu_seconds": 94.921875,
+  "wall_seconds": 95.79765909998969,
+  "peak": {
+    "bytes": 407842816,
+    "kind": "Windows process peak working set"
+  }
+}
