@@ -1,6 +1,6 @@
 # Two-player 吹牛 / Liar's Dice — standalone research
 
-**Research only.** No dependency on the NLHE engine, hosted service, MCP/plugin, or production interfaces. Accepted baseline: [Issue #40](https://github.com/eddieyang-97/poker-solver/issues/40). Population research #43 was accepted through PR #44. Current quality-search milestone: [Issue #45](https://github.com/eddieyang-97/poker-solver/issues/45); representation/serving feasibility: [#46](https://github.com/eddieyang-97/poker-solver/issues/46).
+**Research only.** No dependency on the NLHE engine, hosted service, MCP/plugin, or production interfaces. Accepted baseline: [Issue #40](https://github.com/eddieyang-97/poker-solver/issues/40). Population research #43 was accepted through PR #44. Offline strategy quality and full-game best responses are tracked in [Issue #49](https://github.com/eddieyang-97/poker-solver/issues/49). See the [sparse solver and exact archive audit](sparse-research.md).
 
 ## Owner-confirmed house rules
 Two players, five fair six-sided dice each, minimum opening quantity 3. 飞 (fly): ones are wild; 斋 (zhai): ones are not wild. A five-die hand containing only one named face and ones is counted as **6** of that face, while five equal dice count as **7**. Fly-to-zhai quantity may drop by one; zhai-to-fly increases by at least two. A lost challenge means drinking; no die elimination.

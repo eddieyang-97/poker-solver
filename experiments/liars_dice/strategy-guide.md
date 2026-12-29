@@ -4,6 +4,8 @@
 
 **There is no validated full-game GTO policy yet.** Exact probabilities below use the [owner-confirmed rules](RULES.md). The one-face equilibrium results describe a different, restricted game. Full-game sampling failed the quality checks; its opening frequencies are unsuitable for play recommendations.
 
+[完整规则复盘示例 / Full-game examples and policy queries](sparse-research.md) use a newer offline strategy. Its exploitability has been measured exactly. The strategy remains vulnerable to a best response.
+
 ## 先数自己的牌 / Count your own contribution
 
 以“四”为例，默认每人单独计算再相加：
