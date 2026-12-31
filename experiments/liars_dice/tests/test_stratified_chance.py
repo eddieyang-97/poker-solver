@@ -1,3 +1,4 @@
+from concurrent.futures import ProcessPoolExecutor
 import itertools
 import json
 from pathlib import Path
@@ -12,6 +13,10 @@ from recall_ablation import FixtureLayout, HouseFixture
 from recall_training import RecallPolicy
 from run_stratified_chance import BASE, BUDGETS, SEEDS, digest, summarize
 from stratified_chance import StratifiedHands
+
+
+def replay_archive_row(layout, data):
+    return evaluate(layout.game, RecallPolicy(layout, data).policy)
 
 
 class TicketStream:
@@ -48,7 +53,10 @@ class StratifiedTests(unittest.TestCase):
         self.assertCountEqual([(p['quantity'], p['recall'], p['seed']) for p in report['pairs']],
                               [(q, r, s) for q, r in layouts for s in SEEDS])
         names = []
-        with np.load(path, allow_pickle=False) as tables:
+        # Only the independent full-history traversals run concurrently.
+        # Hashes and all numerical checks stay in the parent process.
+        pending = []
+        with ProcessPoolExecutor(max_workers=3) as pool, np.load(path, allow_pickle=False) as tables:
             for pair in report['pairs']:
                 layout = layouts[pair['quantity'], pair['recall']]
                 for method in ('iid', 'stratified'):
@@ -58,10 +66,14 @@ class StratifiedTests(unittest.TestCase):
                         names.append(row['policy'])
                         data = tables[row['policy']]
                         self.assertEqual(digest(data.tobytes()), row['policy_sha256'])
-                        score = evaluate(layout.game, RecallPolicy(layout, data).policy)
-                        for key, value in score.items():
-                            self.assertAlmostEqual(value, row['score'][key], places=11)
+                        pending.append((pool.submit(replay_archive_row, layout, data), row['score']))
             self.assertCountEqual(names, tables.files)
+            self.assertEqual(len(pending), len(tables.files))
+            for future, expected in pending:
+                score = future.result()
+                self.assertEqual(score.keys(), expected.keys())
+                for key, value in score.items():
+                    self.assertAlmostEqual(value, expected[key], places=11)
 
 
 if __name__ == '__main__':

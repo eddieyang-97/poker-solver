@@ -1,3 +1,4 @@
+from concurrent.futures import ProcessPoolExecutor
 from itertools import product, permutations
 import hashlib
 import json
@@ -14,6 +15,10 @@ from recall_training import RecallTrainer, RecallPolicy
 from game import Game
 from one_face import evaluate
 from run_crossed_batches import admission
+
+
+def replay_fixture_table(game, table):
+    return evaluate(game, lambda p, t, h: table[','.join(map(str, h))][t])
 
 
 def dense(trainer, hands, result):
@@ -138,6 +143,7 @@ class CrossedBatchTests(unittest.TestCase):
         self.assertEqual(len(report['fixture_runs']),72)
         self.assertEqual({(r['quantity'],r['recall'],r['seed'],r['method']) for r in report['fixture_runs']},expected)
         games={q:HouseFixture(q) for q in (2,3)}
+        tables = []
         for run in report['fixture_runs']:
             self.assertEqual([c['cpu_budget'] for c in run['checkpoints']],[1,5])
             for c in run['checkpoints']:
@@ -146,9 +152,15 @@ class CrossedBatchTests(unittest.TestCase):
             record=run['checkpoints'][-1]
             path=base/'outputs'/record['policy']['file']
             self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),record['policy']['sha256'])
-            table=json.loads(path.read_text())
-            score=evaluate(games[run['quantity']],lambda p,t,h:table[','.join(map(str,h))][t])
-            for k,v in score.items(): self.assertAlmostEqual(v,record['full_history_evaluation'][k],places=11)
+            tables.append(json.loads(path.read_text()))
+        runs = report['fixture_runs']
+        with ProcessPoolExecutor(max_workers=3) as pool:
+            scores = pool.map(replay_fixture_table, (games[r['quantity']] for r in runs), tables)
+            for score, run in zip(scores, runs, strict=True):
+                expected = run['checkpoints'][-1]['full_history_evaluation']
+                self.assertEqual(score.keys(), expected.keys())
+                for k, v in score.items():
+                    self.assertAlmostEqual(v, expected[k], places=11)
         self.assertEqual(len(report['full_runs']),9 if report['fixture_admission']['passed'] else 0)
         if report['full_runs']:
             self.assertEqual({(r['method'],r['seed']) for r in report['full_runs']},
