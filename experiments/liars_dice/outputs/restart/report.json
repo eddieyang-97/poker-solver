@@ -1,0 +1,2981 @@
+{
+  "rules": {
+    "face_one": true,
+    "all_ones_wild_seven": true,
+    "zhai_mixed_bonus": false,
+    "opening_zhai": true,
+    "quantity_floor": 1,
+    "max_quantity": 14
+  },
+  "start_sha256": "475850454e12e104b1b97b38bd23ca3c022c6dfd079c2adbd10373c93bf6334b",
+  "start_exact": {
+    "attacks": [
+      "28151148242099/284073496070400",
+      "22368661519381927/434632448987712000"
+    ],
+    "nashconv": "65439918329793397/434632448987712000",
+    "exploitability": "65439918329793397/869264897975424000"
+  },
+  "strength": 80.0,
+  "trials": {
+    "fixed": {
+      "mode": "wide",
+      "steps": 512,
+      "budget": 2048,
+      "growth": 16,
+      "runs": [
+        {
+          "defender": 0,
+          "trace": [
+            {
+              "step": 1,
+              "histories": 2048,
+              "average": false,
+              "score": 0.0514656960645254,
+              "best": 0.0514656960645254,
+              "tree_lower": -1.0,
+              "cpu_seconds": 0.40625,
+              "peak_bytes": 259297280
+            },
+            {
+              "step": 1,
+              "histories": 2048,
+              "average": true,
+              "score": 0.051465696064525404,
+              "best": 0.0514656960645254,
+              "tree_lower": -0.35907327759572566,
+              "cpu_seconds": 0.578125,
+              "peak_bytes": 259641344
+            },
+            {
+              "step": 2,
+              "histories": 2048,
+              "average": false,
+              "score": 0.04953286347672315,
+              "best": 0.04953286347672315,
+              "tree_lower": -0.35907327759572566,
+              "cpu_seconds": 0.765625,
+              "peak_bytes": 259641344
+            },
+            {
+              "step": 2,
+              "histories": 2048,
+              "average": true,
+              "score": 0.049416622252219884,
+              "best": 0.049416622252219884,
+              "tree_lower": -0.27492214269787213,
+              "cpu_seconds": 1.0,
+              "peak_bytes": 259653632
+            },
+            {
+              "step": 4,
+              "histories": 2048,
+              "average": false,
+              "score": 0.04988081733789873,
+              "best": 0.049416622252219884,
+              "tree_lower": -0.22363659974131647,
+              "cpu_seconds": 1.265625,
+              "peak_bytes": 259657728
+            },
+            {
+              "step": 4,
+              "histories": 2048,
+              "average": true,
+              "score": 0.04788612250426869,
+              "best": 0.04788612250426869,
+              "tree_lower": -0.24052338285788077,
+              "cpu_seconds": 1.5,
+              "peak_bytes": 259657728
+            },
+            {
+              "step": 8,
+              "histories": 2048,
+              "average": false,
+              "score": 0.04860392454334132,
+              "best": 0.04788612250426869,
+              "tree_lower": -0.13335826320959537,
+              "cpu_seconds": 2.140625,
+              "peak_bytes": 259657728
+            },
+            {
+              "step": 8,
+              "histories": 2048,
+              "average": true,
+              "score": 0.04672900969024136,
+              "best": 0.04672900969024136,
+              "tree_lower": -0.12178368301496538,
+              "cpu_seconds": 2.390625,
+              "peak_bytes": 259657728
+            },
+            {
+              "step": 16,
+              "histories": 2048,
+              "average": false,
+              "score": 0.050168489535716725,
+              "best": 0.04672900969024136,
+              "tree_lower": -0.09089496994154217,
+              "cpu_seconds": 3.65625,
+              "peak_bytes": 259768320
+            },
+            {
+              "step": 16,
+              "histories": 2048,
+              "average": true,
+              "score": 0.046256099393868697,
+              "best": 0.046256099393868697,
+              "tree_lower": -0.08227342015048512,
+              "cpu_seconds": 3.890625,
+              "peak_bytes": 259768320
+            },
+            {
+              "step": 32,
+              "histories": 2048,
+              "average": false,
+              "score": 0.05136406815928007,
+              "best": 0.046256099393868697,
+              "tree_lower": -0.0474300333787892,
+              "cpu_seconds": 6.515625,
+              "peak_bytes": 259772416
+            },
+            {
+              "step": 32,
+              "histories": 2048,
+              "average": true,
+              "score": 0.04551597958844968,
+              "best": 0.04551597958844968,
+              "tree_lower": -0.049646478839222886,
+              "cpu_seconds": 6.765625,
+              "peak_bytes": 259772416
+            },
+            {
+              "step": 64,
+              "histories": 2048,
+              "average": false,
+              "score": 0.046311378217415516,
+              "best": 0.04551597958844968,
+              "tree_lower": -0.025004679889133387,
+              "cpu_seconds": 12.015625,
+              "peak_bytes": 259837952
+            },
+            {
+              "step": 64,
+              "histories": 2048,
+              "average": true,
+              "score": 0.04497658886980038,
+              "best": 0.04497658886980038,
+              "tree_lower": -0.02322251146466771,
+              "cpu_seconds": 12.25,
+              "peak_bytes": 259837952
+            },
+            {
+              "step": 128,
+              "histories": 2048,
+              "average": false,
+              "score": 0.04658549087683262,
+              "best": 0.04497658886980038,
+              "tree_lower": -0.004161588774060516,
+              "cpu_seconds": 22.75,
+              "peak_bytes": 259854336
+            },
+            {
+              "step": 128,
+              "histories": 2048,
+              "average": true,
+              "score": 0.04474709944436248,
+              "best": 0.04474709944436248,
+              "tree_lower": -0.0035285510426869412,
+              "cpu_seconds": 22.984375,
+              "peak_bytes": 259854336
+            },
+            {
+              "step": 256,
+              "histories": 2048,
+              "average": false,
+              "score": 0.04630922497506805,
+              "best": 0.04474709944436248,
+              "tree_lower": 0.010007185395593839,
+              "cpu_seconds": 45.1875,
+              "peak_bytes": 259854336
+            },
+            {
+              "step": 256,
+              "histories": 2048,
+              "average": true,
+              "score": 0.04433616330065266,
+              "best": 0.04433616330065266,
+              "tree_lower": 0.009787597498469743,
+              "cpu_seconds": 45.484375,
+              "peak_bytes": 259854336
+            },
+            {
+              "step": 512,
+              "histories": 2048,
+              "average": false,
+              "score": 0.0465325651365672,
+              "best": 0.04433616330065266,
+              "tree_lower": 0.019451022379451146,
+              "cpu_seconds": 90.46875,
+              "peak_bytes": 259854336
+            },
+            {
+              "step": 512,
+              "histories": 2048,
+              "average": true,
+              "score": 0.04387868690022629,
+              "best": 0.04387868690022629,
+              "tree_lower": 0.01958539687727821,
+              "cpu_seconds": 90.71875,
+              "peak_bytes": 259854336
+            }
+          ],
+          "sha256": "0a6e8e4710fd0a842ae31a4f3f076f66f479171f2a37b249112d5f38369e13e4",
+          "depth_counts": {
+            "0": 1,
+            "2": 146,
+            "4": 1347,
+            "6": 546,
+            "8": 8
+          },
+          "wall_seconds": 92.01223949994892
+        },
+        {
+          "defender": 1,
+          "trace": [
+            {
+              "step": 1,
+              "histories": 2048,
+              "average": false,
+              "score": 0.09909811591547582,
+              "best": 0.09909811591547582,
+              "tree_lower": -1.0,
+              "cpu_seconds": 0.421875,
+              "peak_bytes": 260726784
+            },
+            {
+              "step": 1,
+              "histories": 2048,
+              "average": true,
+              "score": 0.09909811591547582,
+              "best": 0.09909811591547582,
+              "tree_lower": -0.4014307767701401,
+              "cpu_seconds": 0.5625,
+              "peak_bytes": 261042176
+            },
+            {
+              "step": 2,
+              "histories": 2048,
+              "average": false,
+              "score": 0.09809877053940082,
+              "best": 0.09809877053940082,
+              "tree_lower": -0.4014307767701401,
+              "cpu_seconds": 0.765625,
+              "peak_bytes": 261042176
+            },
+            {
+              "step": 2,
+              "histories": 2048,
+              "average": true,
+              "score": 0.0982047880734203,
+              "best": 0.09809877053940082,
+              "tree_lower": -0.23853960931810855,
+              "cpu_seconds": 0.921875,
+              "peak_bytes": 261042176
+            },
+            {
+              "step": 4,
+              "histories": 2048,
+              "average": false,
+              "score": 0.09708836010087944,
+              "best": 0.09708836010087944,
+              "tree_lower": -0.22200712124852548,
+              "cpu_seconds": 1.234375,
+              "peak_bytes": 261042176
+            },
+            {
+              "step": 4,
+              "histories": 2048,
+              "average": true,
+              "score": 0.09705973198898608,
+              "best": 0.09705973198898608,
+              "tree_lower": -0.18577787025923387,
+              "cpu_seconds": 1.46875,
+              "peak_bytes": 261046272
+            },
+            {
+              "step": 8,
+              "histories": 2048,
+              "average": false,
+              "score": 0.0960955172359705,
+              "best": 0.0960955172359705,
+              "tree_lower": -0.14040813022946433,
+              "cpu_seconds": 2.109375,
+              "peak_bytes": 261046272
+            },
+            {
+              "step": 8,
+              "histories": 2048,
+              "average": true,
+              "score": 0.09588696366359914,
+              "best": 0.09588696366359914,
+              "tree_lower": -0.11272947687131535,
+              "cpu_seconds": 2.34375,
+              "peak_bytes": 261046272
+            },
+            {
+              "step": 16,
+              "histories": 2048,
+              "average": false,
+              "score": 0.09516229043507309,
+              "best": 0.09516229043507309,
+              "tree_lower": -0.07239819801624846,
+              "cpu_seconds": 3.546875,
+              "peak_bytes": 261046272
+            },
+            {
+              "step": 16,
+              "histories": 2048,
+              "average": true,
+              "score": 0.09486196055734747,
+              "best": 0.09486196055734747,
+              "tree_lower": -0.0718999027897942,
+              "cpu_seconds": 3.75,
+              "peak_bytes": 261046272
+            },
+            {
+              "step": 32,
+              "histories": 2048,
+              "average": false,
+              "score": 0.09448961273532776,
+              "best": 0.09448961273532776,
+              "tree_lower": -0.04195645151186032,
+              "cpu_seconds": 6.109375,
+              "peak_bytes": 261046272
+            },
+            {
+              "step": 32,
+              "histories": 2048,
+              "average": true,
+              "score": 0.0938898474597281,
+              "best": 0.0938898474597281,
+              "tree_lower": -0.041534834698327874,
+              "cpu_seconds": 6.328125,
+              "peak_bytes": 261046272
+            },
+            {
+              "step": 64,
+              "histories": 2048,
+              "average": false,
+              "score": 0.09338798584094478,
+              "best": 0.09338798584094478,
+              "tree_lower": -0.015329413076945715,
+              "cpu_seconds": 11.390625,
+              "peak_bytes": 261165056
+            },
+            {
+              "step": 64,
+              "histories": 2048,
+              "average": true,
+              "score": 0.09305957579619424,
+              "best": 0.09305957579619424,
+              "tree_lower": -0.013698994023598351,
+              "cpu_seconds": 11.640625,
+              "peak_bytes": 261165056
+            },
+            {
+              "step": 128,
+              "histories": 2048,
+              "average": false,
+              "score": 0.0929436687176391,
+              "best": 0.0929436687176391,
+              "tree_lower": 0.006405080534116798,
+              "cpu_seconds": 21.828125,
+              "peak_bytes": 261185536
+            },
+            {
+              "step": 128,
+              "histories": 2048,
+              "average": true,
+              "score": 0.09224354286233195,
+              "best": 0.09224354286233195,
+              "tree_lower": 0.007185318732460033,
+              "cpu_seconds": 22.046875,
+              "peak_bytes": 261185536
+            },
+            {
+              "step": 256,
+              "histories": 2048,
+              "average": false,
+              "score": 0.09326431282442688,
+              "best": 0.09224354286233195,
+              "tree_lower": 0.025294792345891028,
+              "cpu_seconds": 43.421875,
+              "peak_bytes": 261185536
+            },
+            {
+              "step": 256,
+              "histories": 2048,
+              "average": true,
+              "score": 0.09151024476968946,
+              "best": 0.09151024476968946,
+              "tree_lower": 0.02493037026199257,
+              "cpu_seconds": 43.65625,
+              "peak_bytes": 261185536
+            },
+            {
+              "step": 512,
+              "histories": 2048,
+              "average": false,
+              "score": 0.09233827534683994,
+              "best": 0.09151024476968946,
+              "tree_lower": 0.04032590975690102,
+              "cpu_seconds": 87.140625,
+              "peak_bytes": 261185536
+            },
+            {
+              "step": 512,
+              "histories": 2048,
+              "average": true,
+              "score": 0.09076701890471758,
+              "best": 0.09076701890471758,
+              "tree_lower": 0.04056685339909431,
+              "cpu_seconds": 87.40625,
+              "peak_bytes": 261185536
+            }
+          ],
+          "sha256": "4f14164fcb4dd6dbeca69318190d18faad1b83dbcc1efcdd79a00bbea98b6439",
+          "depth_counts": {
+            "1": 22,
+            "3": 1054,
+            "5": 959,
+            "7": 13
+          },
+          "wall_seconds": 88.74714870005846
+        }
+      ],
+      "tree_floor": 0.060152250276372526,
+      "encoded_game_sha256": "15294a8b9d6ae4b6e3f484753702fa98abd3f7c3fb24c6f4ceb007c69c153e61",
+      "evaluation": {
+        "profile_ev": [
+          0.02922301236876562,
+          -0.02922301236876562
+        ],
+        "attacks": [
+          {
+            "value": 0.09076701890471767,
+            "replay": 0.09076701890471761,
+            "decisions": 20514
+          },
+          {
+            "value": 0.04387868690022636,
+            "replay": 0.04387868690022635,
+            "decisions": 20225
+          }
+        ],
+        "value_interval": [
+          -0.04387868690022636,
+          0.09076701890471767
+        ],
+        "nashconv": 0.13464570580494403,
+        "exploitability": 0.06732285290247202
+      },
+      "audit_wall_seconds": 4.1908507000189275,
+      "audit_cpu_seconds": 4.03125,
+      "parent": null,
+      "challenge": 0.1,
+      "strengths": [
+        80.0,
+        80.0
+      ],
+      "taper": false
+    },
+    "uniform": {
+      "mode": "wide",
+      "steps": 512,
+      "budget": 4096,
+      "growth": 16,
+      "runs": [
+        {
+          "defender": 0,
+          "trace": [
+            {
+              "step": 1,
+              "histories": 2048,
+              "average": false,
+              "score": 0.0514656960645254,
+              "best": 0.0514656960645254,
+              "tree_lower": -1.0,
+              "cpu_seconds": 0.5625,
+              "peak_bytes": 259215360
+            },
+            {
+              "step": 1,
+              "histories": 2048,
+              "average": true,
+              "score": 0.051465696064525404,
+              "best": 0.0514656960645254,
+              "tree_lower": -1.0,
+              "cpu_seconds": 0.734375,
+              "peak_bytes": 259551232
+            },
+            {
+              "step": 2,
+              "histories": 2064,
+              "average": false,
+              "score": 0.2623353177987428,
+              "best": 0.0514656960645254,
+              "tree_lower": -1.0,
+              "cpu_seconds": 0.859375,
+              "peak_bytes": 261406720
+            },
+            {
+              "step": 2,
+              "histories": 2064,
+              "average": true,
+              "score": 0.2618278287587557,
+              "best": 0.0514656960645254,
+              "tree_lower": -1.0,
+              "cpu_seconds": 1.046875,
+              "peak_bytes": 261476352
+            },
+            {
+              "step": 4,
+              "histories": 2096,
+              "average": false,
+              "score": 0.11087960497789924,
+              "best": 0.0514656960645254,
+              "tree_lower": -1.0,
+              "cpu_seconds": 1.359375,
+              "peak_bytes": 265285632
+            },
+            {
+              "step": 4,
+              "histories": 2096,
+              "average": true,
+              "score": 0.11823078182709139,
+              "best": 0.0514656960645254,
+              "tree_lower": -1.0,
+              "cpu_seconds": 1.515625,
+              "peak_bytes": 265347072
+            },
+            {
+              "step": 8,
+              "histories": 2160,
+              "average": false,
+              "score": 0.07686402839386647,
+              "best": 0.0514656960645254,
+              "tree_lower": -1.0,
+              "cpu_seconds": 2.203125,
+              "peak_bytes": 273199104
+            },
+            {
+              "step": 8,
+              "histories": 2160,
+              "average": true,
+              "score": 0.08078821627377919,
+              "best": 0.0514656960645254,
+              "tree_lower": -1.0,
+              "cpu_seconds": 2.390625,
+              "peak_bytes": 273285120
+            },
+            {
+              "step": 16,
+              "histories": 2288,
+              "average": false,
+              "score": 0.07166312881600344,
+              "best": 0.0514656960645254,
+              "tree_lower": -1.0,
+              "cpu_seconds": 3.9375,
+              "peak_bytes": 288579584
+            },
+            {
+              "step": 16,
+              "histories": 2288,
+              "average": true,
+              "score": 0.10328279896463373,
+              "best": 0.0514656960645254,
+              "tree_lower": -1.0,
+              "cpu_seconds": 4.15625,
+              "peak_bytes": 288628736
+            },
+            {
+              "step": 32,
+              "histories": 2544,
+              "average": false,
+              "score": 0.05253758564453888,
+              "best": 0.0514656960645254,
+              "tree_lower": -1.0,
+              "cpu_seconds": 7.671875,
+              "peak_bytes": 320040960
+            },
+            {
+              "step": 32,
+              "histories": 2544,
+              "average": true,
+              "score": 0.05654030587963912,
+              "best": 0.0514656960645254,
+              "tree_lower": -1.0,
+              "cpu_seconds": 7.921875,
+              "peak_bytes": 320110592
+            },
+            {
+              "step": 64,
+              "histories": 3056,
+              "average": false,
+              "score": 0.050332980869417586,
+              "best": 0.050332980869417586,
+              "tree_lower": -1.0,
+              "cpu_seconds": 15.8125,
+              "peak_bytes": 383213568
+            },
+            {
+              "step": 64,
+              "histories": 3056,
+              "average": true,
+              "score": 0.050928911543959746,
+              "best": 0.050332980869417586,
+              "tree_lower": -1.0,
+              "cpu_seconds": 16.09375,
+              "peak_bytes": 383275008
+            },
+            {
+              "step": 128,
+              "histories": 4080,
+              "average": false,
+              "score": 0.04892766379105519,
+              "best": 0.04892766379105519,
+              "tree_lower": -1.0,
+              "cpu_seconds": 36.1875,
+              "peak_bytes": 509071360
+            },
+            {
+              "step": 128,
+              "histories": 4080,
+              "average": true,
+              "score": 0.051023336772638456,
+              "best": 0.04892766379105519,
+              "tree_lower": -1.0,
+              "cpu_seconds": 36.59375,
+              "peak_bytes": 509136896
+            },
+            {
+              "step": 256,
+              "histories": 4096,
+              "average": false,
+              "score": 0.044702415915028,
+              "best": 0.044702415915028,
+              "tree_lower": -0.04746716869324045,
+              "cpu_seconds": 83.0625,
+              "peak_bytes": 511111168
+            },
+            {
+              "step": 256,
+              "histories": 4096,
+              "average": true,
+              "score": 0.04235610118395617,
+              "best": 0.04235610118395617,
+              "tree_lower": -0.04802153314472593,
+              "cpu_seconds": 83.625,
+              "peak_bytes": 511111168
+            },
+            {
+              "step": 512,
+              "histories": 4096,
+              "average": false,
+              "score": 0.042109514716110116,
+              "best": 0.042109514716110116,
+              "tree_lower": -0.025802255831656545,
+              "cpu_seconds": 174.46875,
+              "peak_bytes": 511111168
+            },
+            {
+              "step": 512,
+              "histories": 4096,
+              "average": true,
+              "score": 0.040876861924104835,
+              "best": 0.040876861924104835,
+              "tree_lower": -0.025650987909707285,
+              "cpu_seconds": 175.0,
+              "peak_bytes": 511111168
+            }
+          ],
+          "sha256": "5c027ff7221ed7f0e65fbd8b847b711f40e8435ecb505512352dfa10d9cf1e8f",
+          "depth_counts": {
+            "0": 1,
+            "2": 162,
+            "4": 2070,
+            "6": 1775,
+            "8": 88
+          },
+          "wall_seconds": 177.38522940000985
+        },
+        {
+          "defender": 1,
+          "trace": [
+            {
+              "step": 1,
+              "histories": 2048,
+              "average": false,
+              "score": 0.09909811591547582,
+              "best": 0.09909811591547582,
+              "tree_lower": -1.0,
+              "cpu_seconds": 0.5,
+              "peak_bytes": 260657152
+            },
+            {
+              "step": 1,
+              "histories": 2048,
+              "average": true,
+              "score": 0.09909811591547582,
+              "best": 0.09909811591547582,
+              "tree_lower": -1.0,
+              "cpu_seconds": 0.6875,
+              "peak_bytes": 260972544
+            },
+            {
+              "step": 2,
+              "histories": 2064,
+              "average": false,
+              "score": 0.20460902091836117,
+              "best": 0.09909811591547582,
+              "tree_lower": -1.0,
+              "cpu_seconds": 0.875,
+              "peak_bytes": 262807552
+            },
+            {
+              "step": 2,
+              "histories": 2064,
+              "average": true,
+              "score": 0.20438484827062775,
+              "best": 0.09909811591547582,
+              "tree_lower": -1.0,
+              "cpu_seconds": 1.03125,
+              "peak_bytes": 262873088
+            },
+            {
+              "step": 4,
+              "histories": 2096,
+              "average": false,
+              "score": 0.16194581437640476,
+              "best": 0.09909811591547582,
+              "tree_lower": -1.0,
+              "cpu_seconds": 1.3125,
+              "peak_bytes": 266760192
+            },
+            {
+              "step": 4,
+              "histories": 2096,
+              "average": true,
+              "score": 0.20771196595791522,
+              "best": 0.09909811591547582,
+              "tree_lower": -1.0,
+              "cpu_seconds": 1.484375,
+              "peak_bytes": 266825728
+            },
+            {
+              "step": 8,
+              "histories": 2160,
+              "average": false,
+              "score": 0.2849786067309321,
+              "best": 0.09909811591547582,
+              "tree_lower": -1.0,
+              "cpu_seconds": 2.078125,
+              "peak_bytes": 274755584
+            },
+            {
+              "step": 8,
+              "histories": 2160,
+              "average": true,
+              "score": 0.3137805899261327,
+              "best": 0.09909811591547582,
+              "tree_lower": -1.0,
+              "cpu_seconds": 2.234375,
+              "peak_bytes": 274825216
+            },
+            {
+              "step": 16,
+              "histories": 2288,
+              "average": false,
+              "score": 0.2346077271732955,
+              "best": 0.09909811591547582,
+              "tree_lower": -1.0,
+              "cpu_seconds": 3.71875,
+              "peak_bytes": 290410496
+            },
+            {
+              "step": 16,
+              "histories": 2288,
+              "average": true,
+              "score": 0.24935218406289222,
+              "best": 0.09909811591547582,
+              "tree_lower": -1.0,
+              "cpu_seconds": 3.921875,
+              "peak_bytes": 290476032
+            },
+            {
+              "step": 32,
+              "histories": 2544,
+              "average": false,
+              "score": 0.1562276198477817,
+              "best": 0.09909811591547582,
+              "tree_lower": -1.0,
+              "cpu_seconds": 7.28125,
+              "peak_bytes": 322195456
+            },
+            {
+              "step": 32,
+              "histories": 2544,
+              "average": true,
+              "score": 0.20542901213359482,
+              "best": 0.09909811591547582,
+              "tree_lower": -1.0,
+              "cpu_seconds": 7.53125,
+              "peak_bytes": 322256896
+            },
+            {
+              "step": 64,
+              "histories": 3056,
+              "average": false,
+              "score": 0.19578225709264707,
+              "best": 0.09909811591547582,
+              "tree_lower": -1.0,
+              "cpu_seconds": 14.890625,
+              "peak_bytes": 385728512
+            },
+            {
+              "step": 64,
+              "histories": 3056,
+              "average": true,
+              "score": 0.23269302319150426,
+              "best": 0.09909811591547582,
+              "tree_lower": -1.0,
+              "cpu_seconds": 15.1875,
+              "peak_bytes": 385798144
+            },
+            {
+              "step": 128,
+              "histories": 4080,
+              "average": false,
+              "score": 0.14207632930265401,
+              "best": 0.09909811591547582,
+              "tree_lower": -1.0,
+              "cpu_seconds": 33.703125,
+              "peak_bytes": 512487424
+            },
+            {
+              "step": 128,
+              "histories": 4080,
+              "average": true,
+              "score": 0.14959402592767337,
+              "best": 0.09909811591547582,
+              "tree_lower": -1.0,
+              "cpu_seconds": 34.046875,
+              "peak_bytes": 512557056
+            },
+            {
+              "step": 256,
+              "histories": 4096,
+              "average": false,
+              "score": 0.08299165358172672,
+              "best": 0.08299165358172672,
+              "tree_lower": -0.11149589706190391,
+              "cpu_seconds": 88.109375,
+              "peak_bytes": 514633728
+            },
+            {
+              "step": 256,
+              "histories": 4096,
+              "average": true,
+              "score": 0.08609220207184205,
+              "best": 0.08299165358172672,
+              "tree_lower": -0.1104754186867012,
+              "cpu_seconds": 88.546875,
+              "peak_bytes": 514633728
+            },
+            {
+              "step": 512,
+              "histories": 4096,
+              "average": false,
+              "score": 0.079474958108548,
+              "best": 0.079474958108548,
+              "tree_lower": -0.0550389195100716,
+              "cpu_seconds": 194.0625,
+              "peak_bytes": 514633728
+            },
+            {
+              "step": 512,
+              "histories": 4096,
+              "average": true,
+              "score": 0.08059588997567761,
+              "best": 0.079474958108548,
+              "tree_lower": -0.05490225457161803,
+              "cpu_seconds": 194.515625,
+              "peak_bytes": 514633728
+            }
+          ],
+          "sha256": "5bf5c3baa3f908a8fa0a37fa1f56574fcf25241eb72e85783efb8a058fa2b70b",
+          "depth_counts": {
+            "1": 27,
+            "3": 1436,
+            "5": 2416,
+            "7": 216,
+            "9": 1
+          },
+          "wall_seconds": 197.1520883999765
+        }
+      ],
+      "tree_floor": -0.08055324248132531,
+      "encoded_game_sha256": "15294a8b9d6ae4b6e3f484753702fa98abd3f7c3fb24c6f4ceb007c69c153e61",
+      "evaluation": {
+        "profile_ev": [
+          0.02539819821904796,
+          -0.02539819821904796
+        ],
+        "attacks": [
+          {
+            "value": 0.07947495810854799,
+            "replay": 0.07947495810854795,
+            "decisions": 37483
+          },
+          {
+            "value": 0.04087686192410484,
+            "replay": 0.040876861924104675,
+            "decisions": 40689
+          }
+        ],
+        "value_interval": [
+          -0.04087686192410484,
+          0.07947495810854799
+        ],
+        "nashconv": 0.12035182003265282,
+        "exploitability": 0.06017591001632641
+      },
+      "audit_wall_seconds": 7.5106527000898495,
+      "audit_cpu_seconds": 7.453125,
+      "parent": null,
+      "challenge": 0.0,
+      "strengths": [
+        80.0,
+        80.0
+      ],
+      "taper": false
+    },
+    "challenge": {
+      "mode": "wide",
+      "steps": 512,
+      "budget": 4096,
+      "growth": 16,
+      "runs": [
+        {
+          "defender": 0,
+          "trace": [
+            {
+              "step": 1,
+              "histories": 2048,
+              "average": false,
+              "score": 0.0514656960645254,
+              "best": 0.0514656960645254,
+              "tree_lower": -1.0,
+              "cpu_seconds": 0.5625,
+              "peak_bytes": 259289088
+            },
+            {
+              "step": 1,
+              "histories": 2048,
+              "average": true,
+              "score": 0.051465696064525404,
+              "best": 0.0514656960645254,
+              "tree_lower": -1.0,
+              "cpu_seconds": 0.765625,
+              "peak_bytes": 259633152
+            },
+            {
+              "step": 2,
+              "histories": 2064,
+              "average": false,
+              "score": 0.04953286347672315,
+              "best": 0.04953286347672315,
+              "tree_lower": -1.0,
+              "cpu_seconds": 0.984375,
+              "peak_bytes": 261480448
+            },
+            {
+              "step": 2,
+              "histories": 2064,
+              "average": true,
+              "score": 0.04941873590157326,
+              "best": 0.04941873590157326,
+              "tree_lower": -1.0,
+              "cpu_seconds": 1.234375,
+              "peak_bytes": 261550080
+            },
+            {
+              "step": 4,
+              "histories": 2096,
+              "average": false,
+              "score": 0.050886826781423235,
+              "best": 0.04941873590157326,
+              "tree_lower": -1.0,
+              "cpu_seconds": 1.53125,
+              "peak_bytes": 265371648
+            },
+            {
+              "step": 4,
+              "histories": 2096,
+              "average": true,
+              "score": 0.0487206672772208,
+              "best": 0.0487206672772208,
+              "tree_lower": -1.0,
+              "cpu_seconds": 1.796875,
+              "peak_bytes": 265437184
+            },
+            {
+              "step": 8,
+              "histories": 2160,
+              "average": false,
+              "score": 0.047755607012597456,
+              "best": 0.047755607012597456,
+              "tree_lower": -1.0,
+              "cpu_seconds": 2.578125,
+              "peak_bytes": 272994304
+            },
+            {
+              "step": 8,
+              "histories": 2160,
+              "average": true,
+              "score": 0.04678794603687414,
+              "best": 0.04678794603687414,
+              "tree_lower": -1.0,
+              "cpu_seconds": 2.875,
+              "peak_bytes": 273072128
+            },
+            {
+              "step": 16,
+              "histories": 2288,
+              "average": false,
+              "score": 0.04878640619052032,
+              "best": 0.04678794603687414,
+              "tree_lower": -1.0,
+              "cpu_seconds": 4.46875,
+              "peak_bytes": 288428032
+            },
+            {
+              "step": 16,
+              "histories": 2288,
+              "average": true,
+              "score": 0.04501558019560927,
+              "best": 0.04501558019560927,
+              "tree_lower": -1.0,
+              "cpu_seconds": 4.84375,
+              "peak_bytes": 288501760
+            },
+            {
+              "step": 32,
+              "histories": 2544,
+              "average": false,
+              "score": 0.047315285156567716,
+              "best": 0.04501558019560927,
+              "tree_lower": -1.0,
+              "cpu_seconds": 8.1875,
+              "peak_bytes": 319655936
+            },
+            {
+              "step": 32,
+              "histories": 2544,
+              "average": true,
+              "score": 0.0441258176216394,
+              "best": 0.0441258176216394,
+              "tree_lower": -1.0,
+              "cpu_seconds": 8.546875,
+              "peak_bytes": 319717376
+            },
+            {
+              "step": 64,
+              "histories": 3056,
+              "average": false,
+              "score": 0.04473391401013745,
+              "best": 0.0441258176216394,
+              "tree_lower": -1.0,
+              "cpu_seconds": 15.984375,
+              "peak_bytes": 382779392
+            },
+            {
+              "step": 64,
+              "histories": 3056,
+              "average": true,
+              "score": 0.04319514352065002,
+              "best": 0.04319514352065002,
+              "tree_lower": -1.0,
+              "cpu_seconds": 16.421875,
+              "peak_bytes": 382844928
+            },
+            {
+              "step": 128,
+              "histories": 4080,
+              "average": false,
+              "score": 0.04748573610156497,
+              "best": 0.04319514352065002,
+              "tree_lower": -1.0,
+              "cpu_seconds": 35.859375,
+              "peak_bytes": 508096512
+            },
+            {
+              "step": 128,
+              "histories": 4080,
+              "average": true,
+              "score": 0.042134531042864735,
+              "best": 0.042134531042864735,
+              "tree_lower": -1.0,
+              "cpu_seconds": 36.453125,
+              "peak_bytes": 508157952
+            },
+            {
+              "step": 256,
+              "histories": 4096,
+              "average": false,
+              "score": 0.04459513339213063,
+              "best": 0.042134531042864735,
+              "tree_lower": -0.04616438477056169,
+              "cpu_seconds": 83.015625,
+              "peak_bytes": 510144512
+            },
+            {
+              "step": 256,
+              "histories": 4096,
+              "average": true,
+              "score": 0.041100568292026046,
+              "best": 0.041100568292026046,
+              "tree_lower": -0.045683600072092,
+              "cpu_seconds": 83.609375,
+              "peak_bytes": 510144512
+            },
+            {
+              "step": 512,
+              "histories": 4096,
+              "average": false,
+              "score": 0.04198317292819937,
+              "best": 0.041100568292026046,
+              "tree_lower": -0.028443772623990025,
+              "cpu_seconds": 175.65625,
+              "peak_bytes": 510144512
+            },
+            {
+              "step": 512,
+              "histories": 4096,
+              "average": true,
+              "score": 0.040108259775063396,
+              "best": 0.040108259775063396,
+              "tree_lower": -0.02823569356422774,
+              "cpu_seconds": 176.1875,
+              "peak_bytes": 510144512
+            }
+          ],
+          "sha256": "dfdbc773dd2075c30cd40bc072a635d42aaa6088f2cebfa29883649f7fca1223",
+          "depth_counts": {
+            "0": 1,
+            "2": 170,
+            "4": 2061,
+            "6": 1777,
+            "8": 87
+          },
+          "wall_seconds": 178.56479760003276
+        },
+        {
+          "defender": 1,
+          "trace": [
+            {
+              "step": 1,
+              "histories": 2048,
+              "average": false,
+              "score": 0.09909811591547582,
+              "best": 0.09909811591547582,
+              "tree_lower": -1.0,
+              "cpu_seconds": 0.53125,
+              "peak_bytes": 260653056
+            },
+            {
+              "step": 1,
+              "histories": 2048,
+              "average": true,
+              "score": 0.09909811591547582,
+              "best": 0.09909811591547582,
+              "tree_lower": -1.0,
+              "cpu_seconds": 0.703125,
+              "peak_bytes": 260968448
+            },
+            {
+              "step": 2,
+              "histories": 2064,
+              "average": false,
+              "score": 0.09809877053940082,
+              "best": 0.09809877053940082,
+              "tree_lower": -1.0,
+              "cpu_seconds": 0.96875,
+              "peak_bytes": 262803456
+            },
+            {
+              "step": 2,
+              "histories": 2064,
+              "average": true,
+              "score": 0.0982047880734203,
+              "best": 0.09809877053940082,
+              "tree_lower": -1.0,
+              "cpu_seconds": 1.125,
+              "peak_bytes": 262868992
+            },
+            {
+              "step": 4,
+              "histories": 2096,
+              "average": false,
+              "score": 0.09672953005707795,
+              "best": 0.09672953005707795,
+              "tree_lower": -1.0,
+              "cpu_seconds": 1.515625,
+              "peak_bytes": 266756096
+            },
+            {
+              "step": 4,
+              "histories": 2096,
+              "average": true,
+              "score": 0.09670770074388602,
+              "best": 0.09670770074388602,
+              "tree_lower": -1.0,
+              "cpu_seconds": 1.796875,
+              "peak_bytes": 266825728
+            },
+            {
+              "step": 8,
+              "histories": 2160,
+              "average": false,
+              "score": 0.09511664148968438,
+              "best": 0.09511664148968438,
+              "tree_lower": -1.0,
+              "cpu_seconds": 2.578125,
+              "peak_bytes": 274780160
+            },
+            {
+              "step": 8,
+              "histories": 2160,
+              "average": true,
+              "score": 0.09480505720029969,
+              "best": 0.09480505720029969,
+              "tree_lower": -1.0,
+              "cpu_seconds": 2.90625,
+              "peak_bytes": 274874368
+            },
+            {
+              "step": 16,
+              "histories": 2288,
+              "average": false,
+              "score": 0.09232210266062987,
+              "best": 0.09232210266062987,
+              "tree_lower": -1.0,
+              "cpu_seconds": 4.59375,
+              "peak_bytes": 290521088
+            },
+            {
+              "step": 16,
+              "histories": 2288,
+              "average": true,
+              "score": 0.09243757966090112,
+              "best": 0.09232210266062987,
+              "tree_lower": -1.0,
+              "cpu_seconds": 4.8125,
+              "peak_bytes": 290648064
+            },
+            {
+              "step": 32,
+              "histories": 2544,
+              "average": false,
+              "score": 0.0899065068453947,
+              "best": 0.0899065068453947,
+              "tree_lower": -1.0,
+              "cpu_seconds": 8.3125,
+              "peak_bytes": 322371584
+            },
+            {
+              "step": 32,
+              "histories": 2544,
+              "average": true,
+              "score": 0.08983997828223565,
+              "best": 0.08983997828223565,
+              "tree_lower": -1.0,
+              "cpu_seconds": 8.640625,
+              "peak_bytes": 322437120
+            },
+            {
+              "step": 64,
+              "histories": 3056,
+              "average": false,
+              "score": 0.08725415191891989,
+              "best": 0.08725415191891989,
+              "tree_lower": -1.0,
+              "cpu_seconds": 16.171875,
+              "peak_bytes": 385671168
+            },
+            {
+              "step": 64,
+              "histories": 3056,
+              "average": true,
+              "score": 0.08699929740368617,
+              "best": 0.08699929740368617,
+              "tree_lower": -1.0,
+              "cpu_seconds": 16.5625,
+              "peak_bytes": 385736704
+            },
+            {
+              "step": 128,
+              "histories": 4080,
+              "average": false,
+              "score": 0.0868090415627001,
+              "best": 0.0868090415627001,
+              "tree_lower": -1.0,
+              "cpu_seconds": 34.6875,
+              "peak_bytes": 511700992
+            },
+            {
+              "step": 128,
+              "histories": 4080,
+              "average": true,
+              "score": 0.08317790848619874,
+              "best": 0.08317790848619874,
+              "tree_lower": -1.0,
+              "cpu_seconds": 35.21875,
+              "peak_bytes": 511766528
+            },
+            {
+              "step": 256,
+              "histories": 4096,
+              "average": false,
+              "score": 0.07950264776492257,
+              "best": 0.07950264776492257,
+              "tree_lower": -0.08802461953504566,
+              "cpu_seconds": 75.96875,
+              "peak_bytes": 513736704
+            },
+            {
+              "step": 256,
+              "histories": 4096,
+              "average": true,
+              "score": 0.07965115207107971,
+              "best": 0.07950264776492257,
+              "tree_lower": -0.08725415544663409,
+              "cpu_seconds": 76.34375,
+              "peak_bytes": 513736704
+            },
+            {
+              "step": 512,
+              "histories": 4096,
+              "average": false,
+              "score": 0.07703078716717518,
+              "best": 0.07703078716717518,
+              "tree_lower": -0.05483586687719221,
+              "cpu_seconds": 157.203125,
+              "peak_bytes": 513736704
+            },
+            {
+              "step": 512,
+              "histories": 4096,
+              "average": true,
+              "score": 0.07664351822976657,
+              "best": 0.07664351822976657,
+              "tree_lower": -0.05488524859322253,
+              "cpu_seconds": 157.71875,
+              "peak_bytes": 513736704
+            }
+          ],
+          "sha256": "42594fdb30a9679b197871b74f17759cfbfc47e588c381d84a7bd9a90e4add16",
+          "depth_counts": {
+            "1": 27,
+            "3": 1448,
+            "5": 2373,
+            "7": 244,
+            "9": 4
+          },
+          "wall_seconds": 160.48490290006157
+        }
+      ],
+      "tree_floor": -0.08312094215745028,
+      "encoded_game_sha256": "15294a8b9d6ae4b6e3f484753702fa98abd3f7c3fb24c6f4ceb007c69c153e61",
+      "evaluation": {
+        "profile_ev": [
+          0.027702316163934027,
+          -0.027702316163934027
+        ],
+        "attacks": [
+          {
+            "value": 0.07664351822976652,
+            "replay": 0.07664351822976675,
+            "decisions": 39695
+          },
+          {
+            "value": 0.040108259775063396,
+            "replay": 0.040108259775063354,
+            "decisions": 40117
+          }
+        ],
+        "value_interval": [
+          -0.040108259775063396,
+          0.07664351822976652
+        ],
+        "nashconv": 0.11675177800482991,
+        "exploitability": 0.05837588900241496
+      },
+      "audit_wall_seconds": 7.55977549997624,
+      "audit_cpu_seconds": 7.53125,
+      "parent": null,
+      "challenge": 0.1,
+      "strengths": [
+        80.0,
+        80.0
+      ],
+      "taper": false
+    },
+    "second": {
+      "mode": "wide",
+      "steps": 512,
+      "budget": 8192,
+      "growth": 32,
+      "runs": [
+        {
+          "defender": 0,
+          "trace": [
+            {
+              "step": 1,
+              "histories": 4096,
+              "average": false,
+              "score": 0.04010825977506339,
+              "best": 0.04010825977506339,
+              "tree_lower": -1.0,
+              "cpu_seconds": 0.96875,
+              "peak_bytes": 509849600
+            },
+            {
+              "step": 1,
+              "histories": 4096,
+              "average": true,
+              "score": 0.04010825977506342,
+              "best": 0.04010825977506339,
+              "tree_lower": -1.0,
+              "cpu_seconds": 1.390625,
+              "peak_bytes": 510377984
+            },
+            {
+              "step": 2,
+              "histories": 4128,
+              "average": false,
+              "score": 0.039544021225374135,
+              "best": 0.039544021225374135,
+              "tree_lower": -1.0,
+              "cpu_seconds": 1.71875,
+              "peak_bytes": 514052096
+            },
+            {
+              "step": 2,
+              "histories": 4128,
+              "average": true,
+              "score": 0.03922366945766136,
+              "best": 0.03922366945766136,
+              "tree_lower": -1.0,
+              "cpu_seconds": 2.171875,
+              "peak_bytes": 514150400
+            },
+            {
+              "step": 4,
+              "histories": 4192,
+              "average": false,
+              "score": 0.0411033439790775,
+              "best": 0.03922366945766136,
+              "tree_lower": -1.0,
+              "cpu_seconds": 2.734375,
+              "peak_bytes": 521887744
+            },
+            {
+              "step": 4,
+              "histories": 4192,
+              "average": true,
+              "score": 0.03922261547967064,
+              "best": 0.03922261547967064,
+              "tree_lower": -1.0,
+              "cpu_seconds": 3.203125,
+              "peak_bytes": 521957376
+            },
+            {
+              "step": 8,
+              "histories": 4320,
+              "average": false,
+              "score": 0.04337452606089527,
+              "best": 0.03922261547967064,
+              "tree_lower": -1.0,
+              "cpu_seconds": 4.46875,
+              "peak_bytes": 537620480
+            },
+            {
+              "step": 8,
+              "histories": 4320,
+              "average": true,
+              "score": 0.039616073043469896,
+              "best": 0.03922261547967064,
+              "tree_lower": -1.0,
+              "cpu_seconds": 4.84375,
+              "peak_bytes": 537690112
+            },
+            {
+              "step": 16,
+              "histories": 4576,
+              "average": false,
+              "score": 0.044941913697673336,
+              "best": 0.03922261547967064,
+              "tree_lower": -1.0,
+              "cpu_seconds": 7.671875,
+              "peak_bytes": 569004032
+            },
+            {
+              "step": 16,
+              "histories": 4576,
+              "average": true,
+              "score": 0.04069775916089181,
+              "best": 0.03922261547967064,
+              "tree_lower": -1.0,
+              "cpu_seconds": 8.0625,
+              "peak_bytes": 569073664
+            },
+            {
+              "step": 32,
+              "histories": 5088,
+              "average": false,
+              "score": 0.04334775575941843,
+              "best": 0.03922261547967064,
+              "tree_lower": -1.0,
+              "cpu_seconds": 14.5,
+              "peak_bytes": 631762944
+            },
+            {
+              "step": 32,
+              "histories": 5088,
+              "average": true,
+              "score": 0.04030544669501028,
+              "best": 0.03922261547967064,
+              "tree_lower": -1.0,
+              "cpu_seconds": 15.0,
+              "peak_bytes": 631836672
+            },
+            {
+              "step": 64,
+              "histories": 6112,
+              "average": false,
+              "score": 0.04442622692087113,
+              "best": 0.03922261547967064,
+              "tree_lower": -1.0,
+              "cpu_seconds": 31.21875,
+              "peak_bytes": 755154944
+            },
+            {
+              "step": 64,
+              "histories": 6112,
+              "average": true,
+              "score": 0.03994272348667172,
+              "best": 0.03922261547967064,
+              "tree_lower": -1.0,
+              "cpu_seconds": 31.84375,
+              "peak_bytes": 755257344
+            },
+            {
+              "step": 128,
+              "histories": 8160,
+              "average": false,
+              "score": 0.0428140788417074,
+              "best": 0.03922261547967064,
+              "tree_lower": -1.0,
+              "cpu_seconds": 78.75,
+              "peak_bytes": 1000882176
+            },
+            {
+              "step": 128,
+              "histories": 8160,
+              "average": true,
+              "score": 0.03970110919254886,
+              "best": 0.03922261547967064,
+              "tree_lower": -1.0,
+              "cpu_seconds": 79.71875,
+              "peak_bytes": 1000951808
+            },
+            {
+              "step": 256,
+              "histories": 8192,
+              "average": false,
+              "score": 0.04238618090647559,
+              "best": 0.03922261547967064,
+              "tree_lower": -0.05665501153683199,
+              "cpu_seconds": 191.609375,
+              "peak_bytes": 1004789760
+            },
+            {
+              "step": 256,
+              "histories": 8192,
+              "average": true,
+              "score": 0.03932841729981969,
+              "best": 0.03922261547967064,
+              "tree_lower": -0.056721852353744565,
+              "cpu_seconds": 192.59375,
+              "peak_bytes": 1004789760
+            },
+            {
+              "step": 512,
+              "histories": 8192,
+              "average": false,
+              "score": 0.04122076682761073,
+              "best": 0.03922261547967064,
+              "tree_lower": -0.04090274076368709,
+              "cpu_seconds": 468.890625,
+              "peak_bytes": 1005133824
+            },
+            {
+              "step": 512,
+              "histories": 8192,
+              "average": true,
+              "score": 0.038878626792198064,
+              "best": 0.038878626792198064,
+              "tree_lower": -0.04083633657223625,
+              "cpu_seconds": 470.828125,
+              "peak_bytes": 1005133824
+            }
+          ],
+          "sha256": "8d208dc831dfbac9bbc0440d6f17098928ba4dc2a9d810054823ba07e9900598",
+          "depth_counts": {
+            "0": 1,
+            "2": 185,
+            "4": 3334,
+            "6": 4308,
+            "8": 362,
+            "10": 2
+          },
+          "wall_seconds": 475.823353499989
+        },
+        {
+          "defender": 1,
+          "trace": [
+            {
+              "step": 1,
+              "histories": 4096,
+              "average": false,
+              "score": 0.07664351822976656,
+              "best": 0.07664351822976656,
+              "tree_lower": -1.0,
+              "cpu_seconds": 1.046875,
+              "peak_bytes": 513179648
+            },
+            {
+              "step": 1,
+              "histories": 4096,
+              "average": true,
+              "score": 0.07664351822976657,
+              "best": 0.07664351822976656,
+              "tree_lower": -1.0,
+              "cpu_seconds": 1.421875,
+              "peak_bytes": 513523712
+            },
+            {
+              "step": 2,
+              "histories": 4128,
+              "average": false,
+              "score": 0.07717576752967878,
+              "best": 0.07664351822976656,
+              "tree_lower": -1.0,
+              "cpu_seconds": 1.65625,
+              "peak_bytes": 517402624
+            },
+            {
+              "step": 2,
+              "histories": 4128,
+              "average": true,
+              "score": 0.07658286375537099,
+              "best": 0.07658286375537099,
+              "tree_lower": -1.0,
+              "cpu_seconds": 2.0625,
+              "peak_bytes": 517500928
+            },
+            {
+              "step": 4,
+              "histories": 4192,
+              "average": false,
+              "score": 0.07754910801648668,
+              "best": 0.07658286375537099,
+              "tree_lower": -1.0,
+              "cpu_seconds": 2.59375,
+              "peak_bytes": 525295616
+            },
+            {
+              "step": 4,
+              "histories": 4192,
+              "average": true,
+              "score": 0.07664422975070216,
+              "best": 0.07658286375537099,
+              "tree_lower": -1.0,
+              "cpu_seconds": 2.90625,
+              "peak_bytes": 525361152
+            },
+            {
+              "step": 8,
+              "histories": 4320,
+              "average": false,
+              "score": 0.07764936862797472,
+              "best": 0.07658286375537099,
+              "tree_lower": -1.0,
+              "cpu_seconds": 4.109375,
+              "peak_bytes": 540987392
+            },
+            {
+              "step": 8,
+              "histories": 4320,
+              "average": true,
+              "score": 0.07643493677729574,
+              "best": 0.07643493677729574,
+              "tree_lower": -1.0,
+              "cpu_seconds": 4.59375,
+              "peak_bytes": 541065216
+            },
+            {
+              "step": 16,
+              "histories": 4576,
+              "average": false,
+              "score": 0.07782168466796496,
+              "best": 0.07643493677729574,
+              "tree_lower": -1.0,
+              "cpu_seconds": 7.234375,
+              "peak_bytes": 572674048
+            },
+            {
+              "step": 16,
+              "histories": 4576,
+              "average": true,
+              "score": 0.0762806610756412,
+              "best": 0.0762806610756412,
+              "tree_lower": -1.0,
+              "cpu_seconds": 7.703125,
+              "peak_bytes": 572755968
+            },
+            {
+              "step": 32,
+              "histories": 5088,
+              "average": false,
+              "score": 0.07741882881513222,
+              "best": 0.0762806610756412,
+              "tree_lower": -1.0,
+              "cpu_seconds": 13.59375,
+              "peak_bytes": 635973632
+            },
+            {
+              "step": 32,
+              "histories": 5088,
+              "average": true,
+              "score": 0.07575580158987505,
+              "best": 0.07575580158987505,
+              "tree_lower": -1.0,
+              "cpu_seconds": 14.1875,
+              "peak_bytes": 636047360
+            },
+            {
+              "step": 64,
+              "histories": 6112,
+              "average": false,
+              "score": 0.07655071823015117,
+              "best": 0.07575580158987505,
+              "tree_lower": -1.0,
+              "cpu_seconds": 28.375,
+              "peak_bytes": 762073088
+            },
+            {
+              "step": 64,
+              "histories": 6112,
+              "average": true,
+              "score": 0.07506580575528786,
+              "best": 0.07506580575528786,
+              "tree_lower": -1.0,
+              "cpu_seconds": 29.09375,
+              "peak_bytes": 762171392
+            },
+            {
+              "step": 128,
+              "histories": 8160,
+              "average": false,
+              "score": 0.0745209606793579,
+              "best": 0.0745209606793579,
+              "tree_lower": -1.0,
+              "cpu_seconds": 67.984375,
+              "peak_bytes": 1014419456
+            },
+            {
+              "step": 128,
+              "histories": 8160,
+              "average": true,
+              "score": 0.07396084948834712,
+              "best": 0.07396084948834712,
+              "tree_lower": -1.0,
+              "cpu_seconds": 69.0,
+              "peak_bytes": 1014489088
+            },
+            {
+              "step": 256,
+              "histories": 8192,
+              "average": false,
+              "score": 0.07380446406095394,
+              "best": 0.07380446406095394,
+              "tree_lower": -0.10803145681722709,
+              "cpu_seconds": 161.578125,
+              "peak_bytes": 1018527744
+            },
+            {
+              "step": 256,
+              "histories": 8192,
+              "average": true,
+              "score": 0.07258060815821209,
+              "best": 0.07258060815821209,
+              "tree_lower": -0.10781813275898419,
+              "cpu_seconds": 162.65625,
+              "peak_bytes": 1018527744
+            },
+            {
+              "step": 512,
+              "histories": 8192,
+              "average": false,
+              "score": 0.07157673150783325,
+              "best": 0.07157673150783325,
+              "tree_lower": -0.08619167421879476,
+              "cpu_seconds": 345.1875,
+              "peak_bytes": 1018662912
+            },
+            {
+              "step": 512,
+              "histories": 8192,
+              "average": true,
+              "score": 0.07088766030294433,
+              "best": 0.07088766030294433,
+              "tree_lower": -0.08618226845416015,
+              "cpu_seconds": 346.1875,
+              "peak_bytes": 1018662912
+            }
+          ],
+          "sha256": "6db994e75d6eef457f9157a307f40a00728dfd9753e14e8a2434cd5758538a97",
+          "depth_counts": {
+            "1": 27,
+            "3": 1789,
+            "5": 5275,
+            "7": 1072,
+            "9": 29
+          },
+          "wall_seconds": 350.95740319998004
+        }
+      ],
+      "tree_floor": -0.1270186050263964,
+      "encoded_game_sha256": "15294a8b9d6ae4b6e3f484753702fa98abd3f7c3fb24c6f4ceb007c69c153e61",
+      "evaluation": {
+        "profile_ev": [
+          0.026663222547370954,
+          -0.026663222547370954
+        ],
+        "attacks": [
+          {
+            "value": 0.07088766030294427,
+            "replay": 0.07088766030294405,
+            "decisions": 78962
+          },
+          {
+            "value": 0.038878626792198105,
+            "replay": 0.03887862679219808,
+            "decisions": 80139
+          }
+        ],
+        "value_interval": [
+          -0.038878626792198105,
+          0.07088766030294427
+        ],
+        "nashconv": 0.10976628709514238,
+        "exploitability": 0.05488314354757119
+      },
+      "audit_wall_seconds": 14.287319700000808,
+      "audit_cpu_seconds": 14.234375,
+      "parent": "challenge",
+      "challenge": 0.1,
+      "strengths": [
+        80.0,
+        80.0
+      ],
+      "taper": false
+    },
+    "decay": {
+      "mode": "wide",
+      "steps": 256,
+      "budget": 6144,
+      "growth": 16,
+      "runs": [
+        {
+          "defender": 0,
+          "trace": [
+            {
+              "step": 1,
+              "histories": 4096,
+              "average": false,
+              "score": 0.04010825977506339,
+              "best": 0.04010825977506339,
+              "tree_lower": -1.0,
+              "cpu_seconds": 0.96875,
+              "peak_bytes": 509419520
+            },
+            {
+              "step": 1,
+              "histories": 4096,
+              "average": true,
+              "score": 0.04010825977506342,
+              "best": 0.04010825977506339,
+              "tree_lower": -1.0,
+              "cpu_seconds": 1.453125,
+              "peak_bytes": 509980672
+            },
+            {
+              "step": 2,
+              "histories": 4112,
+              "average": false,
+              "score": 0.05437650377511217,
+              "best": 0.04010825977506339,
+              "tree_lower": -1.0,
+              "cpu_seconds": 1.65625,
+              "peak_bytes": 511705088
+            },
+            {
+              "step": 2,
+              "histories": 4112,
+              "average": true,
+              "score": 0.04727351597426846,
+              "best": 0.04010825977506339,
+              "tree_lower": -1.0,
+              "cpu_seconds": 2.0,
+              "peak_bytes": 511770624
+            },
+            {
+              "step": 4,
+              "histories": 4144,
+              "average": false,
+              "score": 0.08988606930042856,
+              "best": 0.04010825977506339,
+              "tree_lower": -1.0,
+              "cpu_seconds": 2.546875,
+              "peak_bytes": 515579904
+            },
+            {
+              "step": 4,
+              "histories": 4144,
+              "average": true,
+              "score": 0.06661203788590025,
+              "best": 0.04010825977506339,
+              "tree_lower": -1.0,
+              "cpu_seconds": 2.890625,
+              "peak_bytes": 515649536
+            },
+            {
+              "step": 8,
+              "histories": 4208,
+              "average": false,
+              "score": 0.06811380171847188,
+              "best": 0.04010825977506339,
+              "tree_lower": -1.0,
+              "cpu_seconds": 4.078125,
+              "peak_bytes": 523481088
+            },
+            {
+              "step": 8,
+              "histories": 4208,
+              "average": true,
+              "score": 0.06472023695767508,
+              "best": 0.04010825977506339,
+              "tree_lower": -1.0,
+              "cpu_seconds": 4.4375,
+              "peak_bytes": 523546624
+            },
+            {
+              "step": 16,
+              "histories": 4336,
+              "average": false,
+              "score": 0.06650978765572631,
+              "best": 0.04010825977506339,
+              "tree_lower": -1.0,
+              "cpu_seconds": 7.0625,
+              "peak_bytes": 539217920
+            },
+            {
+              "step": 16,
+              "histories": 4336,
+              "average": true,
+              "score": 0.058174130673605405,
+              "best": 0.04010825977506339,
+              "tree_lower": -1.0,
+              "cpu_seconds": 7.421875,
+              "peak_bytes": 539283456
+            },
+            {
+              "step": 32,
+              "histories": 4592,
+              "average": false,
+              "score": 0.06564874998437385,
+              "best": 0.04010825977506339,
+              "tree_lower": -1.0,
+              "cpu_seconds": 13.09375,
+              "peak_bytes": 570732544
+            },
+            {
+              "step": 32,
+              "histories": 4592,
+              "average": true,
+              "score": 0.05490392629371072,
+              "best": 0.04010825977506339,
+              "tree_lower": -1.0,
+              "cpu_seconds": 13.5,
+              "peak_bytes": 570802176
+            },
+            {
+              "step": 64,
+              "histories": 5104,
+              "average": false,
+              "score": 0.06377322655262388,
+              "best": 0.04010825977506339,
+              "tree_lower": -1.0,
+              "cpu_seconds": 26.40625,
+              "peak_bytes": 633614336
+            },
+            {
+              "step": 64,
+              "histories": 5104,
+              "average": true,
+              "score": 0.05276186064564822,
+              "best": 0.04010825977506339,
+              "tree_lower": -1.0,
+              "cpu_seconds": 26.890625,
+              "peak_bytes": 633708544
+            },
+            {
+              "step": 128,
+              "histories": 6128,
+              "average": false,
+              "score": 0.05807978109133171,
+              "best": 0.04010825977506339,
+              "tree_lower": -1.0,
+              "cpu_seconds": 59.203125,
+              "peak_bytes": 759762944
+            },
+            {
+              "step": 128,
+              "histories": 6128,
+              "average": true,
+              "score": 0.05107709491600091,
+              "best": 0.04010825977506339,
+              "tree_lower": -1.0,
+              "cpu_seconds": 59.859375,
+              "peak_bytes": 759824384
+            },
+            {
+              "step": 256,
+              "histories": 6144,
+              "average": false,
+              "score": 0.05534123568272535,
+              "best": 0.04010825977506339,
+              "tree_lower": -0.013147764769562916,
+              "cpu_seconds": 133.453125,
+              "peak_bytes": 761806848
+            },
+            {
+              "step": 256,
+              "histories": 6144,
+              "average": true,
+              "score": 0.04907227539754466,
+              "best": 0.04010825977506339,
+              "tree_lower": -0.013497639664189766,
+              "cpu_seconds": 134.078125,
+              "peak_bytes": 761806848
+            }
+          ],
+          "sha256": "2ab2d13a1e04616cdebe3578d1d46f93113c8a02683e1a996bc82087db5928ff",
+          "depth_counts": {
+            "0": 1,
+            "2": 170,
+            "4": 2061,
+            "6": 1777,
+            "8": 87
+          },
+          "wall_seconds": 135.90950900001917
+        },
+        {
+          "defender": 1,
+          "trace": [
+            {
+              "step": 1,
+              "histories": 4096,
+              "average": false,
+              "score": 0.07664351822976657,
+              "best": 0.07664351822976657,
+              "tree_lower": -1.0,
+              "cpu_seconds": 0.984375,
+              "peak_bytes": 513007616
+            },
+            {
+              "step": 1,
+              "histories": 4096,
+              "average": true,
+              "score": 0.07664351822976659,
+              "best": 0.07664351822976657,
+              "tree_lower": -1.0,
+              "cpu_seconds": 1.328125,
+              "peak_bytes": 513339392
+            },
+            {
+              "step": 2,
+              "histories": 4112,
+              "average": false,
+              "score": 0.07855025423230791,
+              "best": 0.07664351822976657,
+              "tree_lower": -1.0,
+              "cpu_seconds": 1.546875,
+              "peak_bytes": 515284992
+            },
+            {
+              "step": 2,
+              "histories": 4112,
+              "average": true,
+              "score": 0.07735650389325772,
+              "best": 0.07664351822976657,
+              "tree_lower": -1.0,
+              "cpu_seconds": 1.84375,
+              "peak_bytes": 515350528
+            },
+            {
+              "step": 4,
+              "histories": 4144,
+              "average": false,
+              "score": 0.08187070646314909,
+              "best": 0.07664351822976657,
+              "tree_lower": -1.0,
+              "cpu_seconds": 2.34375,
+              "peak_bytes": 519168000
+            },
+            {
+              "step": 4,
+              "histories": 4144,
+              "average": true,
+              "score": 0.07835729129308674,
+              "best": 0.07664351822976657,
+              "tree_lower": -1.0,
+              "cpu_seconds": 2.625,
+              "peak_bytes": 519237632
+            },
+            {
+              "step": 8,
+              "histories": 4208,
+              "average": false,
+              "score": 0.08256842060920105,
+              "best": 0.07664351822976657,
+              "tree_lower": -1.0,
+              "cpu_seconds": 3.703125,
+              "peak_bytes": 527065088
+            },
+            {
+              "step": 8,
+              "histories": 4208,
+              "average": true,
+              "score": 0.07862908638192126,
+              "best": 0.07664351822976657,
+              "tree_lower": -1.0,
+              "cpu_seconds": 4.0,
+              "peak_bytes": 527151104
+            },
+            {
+              "step": 16,
+              "histories": 4336,
+              "average": false,
+              "score": 0.08151208874698418,
+              "best": 0.07664351822976657,
+              "tree_lower": -1.0,
+              "cpu_seconds": 6.328125,
+              "peak_bytes": 542855168
+            },
+            {
+              "step": 16,
+              "histories": 4336,
+              "average": true,
+              "score": 0.07840736080531027,
+              "best": 0.07664351822976657,
+              "tree_lower": -1.0,
+              "cpu_seconds": 6.640625,
+              "peak_bytes": 542941184
+            },
+            {
+              "step": 32,
+              "histories": 4592,
+              "average": false,
+              "score": 0.08298416832532265,
+              "best": 0.07664351822976657,
+              "tree_lower": -1.0,
+              "cpu_seconds": 11.578125,
+              "peak_bytes": 574414848
+            },
+            {
+              "step": 32,
+              "histories": 4592,
+              "average": true,
+              "score": 0.07714066887950212,
+              "best": 0.07664351822976657,
+              "tree_lower": -1.0,
+              "cpu_seconds": 11.9375,
+              "peak_bytes": 574480384
+            },
+            {
+              "step": 64,
+              "histories": 5104,
+              "average": false,
+              "score": 0.07825108272538928,
+              "best": 0.07664351822976657,
+              "tree_lower": -1.0,
+              "cpu_seconds": 22.875,
+              "peak_bytes": 637452288
+            },
+            {
+              "step": 64,
+              "histories": 5104,
+              "average": true,
+              "score": 0.07605167143840023,
+              "best": 0.07605167143840023,
+              "tree_lower": -1.0,
+              "cpu_seconds": 23.40625,
+              "peak_bytes": 637517824
+            },
+            {
+              "step": 128,
+              "histories": 6128,
+              "average": false,
+              "score": 0.07564559123960006,
+              "best": 0.07564559123960006,
+              "tree_lower": -1.0,
+              "cpu_seconds": 50.0,
+              "peak_bytes": 763359232
+            },
+            {
+              "step": 128,
+              "histories": 6128,
+              "average": true,
+              "score": 0.07396320567750261,
+              "best": 0.07396320567750261,
+              "tree_lower": -1.0,
+              "cpu_seconds": 50.671875,
+              "peak_bytes": 763449344
+            },
+            {
+              "step": 256,
+              "histories": 6144,
+              "average": false,
+              "score": 0.07523328437783543,
+              "best": 0.07396320567750261,
+              "tree_lower": -0.049302558975307345,
+              "cpu_seconds": 108.75,
+              "peak_bytes": 765415424
+            },
+            {
+              "step": 256,
+              "histories": 6144,
+              "average": true,
+              "score": 0.07156200197312157,
+              "best": 0.07156200197312157,
+              "tree_lower": -0.04863682867954941,
+              "cpu_seconds": 109.4375,
+              "peak_bytes": 765415424
+            }
+          ],
+          "sha256": "76de7e0934c1519987899470cfad51660c1cf4b6af1cdc64499f3b9f49c777dc",
+          "depth_counts": {
+            "1": 27,
+            "3": 1677,
+            "5": 3750,
+            "7": 670,
+            "9": 20
+          },
+          "wall_seconds": 111.44636509998236
+        }
+      ],
+      "tree_floor": -0.062134468343739174,
+      "encoded_game_sha256": "15294a8b9d6ae4b6e3f484753702fa98abd3f7c3fb24c6f4ceb007c69c153e61",
+      "evaluation": {
+        "profile_ev": [
+          0.026482189333308058,
+          -0.026482189333308058
+        ],
+        "attacks": [
+          {
+            "value": 0.07156200197312153,
+            "replay": 0.07156200197312175,
+            "decisions": 60096
+          },
+          {
+            "value": 0.0401082597750634,
+            "replay": 0.040108259775063486,
+            "decisions": 40117
+          }
+        ],
+        "value_interval": [
+          -0.0401082597750634,
+          0.07156200197312153
+        ],
+        "nashconv": 0.11167026174818492,
+        "exploitability": 0.05583513087409246
+      },
+      "audit_wall_seconds": 9.228170600021258,
+      "audit_cpu_seconds": 9.1875,
+      "parent": "challenge",
+      "challenge": 0.1,
+      "strengths": [
+        80.0,
+        80.0
+      ],
+      "taper": true
+    },
+    "taper": {
+      "mode": "wide",
+      "steps": 512,
+      "budget": 8192,
+      "growth": 32,
+      "runs": [
+        {
+          "defender": 0,
+          "trace": [
+            {
+              "step": 1,
+              "histories": 4096,
+              "average": false,
+              "score": 0.04010825977506343,
+              "best": 0.04010825977506343,
+              "tree_lower": -1.0,
+              "cpu_seconds": 0.953125,
+              "peak_bytes": 509419520
+            },
+            {
+              "step": 1,
+              "histories": 4096,
+              "average": true,
+              "score": 0.040108259775063416,
+              "best": 0.040108259775063416,
+              "tree_lower": -1.0,
+              "cpu_seconds": 1.546875,
+              "peak_bytes": 509980672
+            },
+            {
+              "step": 2,
+              "histories": 4128,
+              "average": false,
+              "score": 0.039433497829902485,
+              "best": 0.039433497829902485,
+              "tree_lower": -1.0,
+              "cpu_seconds": 1.875,
+              "peak_bytes": 513699840
+            },
+            {
+              "step": 2,
+              "histories": 4128,
+              "average": true,
+              "score": 0.039590907408266714,
+              "best": 0.039433497829902485,
+              "tree_lower": -1.0,
+              "cpu_seconds": 2.234375,
+              "peak_bytes": 513769472
+            },
+            {
+              "step": 4,
+              "histories": 4192,
+              "average": false,
+              "score": 0.039432962085367125,
+              "best": 0.039432962085367125,
+              "tree_lower": -1.0,
+              "cpu_seconds": 2.90625,
+              "peak_bytes": 521220096
+            },
+            {
+              "step": 4,
+              "histories": 4192,
+              "average": true,
+              "score": 0.03934715378253776,
+              "best": 0.03934715378253776,
+              "tree_lower": -1.0,
+              "cpu_seconds": 3.390625,
+              "peak_bytes": 521302016
+            },
+            {
+              "step": 8,
+              "histories": 4320,
+              "average": false,
+              "score": 0.038912286084595626,
+              "best": 0.038912286084595626,
+              "tree_lower": -1.0,
+              "cpu_seconds": 4.78125,
+              "peak_bytes": 536666112
+            },
+            {
+              "step": 8,
+              "histories": 4320,
+              "average": true,
+              "score": 0.03897628940454926,
+              "best": 0.038912286084595626,
+              "tree_lower": -1.0,
+              "cpu_seconds": 5.171875,
+              "peak_bytes": 536764416
+            },
+            {
+              "step": 16,
+              "histories": 4576,
+              "average": false,
+              "score": 0.03852355591374802,
+              "best": 0.03852355591374802,
+              "tree_lower": -1.0,
+              "cpu_seconds": 8.203125,
+              "peak_bytes": 567193600
+            },
+            {
+              "step": 16,
+              "histories": 4576,
+              "average": true,
+              "score": 0.03849136612422151,
+              "best": 0.03849136612422151,
+              "tree_lower": -1.0,
+              "cpu_seconds": 8.75,
+              "peak_bytes": 567259136
+            },
+            {
+              "step": 32,
+              "histories": 5088,
+              "average": false,
+              "score": 0.03803176732747399,
+              "best": 0.03803176732747399,
+              "tree_lower": -1.0,
+              "cpu_seconds": 15.453125,
+              "peak_bytes": 628203520
+            },
+            {
+              "step": 32,
+              "histories": 5088,
+              "average": true,
+              "score": 0.0381424959196007,
+              "best": 0.03803176732747399,
+              "tree_lower": -1.0,
+              "cpu_seconds": 15.984375,
+              "peak_bytes": 628314112
+            },
+            {
+              "step": 64,
+              "histories": 6112,
+              "average": false,
+              "score": 0.03767309082043747,
+              "best": 0.03767309082043747,
+              "tree_lower": -1.0,
+              "cpu_seconds": 32.609375,
+              "peak_bytes": 749584384
+            },
+            {
+              "step": 64,
+              "histories": 6112,
+              "average": true,
+              "score": 0.03775060626310741,
+              "best": 0.03767309082043747,
+              "tree_lower": -1.0,
+              "cpu_seconds": 33.265625,
+              "peak_bytes": 749678592
+            },
+            {
+              "step": 128,
+              "histories": 8160,
+              "average": false,
+              "score": 0.03732067854785664,
+              "best": 0.03732067854785664,
+              "tree_lower": -1.0,
+              "cpu_seconds": 80.1875,
+              "peak_bytes": 952737792
+            },
+            {
+              "step": 128,
+              "histories": 8160,
+              "average": true,
+              "score": 0.03726816549173243,
+              "best": 0.03726816549173243,
+              "tree_lower": -1.0,
+              "cpu_seconds": 81.4375,
+              "peak_bytes": 952971264
+            },
+            {
+              "step": 256,
+              "histories": 8192,
+              "average": false,
+              "score": 0.03687570441572666,
+              "best": 0.03687570441572666,
+              "tree_lower": -0.06926970716441619,
+              "cpu_seconds": 194.625,
+              "peak_bytes": 977608704
+            },
+            {
+              "step": 256,
+              "histories": 8192,
+              "average": true,
+              "score": 0.036758888157503083,
+              "best": 0.036758888157503083,
+              "tree_lower": -0.06881905067245586,
+              "cpu_seconds": 195.859375,
+              "peak_bytes": 977608704
+            },
+            {
+              "step": 512,
+              "histories": 8192,
+              "average": false,
+              "score": 0.03611689108678055,
+              "best": 0.03611689108678055,
+              "tree_lower": -0.05002550377175443,
+              "cpu_seconds": 422.390625,
+              "peak_bytes": 977743872
+            },
+            {
+              "step": 512,
+              "histories": 8192,
+              "average": true,
+              "score": 0.03619495758934895,
+              "best": 0.03611689108678055,
+              "tree_lower": -0.04988872877825848,
+              "cpu_seconds": 423.34375,
+              "peak_bytes": 977743872
+            }
+          ],
+          "sha256": "0da2f1e159c3e994052378cd137c139fea69d797dfdadb5f05faf7b1f00755f7",
+          "depth_counts": {
+            "0": 1,
+            "2": 189,
+            "4": 2891,
+            "6": 4461,
+            "8": 642,
+            "10": 8
+          },
+          "wall_seconds": 428.4592508999631
+        },
+        {
+          "defender": 1,
+          "trace": [
+            {
+              "step": 1,
+              "histories": 4096,
+              "average": false,
+              "score": 0.07664351822976657,
+              "best": 0.07664351822976657,
+              "tree_lower": -1.0,
+              "cpu_seconds": 1.0625,
+              "peak_bytes": 512770048
+            },
+            {
+              "step": 1,
+              "histories": 4096,
+              "average": true,
+              "score": 0.07664351822976659,
+              "best": 0.07664351822976657,
+              "tree_lower": -1.0,
+              "cpu_seconds": 1.4375,
+              "peak_bytes": 513118208
+            },
+            {
+              "step": 2,
+              "histories": 4128,
+              "average": false,
+              "score": 0.07855025423230791,
+              "best": 0.07664351822976657,
+              "tree_lower": -1.0,
+              "cpu_seconds": 1.671875,
+              "peak_bytes": 517038080
+            },
+            {
+              "step": 2,
+              "histories": 4128,
+              "average": true,
+              "score": 0.0773565117482951,
+              "best": 0.07664351822976657,
+              "tree_lower": -1.0,
+              "cpu_seconds": 1.984375,
+              "peak_bytes": 517107712
+            },
+            {
+              "step": 4,
+              "histories": 4192,
+              "average": false,
+              "score": 0.08188085205040951,
+              "best": 0.07664351822976657,
+              "tree_lower": -1.0,
+              "cpu_seconds": 2.515625,
+              "peak_bytes": 524873728
+            },
+            {
+              "step": 4,
+              "histories": 4192,
+              "average": true,
+              "score": 0.07835885907714106,
+              "best": 0.07664351822976657,
+              "tree_lower": -1.0,
+              "cpu_seconds": 2.828125,
+              "peak_bytes": 524939264
+            },
+            {
+              "step": 8,
+              "histories": 4320,
+              "average": false,
+              "score": 0.08300478888016771,
+              "best": 0.07664351822976657,
+              "tree_lower": -1.0,
+              "cpu_seconds": 3.984375,
+              "peak_bytes": 540753920
+            },
+            {
+              "step": 8,
+              "histories": 4320,
+              "average": true,
+              "score": 0.07867364982357858,
+              "best": 0.07664351822976657,
+              "tree_lower": -1.0,
+              "cpu_seconds": 4.296875,
+              "peak_bytes": 540819456
+            },
+            {
+              "step": 16,
+              "histories": 4576,
+              "average": false,
+              "score": 0.08117474088589288,
+              "best": 0.07664351822976657,
+              "tree_lower": -1.0,
+              "cpu_seconds": 6.828125,
+              "peak_bytes": 572497920
+            },
+            {
+              "step": 16,
+              "histories": 4576,
+              "average": true,
+              "score": 0.07818325432596118,
+              "best": 0.07664351822976657,
+              "tree_lower": -1.0,
+              "cpu_seconds": 7.1875,
+              "peak_bytes": 572563456
+            },
+            {
+              "step": 32,
+              "histories": 5088,
+              "average": false,
+              "score": 0.07935870503277347,
+              "best": 0.07664351822976657,
+              "tree_lower": -1.0,
+              "cpu_seconds": 12.984375,
+              "peak_bytes": 635207680
+            },
+            {
+              "step": 32,
+              "histories": 5088,
+              "average": true,
+              "score": 0.07702823488768377,
+              "best": 0.07664351822976657,
+              "tree_lower": -1.0,
+              "cpu_seconds": 13.40625,
+              "peak_bytes": 635273216
+            },
+            {
+              "step": 64,
+              "histories": 6112,
+              "average": false,
+              "score": 0.07772306731214869,
+              "best": 0.07664351822976657,
+              "tree_lower": -1.0,
+              "cpu_seconds": 27.171875,
+              "peak_bytes": 761769984
+            },
+            {
+              "step": 64,
+              "histories": 6112,
+              "average": true,
+              "score": 0.07556825914024319,
+              "best": 0.07556825914024319,
+              "tree_lower": -1.0,
+              "cpu_seconds": 27.828125,
+              "peak_bytes": 761831424
+            },
+            {
+              "step": 128,
+              "histories": 8160,
+              "average": false,
+              "score": 0.07552128978713744,
+              "best": 0.07552128978713744,
+              "tree_lower": -1.0,
+              "cpu_seconds": 65.84375,
+              "peak_bytes": 1013702656
+            },
+            {
+              "step": 128,
+              "histories": 8160,
+              "average": true,
+              "score": 0.0733322856798522,
+              "best": 0.0733322856798522,
+              "tree_lower": -1.0,
+              "cpu_seconds": 66.859375,
+              "peak_bytes": 1013764096
+            },
+            {
+              "step": 256,
+              "histories": 8192,
+              "average": false,
+              "score": 0.07177013706367204,
+              "best": 0.07177013706367204,
+              "tree_lower": -0.06433214431318901,
+              "cpu_seconds": 155.453125,
+              "peak_bytes": 1017921536
+            },
+            {
+              "step": 256,
+              "histories": 8192,
+              "average": true,
+              "score": 0.07056596349124503,
+              "best": 0.07056596349124503,
+              "tree_lower": -0.06407738689162501,
+              "cpu_seconds": 156.515625,
+              "peak_bytes": 1017921536
+            },
+            {
+              "step": 512,
+              "histories": 8192,
+              "average": false,
+              "score": 0.07010604861541363,
+              "best": 0.07010604861541363,
+              "tree_lower": -0.03673271168565656,
+              "cpu_seconds": 334.3125,
+              "peak_bytes": 1018036224
+            },
+            {
+              "step": 512,
+              "histories": 8192,
+              "average": true,
+              "score": 0.06718728433938516,
+              "best": 0.06718728433938516,
+              "tree_lower": -0.0369453302699752,
+              "cpu_seconds": 335.3125,
+              "peak_bytes": 1018036224
+            }
+          ],
+          "sha256": "a5c5335cd7120dc0b827fe33e74a6ed0d1a91011d5bad1b0abbdf4bcc25b2c96",
+          "depth_counts": {
+            "1": 27,
+            "3": 1804,
+            "5": 5212,
+            "7": 1102,
+            "9": 47
+          },
+          "wall_seconds": 339.69940799998585
+        }
+      ],
+      "tree_floor": -0.08683405904823369,
+      "encoded_game_sha256": "15294a8b9d6ae4b6e3f484753702fa98abd3f7c3fb24c6f4ceb007c69c153e61",
+      "evaluation": {
+        "profile_ev": [
+          0.025476049049750663,
+          -0.025476049049750663
+        ],
+        "attacks": [
+          {
+            "value": 0.06718728433938512,
+            "replay": 0.06718728433938516,
+            "decisions": 79404
+          },
+          {
+            "value": 0.03611689108678058,
+            "replay": 0.036116891086780865,
+            "decisions": 60702
+          }
+        ],
+        "value_interval": [
+          -0.03611689108678058,
+          0.06718728433938512
+        ],
+        "nashconv": 0.1033041754261657,
+        "exploitability": 0.05165208771308285
+      },
+      "audit_wall_seconds": 12.420675099943765,
+      "audit_cpu_seconds": 12.3125,
+      "parent": "challenge",
+      "challenge": 0.1,
+      "strengths": [
+        1600.0,
+        80.0
+      ],
+      "taper": true
+    }
+  },
+  "numpy": "2.5.4",
+  "sources_lf": {
+    "restart_sparse.cpp": "e058d1aae9477dd96448b004ab35302f04fc01df02b6270a4f7627c0d72cc99b",
+    "restart_sparse.py": "f677e0ea0022c07c276d4a1bfaccb69599863a35da0c56109ec1a5856e88652f",
+    "sparse_solver.cpp": "a7521daa413ccd3539f468a2495ff0d6b075776cb180c05fba2deec34e1d9a69",
+    "sparse_solver.py": "ed4422cd6733801ce760719b608f82d6e08efc767e8deabf50f18597d56bf92c",
+    "sparse_audit.py": "66c844c81c2e5779b8b1a366889b1e430aaafa4489365bfc7f38f99bfa2286a1",
+    "sparse_exact.py": "bc6a679172d02b7b46826ba099531c764192178579194cca112d154904c288cf",
+    "sparse_mix.py": "37d1d41b9bfca9025c8efc2ef11e8afd8f2160dcff52bd9385cee804493c51a6",
+    "solve_sparse.py": "cd98e01af461a8b7b2d3664031f65deae11a34c9d867786d21105b36c0d3d5ff",
+    "game.py": "08e6a2c71656695bf0eebb2b0d2e481a47c1c6077860529e8066cec0ba9b79c4"
+  },
+  "mixtures": {
+    "order": [
+      "seed",
+      "fixed",
+      "uniform",
+      "challenge",
+      "second",
+      "decay",
+      "taper"
+    ],
+    "checks": [
+      {
+        "weights": [
+          0.008333333333333333,
+          0.008333333333333333,
+          0.008333333333333333,
+          0.008333333333333333,
+          0.008333333333333333,
+          0.008333333333333333,
+          0.95
+        ],
+        "attack": 0.03630478861050811,
+        "replays": [
+          0.04691625043453206,
+          0.04130186294765844,
+          0.039365955758661246,
+          0.038666764375737774,
+          0.03746893584894155,
+          0.0386667643757378,
+          0.03608936929403258
+        ],
+        "mixture_floor": 0.03608936929403258
+      },
+      {
+        "weights": [
+          0.008333333333333333,
+          0.008333333333333333,
+          0.008333333333333333,
+          0.008333333333333333,
+          0.008333333333333333,
+          0.008333333333333333,
+          0.95
+        ],
+        "attack": 0.06769207056213633,
+        "replays": [
+          0.0916368072857549,
+          0.08535378429471571,
+          0.07524975015727921,
+          0.07480939147645267,
+          0.07020134814445746,
+          0.07110261721578323,
+          0.06714644534106946
+        ],
+        "mixture_floor": 0.06714644534106946
+      }
+    ],
+    "floor": 0.10323581463510204
+  },
+  "raw_choices": [
+    "taper",
+    "taper"
+  ],
+  "raw_nashconv": 0.1033041754261657,
+  "selected": [
+    "taper",
+    "taper"
+  ],
+  "archive": {
+    "sha256": "622d1eee9f24be71804422f0cfb848f7c825adcc1edeba2bda7238be9a02bdcc",
+    "bytes": 8865895,
+    "denominator": 255,
+    "evaluation": {
+      "profile_ev": [
+        0.02543567133749456,
+        -0.02543567133749456
+      ],
+      "attacks": [
+        {
+          "value": 0.06750059575492418,
+          "replay": 0.06750059575492418,
+          "decisions": 55123
+        },
+        {
+          "value": 0.036459194608930476,
+          "replay": 0.0364591946089304,
+          "decisions": 37498
+        }
+      ],
+      "value_interval": [
+        -0.036459194608930476,
+        0.06750059575492418
+      ],
+      "nashconv": 0.10395979036385465,
+      "exploitability": 0.051979895181927326
+    },
+    "exact": {
+      "attacks": [
+        "6903046880257/102266458585344",
+        "4753904712299711/130389734696313600"
+      ],
+      "nashconv": "6777644742313693/65194867348156800",
+      "exploitability": "6777644742313693/130389734696313600"
+    },
+    "last_responder_decision": {
+      "2": {
+        "profile_ev": [
+          0.10071875262801665,
+          -0.10071875262801665
+        ],
+        "attacks": [
+          {
+            "value": 0.39922857977040677,
+            "replay": 0.3992285797704066,
+            "decisions": 311
+          },
+          {
+            "value": 0.036459194608930476,
+            "replay": 0.0364591946089304,
+            "decisions": 37498
+          }
+        ],
+        "value_interval": [
+          -0.036459194608930476,
+          0.39922857977040677
+        ],
+        "nashconv": 0.43568777437933726,
+        "exploitability": 0.21784388718966863
+      },
+      "4": {
+        "profile_ev": [
+          0.0357023365382754,
+          -0.0357023365382754
+        ],
+        "attacks": [
+          {
+            "value": 0.1354044872855897,
+            "replay": 0.13540448728558965,
+            "decisions": 15223
+          },
+          {
+            "value": 0.036459194608930476,
+            "replay": 0.0364591946089304,
+            "decisions": 37498
+          }
+        ],
+        "value_interval": [
+          -0.036459194608930476,
+          0.1354044872855897
+        ],
+        "nashconv": 0.17186368189452017,
+        "exploitability": 0.08593184094726009
+      }
+    }
+  },
+  "wall_seconds": 180.3817579000024,
+  "python_cpu_seconds": 178.796875,
+  "python_peak": {
+    "bytes": 1938726912,
+    "kind": "Windows process peak working set"
+  }
+}
