@@ -8,6 +8,7 @@ struct Restart {
     istream& input;
     double strength;
     int budget;
+    bool taper;
 
     void load(Defense& node) {
         Row sum{};
@@ -21,7 +22,11 @@ struct Restart {
             }
         }
         for (int h=0; h<n; ++h) require(abs(sum[h]-1.) < 1e-11);
-        for (auto& child : node.next) if (child.last >= 0) load(child);
+        // One level per prior decision of this defender. Opposing bids
+        // alone do not change the regularization scale.
+        double next = taper ? max(.1, strength*.15) : strength;
+        for (auto& child : node.next)
+            if (child.last >= 0) Restart{input, next, budget, taper}.load(child);
     }
 
     int integer() {
@@ -82,7 +87,9 @@ void train(Root& root, char** argv) {
     require(isfinite(strength) && strength > 0. && isfinite(challenge) && challenge >= 0.);
     ifstream file(argv[6], ios::binary);
     require(bool(file));
-    Restart{file, strength, budget}.load(root);
+    int taper = stoi(argv[9]);
+    require(taper == 0 || taper == 1);
+    Restart{file, strength, budget, bool(taper)}.load(root);
     require(file.peek() == char_traits<char>::eof() && !file.bad());
     Seeded<Root> model{root, challenge};
     solve(model, steps, budget, growth, argv[5]);
@@ -91,7 +98,7 @@ void train(Root& root, char** argv) {
 
 int main(int argc, char** argv) {
     try {
-        require(argc == 9);
+        require(argc == 10);
         int seat = stoi(argv[1]);
         require(seat == 0 || seat == 1);
         read_game(cin);

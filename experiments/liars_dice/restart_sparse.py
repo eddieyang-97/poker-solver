@@ -1,6 +1,6 @@
 """Continue training a verified sparse strategy and audit the stored result."""
 import argparse
-from dataclasses import asdict
+from dataclasses import asdict, dataclass
 from fractions import Fraction
 from hashlib import sha256
 import json
@@ -23,12 +23,26 @@ from sparse_solver import encode, menu
 from train_defense import source_hashes
 
 BASELINE = Path(__file__).resolve().parent/'outputs/sparse'
-# Parent, added histories per seat, growth per step, initial challenge regret.
+
+
+@dataclass(frozen=True)
+class Trial:
+    extra: int
+    growth: int
+    challenge: float = .1
+    parent: str | None = None
+    taper: bool = False
+    opener_factor: float = 1.
+    step_divisor: int = 1
+
+
 STUDY = {
-    'fixed': (None, 0, 16, .1),
-    'uniform': (None, 2048, 16, 0.),
-    'challenge': (None, 2048, 16, .1),
-    'second': ('challenge', 4096, 32, .1),
+    'fixed': Trial(0, 16),
+    'uniform': Trial(2048, 16, challenge=0.),
+    'challenge': Trial(2048, 16),
+    'second': Trial(4096, 32, parent='challenge'),
+    'decay': Trial(2048, 16, parent='challenge', taper=True, step_divisor=2),
+    'taper': Trial(4096, 32, parent='challenge', taper=True, opener_factor=20.),
 }
 
 
@@ -60,7 +74,7 @@ def write_seed(policy, mode, path):
         walk(())
 
 
-def run_seat(exe, stem, policy, mode, steps, budget, growth, strength, challenge):
+def run_seat(exe, stem, policy, mode, steps, budget, growth, strength, challenge, taper=False):
     """The input probabilities are a prior. No old regret totals are assumed."""
     if (steps < 1 or growth < 1 or budget < max(1, len(policy.rows))
             or not np.isfinite(strength) or strength <= 0
@@ -72,7 +86,7 @@ def run_seat(exe, stem, policy, mode, steps, budget, growth, strength, challenge
         write_seed(policy, mode, seed)
         with stem.with_suffix('.txt').open('w') as log:
             subprocess.run([exe, str(policy.seat), str(steps), str(budget), str(growth),
-                            stem.with_suffix('.bin'), seed, str(strength), str(challenge)],
+                            stem.with_suffix('.bin'), seed, str(strength), str(challenge), str(int(taper))],
                            input=encode(policy.game, mode), text=True, stdout=log, check=True)
     stem.with_suffix('.time').write_text(str(perf_counter()-start))
 
@@ -90,6 +104,8 @@ def load_start(folder, game):
 
 
 def study(exe, output, *, seed=BASELINE, schedule=STUDY, steps=512, strength=80., completed=None):
+    if steps < 1:
+        raise ValueError('Expected a positive step count')
     game = Game()
     output.mkdir(parents=True, exist_ok=True)
     start, cpu = perf_counter(), process_time()
@@ -104,18 +120,22 @@ def study(exe, output, *, seed=BASELINE, schedule=STUDY, steps=512, strength=80.
         def stem(name, seat):
             return (completed or Path(temp))/f'{name}{seat}'
 
-        for name, (parent, extra, growth, challenge) in schedule.items():
+        for name, trial in schedule.items():
+            parent = trial.parent
+            rounds = max(1, steps//trial.step_divisor)
+            strengths = [strength*trial.opener_factor, strength]
             reference = report['trials'][parent] if parent else archive
             sizes = [len(policy.rows) for policy in pair] if not parent else [
                 sum(run['depth_counts'].values()) for run in reference['runs']]
-            budget = max(sizes)+extra
+            budget = max(sizes)+trial.extra
             if completed is None:
                 for seat in (0, 1):
                     policy = read_policy(stem(parent, seat).with_suffix('.bin'), game, seat, mode) if parent else pair[seat]
-                    run_seat(exe, stem(name, seat), policy, mode, steps, budget, growth, strength, challenge)
+                    run_seat(exe, stem(name, seat), policy, mode, rounds, budget, trial.growth,
+                             strengths[seat], trial.challenge, trial.taper)
                     del policy
-            row = assess(game, lambda s: stem(name, s), (mode, steps, budget, growth))
-            row.update(parent=parent, challenge=challenge)
+            row = assess(game, lambda s: stem(name, s), (mode, rounds, budget, trial.growth))
+            row.update(parent=parent, challenge=trial.challenge, strengths=strengths, taper=trial.taper)
             for seat, run in enumerate(row['runs']):
                 initial = reference['evaluation']['attacks'][1-seat]['value']
                 first = run['trace'][0]
@@ -125,11 +145,13 @@ def study(exe, output, *, seed=BASELINE, schedule=STUDY, steps=512, strength=80.
                     raise ArithmeticError('Restart regressed')
             report['trials'][name] = row
             print(name, row['evaluation']['nashconv'], flush=True)
-        best = min(schedule, key=lambda key: report['trials'][key]['evaluation']['nashconv'])
+        # Each best response depends on a single defended seat.
+        best = [min(schedule, key=lambda k: report['trials'][k]['evaluation']['attacks'][1-seat]['value'])
+                for seat in (0, 1)]
         if len(schedule) > 1:
             checks = []
-            weights = [.05/len(schedule)]+[.95 if key == best else .05/len(schedule) for key in schedule]
             for seat, seed_policy in enumerate(pair):
+                weights = [.05/len(schedule)]+[.95 if k == best[seat] else .05/len(schedule) for k in schedule]
                 policies = [seed_policy]+[read_policy(stem(key, seat).with_suffix('.bin'), game, seat, mode)
                                           for key in schedule]
                 check = witness(policies, weights)
@@ -138,7 +160,10 @@ def study(exe, output, *, seed=BASELINE, schedule=STUDY, steps=512, strength=80.
                 print('mixture', seat, check['mixture_floor'], flush=True)
             report['mixtures'] = dict(order=['seed', *schedule], checks=checks,
                                       floor=sum(c['mixture_floor'] for c in checks))
-        selected = [read_policy(stem(best, s).with_suffix('.bin'), game, s, mode) for s in (0, 1)]
+        selected = [read_policy(stem(best[s], s).with_suffix('.bin'), game, s, mode) for s in (0, 1)]
+        report['raw_choices'] = best
+        report['raw_nashconv'] = sum(report['trials'][k]['evaluation']['attacks'][1-s]['value']
+                                      for s, k in enumerate(best))
         report['selected'] = best
         candidate = package(game, output, selected)
         # Rounding can undo small gains. Retain the seed on an exact tie or loss.
@@ -160,7 +185,9 @@ if __name__ == '__main__':
     parser.add_argument('output', type=Path)
     parser.add_argument('--exe', type=Path, required=True)
     parser.add_argument('--seed', type=Path, default=BASELINE)
-    parser.add_argument('--benchmark', action='store_true')
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument('--benchmark', action='store_true')
+    modes.add_argument('--taper', action='store_true')
     parser.add_argument('--max-nashconv', type=Fraction)
     parser.add_argument('--steps', type=int, default=512)
     parser.add_argument('--add', type=int, default=2048)
@@ -171,9 +198,11 @@ if __name__ == '__main__':
         parser.error('Use a new output directory')
     if args.max_nashconv is not None and not 0 <= args.max_nashconv <= 2:
         parser.error('NashConv limit must lie in [0,2]')
+    if min(args.steps, args.growth) < 1:
+        parser.error('Positive step and growth counts required')
     if args.add < 0:
         parser.error('Nonnegative history increment required')
-    settings = STUDY if args.benchmark else {'run': (None, args.add, args.growth, .1)}
+    settings = STUDY if args.benchmark else {'run': Trial(args.add, args.growth, taper=args.taper)}
     result = study(args.exe.resolve(strict=True), args.output, seed=args.seed, schedule=settings,
                    steps=args.steps, strength=args.strength)
     print(json.dumps(result['archive']['exact'], indent=2))
