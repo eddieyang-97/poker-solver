@@ -1,0 +1,78 @@
+{
+  "start_sha256": "9f69bd59267dd79a542c70403d9f5c29be54aeaacb4eefeb3e8f5fbb8dbb2432",
+  "start_exact": {
+    "attacks": [
+      "1540589890359449/25566614646336000",
+      "15383137115842067/434632448987712000"
+    ],
+    "nashconv": "46192405835503/482924943319680",
+    "exploitability": "46192405835503/965849886639360"
+  },
+  "rules": {
+    "face_one": true,
+    "all_ones_wild_seven": true,
+    "zhai_mixed_bonus": false,
+    "opening_zhai": true,
+    "quantity_floor": 1,
+    "max_quantity": 14
+  },
+  "before": {
+    "faces": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "floor": "1/1259712"
+  },
+  "after": {
+    "faces": [],
+    "floor": "0"
+  },
+  "sources_lf": {
+    "seven_zhai.py": "73ff31ced7c937c8a229b704cf06f10985c69d4833c68f2d4a9780b3a188fefd",
+    "game.py": "08e6a2c71656695bf0eebb2b0d2e481a47c1c6077860529e8066cec0ba9b79c4",
+    "sparse_audit.py": "66c844c81c2e5779b8b1a366889b1e430aaafa4489365bfc7f38f99bfa2286a1",
+    "sparse_exact.py": "bc6a679172d02b7b46826ba099531c764192178579194cca112d154904c288cf",
+    "restart_sparse.py": "f677e0ea0022c07c276d4a1bfaccb69599863a35da0c56109ec1a5856e88652f"
+  },
+  "archive": {
+    "sha256": "1779e8c1b522d1abebb8209aab8860d7bdf202b9f2c722aa4f20026baf29261d",
+    "bytes": 10801604,
+    "denominator": 255,
+    "evaluation": {
+      "profile_ev": [
+        0.021318612716303927,
+        -0.021318612716303927
+      ],
+      "attacks": [
+        {
+          "value": 0.06025787581463131,
+          "replay": 0.06025787581463152,
+          "decisions": 71418
+        },
+        {
+          "value": 0.0353934391039381,
+          "replay": 0.035393439103937975,
+          "decisions": 51663
+        }
+      ],
+      "value_interval": [
+        -0.0353934391039381,
+        0.06025787581463131
+      ],
+      "nashconv": 0.0956513149185694,
+      "exploitability": 0.0478256574592847
+    },
+    "exact": {
+      "attacks": [
+        "1540589890359449/25566614646336000",
+        "15383137115842067/434632448987712000"
+      ],
+      "nashconv": "46192405835503/482924943319680",
+      "exploitability": "46192405835503/965849886639360"
+    }
+  }
+}
